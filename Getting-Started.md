@@ -1,1 +1,276 @@
-TBD
+# Getting Started
+
+This guide introduces the basic workflow for using **Starforge WebIDE**.
+
+Starforge WebIDE is a browser-based engineering environment for working with **SysML v2 and KerML models**. It combines textual and graphical model authoring with IDE-style capabilities such as diagnostics, navigation, command-line tools, data handling, and model analysis.
+
+For a complete description of available capabilities, see the [[User Manual]](User-Manual).
+
+---
+
+## 1. Open Starforge WebIDE
+
+Open the Starforge WebIDE URL provided by your organization or administrator.
+
+Depending on your deployment, authentication may be required before the WebIDE opens.
+
+After startup, the WebIDE displays the main engineering workspace.
+
+The interface follows the general layout of a modern development IDE and may include:
+
+* Workspace / File Explorer
+* Textual Model Editor
+* Graphical Model Editor
+* Problems panel
+* Output panel
+* Terminal
+* Version-control tools
+* Tables and data tools
+* Model repository tools
+
+Some advanced tools may be hidden by default.
+
+---
+
+## 2. Create or Open a Workspace
+
+A **workspace** is the primary working context in Starforge WebIDE.
+
+A workspace contains the files, models, scripts, data, and other engineering artifacts associated with a project or activity.
+
+Depending on your environment, a workspace may be created from:
+
+* a new project;
+* an existing Git repository;
+* a project retrieved from a remote SysML v2 service.
+
+A workspace might contain files such as:
+
+```text
+project/
+├── model/
+│   ├── system.sysml
+│   └── requirements.sysml
+│
+├── data/
+│   └── requirements.csv
+│
+├── scripts/
+│   └── transform.ts
+│
+└── analysis/
+    └── analysis.py
+```
+
+The exact organization of the workspace is up to the project.
+
+---
+
+## 3. Open or Create a SysML v2 Model
+
+Use the **File Explorer** to locate a `.sysml` file.
+
+Select the file to open it in the textual editor.
+
+If you are starting a new model, create a new `.sysml` file in the workspace.
+
+For example:
+
+```sysml
+package Example {
+
+    part def Vehicle;
+
+    part vehicle : Vehicle;
+
+}
+```
+
+The WebIDE analyzes SysML v2 model content as it is edited and provides language-aware functionality such as syntax and semantic analysis.
+
+---
+
+## 4. Edit the Model
+
+Edit the SysML v2 text directly in the editor.
+
+As you work, the WebIDE may provide IDE-style assistance such as:
+
+* syntax highlighting;
+* diagnostics;
+* code completion;
+* navigation;
+* model validation;
+* formatting;
+* linting and quick fixes.
+
+Detected model problems are shown using familiar severity levels such as:
+
+* Hint
+* Warning
+* Error
+
+---
+
+## 5. Check the Problems Panel
+
+Open the **Problems** panel to see issues detected in the model.
+
+Problems may result from:
+
+* syntax errors;
+* semantic errors;
+* validation rules;
+* lint rules;
+* other model-analysis checks.
+
+Where supported, selecting a problem navigates directly to the affected model element.
+
+### Example
+
+If you enter invalid SysML syntax, the editor may identify the problem and display an error in the Problems panel.
+
+Correct the model and the diagnostic should update automatically.
+
+---
+
+## 6. Use Quick Fixes
+
+Some diagnostics and linting rules provide automatic corrections.
+
+When a quick fix is available:
+
+1. Select the affected model element or diagnostic.
+2. Open the available quick-fix action.
+3. Select the appropriate correction.
+
+Depending on the rule, the WebIDE may allow you to correct:
+
+* one occurrence;
+* all occurrences of that rule in the file;
+* multiple automatically fixable lint problems.
+
+---
+
+## 7. Format the Model
+
+Starforge WebIDE includes formatting support for textual SysML v2.
+
+Formatting can normalize the textual representation of your model according to the formatting rules available in the workspace.
+
+Use formatting periodically to keep model files consistent and readable.
+
+---
+
+## 8. View the Model Graphically
+
+Where supported, open the graphical model editor to inspect the model visually.
+
+The textual and graphical editors operate on the same underlying semantic model, allowing users to work with whichever representation is most appropriate for the current task.
+
+Changes made in one representation can be reflected in the other.
+
+### Recommendation
+
+Prefer **named model elements** when possible if a model will be edited interchangeably through graphical and textual representations.
+
+Some operations involving unnamed elements or major textual restructuring may affect graphical identity or layout.
+
+---
+
+## 9. Use the Terminal
+
+For advanced workflows, open the integrated **Terminal**.
+
+The terminal provides a browser-based shell-like environment and access to SysML v2 command-line tools.
+
+Available capabilities may include:
+
+* model validation;
+* formatting;
+* linting;
+* model queries;
+* model inspection;
+* semantic comparison;
+* expression evaluation;
+* model refactoring;
+* diagram generation;
+* conversion to JSON.
+
+Use:
+
+```bash
+help
+```
+
+to inspect commands available in the current WebIDE distribution.
+
+Most users do not need the terminal for normal model-authoring workflows.
+
+---
+
+## 10. Save and Preserve Your Work
+
+The browser version of Starforge WebIDE may store workspace files in a browser-managed virtual filesystem.
+
+This makes the WebIDE behave similarly to a desktop development environment, but browser storage should **not be treated as the only durable backup of important engineering work**.
+
+Projects that need to be preserved should also use an appropriate persistent mechanism, such as:
+
+* Git;
+* a remote repository;
+* a remote SysML v2 / Flexo service;
+* another supported persistent storage mechanism.
+
+> **Important:** Do not rely exclusively on browser-local storage for important project data.
+
+---
+
+## 11. Typical First Workflow
+
+A simple first WebIDE session might look like this:
+
+1. Open Starforge WebIDE.
+2. Create or open a workspace.
+3. Open a `.sysml` file.
+4. Add or modify a SysML v2 element.
+5. Review diagnostics in the Problems panel.
+6. Correct any reported problems.
+7. Format the model.
+8. Inspect the graphical representation.
+9. Save the work to an appropriate persistent repository.
+
+Once you are comfortable with this workflow, you can explore the more advanced capabilities of the WebIDE.
+
+---
+
+## 12. Next Steps
+
+Continue with the [[User Manual]](User-Manual) for detailed information about:
+
+* textual SysML v2 modeling;
+* graphical modeling;
+* diagnostics and validation;
+* linting and formatting;
+* constraint and requirement analysis;
+* interactive model evaluation;
+* command-line tools;
+* Git and version control;
+* remote model repositories;
+* tables and CSV data;
+* data-to-model transformations;
+* scripting and automation;
+* additional engineering services.
+
+---
+
+## Getting Help
+
+If you encounter a problem:
+
+1. Search existing GitHub Issues.
+2. If necessary, submit a new issue using the appropriate issue form.
+
+When reporting problems, use minimal synthetic examples whenever possible.
+
+**Do not submit confidential, proprietary, customer-sensitive, export-controlled, classified, or credential information through public GitHub Issues.**
