@@ -165,9 +165,9 @@ The IDE identified the issue and offered an automatic correction.
 
 When a lint problem provides a quick fix:
 
-# 1. Open the problem or the affected model element.
-# 2. Select the available quick-fix action.
-# 3. Choose the desired scope.
+1. Open the problem or the affected model element.
+2. Select the available quick-fix action.
+3. Choose the desired scope.
 
 Depending on the rule, the WebIDE may allow you to:
 
@@ -215,15 +215,15 @@ Changes made through one representation can be reflected in the other.
 
 For example:
 
-# 1. modify an element in the graphical editor;
-# 2. the corresponding model content changes;
-# 3. the textual representation is updated.
+1. modify an element in the graphical editor;
+2. the corresponding model content changes;
+3. the textual representation is updated.
 
 The reverse workflow is also supported conceptually:
 
-# 1. modify the SysML text;
-# 2. the model is re-evaluated;
-# 3. the graphical representation reflects the changed model.
+1. modify the SysML text;
+2. the model is re-evaluated;
+3. the graphical representation reflects the changed model.
 
 **Current limitation**
 
@@ -447,11 +447,11 @@ Once connected, available projects can be enumerated and a remote project can be
 
 A typical workflow is:
 
-# 1. configure the remote service;
-# 2. select a remote project;
-# 3. check out the project;
-# 4. work locally in a WebIDE workspace;
-# 5. synchronize or commit model changes according to the configured workflow.
+1. configure the remote service;
+2. select a remote project;
+3. check out the project;
+4. work locally in a WebIDE workspace;
+5. synchronize or commit model changes according to the configured workflow.
 
 ---
 
@@ -573,14 +573,14 @@ The TypeScript transformation used a recognized transformer file and default exp
 
 When the transformer is run, the WebIDE:
 
-# 1. opens the debug/output environment;
-# 2. executes the transformation;
-# 3. generates a summary;
-# 4. generates SysML model content;
-# 5. applies the workspace formatter;
-# 6. applies lint rules;
-# 7. reports any lint warnings;
-# 8. stages the resulting model changes as a diff.
+1. opens the debug/output environment;
+2. executes the transformation;
+3. generates a summary;
+4. generates SysML model content;
+5. applies the workspace formatter;
+6. applies lint rules;
+7. reports any lint warnings;
+8. stages the resulting model changes as a diff.
 
 This allows generated changes to be inspected before becoming part of the accepted model.
 
@@ -592,11 +592,11 @@ Generated model changes are presented for review.
 
 Before applying a transformation result:
 
-# 1. inspect the generated summary;
-# 2. review the model diff;
-# 3. review validation/lint findings;
-# 4. verify that the generated elements are appropriate;
-# 5. accept or reject the proposed changes.
+1. inspect the generated summary;
+2. review the model diff;
+3. review validation/lint findings;
+4. verify that the generated elements are appropriate;
+5. accept or reject the proposed changes.
 
 **Current implementation note**
 
@@ -644,10 +644,10 @@ This allows the WebIDE to identify where generated content came from and whether
 
 When authoritative source data changes:
 
-# 1. edit the source data, for example "requirements.csv";
-# 2. rerun the transformer;
-# 3. review the generated summary and diff;
-# 4. accept the appropriate model changes.
+1. edit the source data, for example "requirements.csv";
+2. rerun the transformer;
+3. review the generated summary and diff;
+4. accept the appropriate model changes.
 
 Do not manually modify generated model content when the source data should remain authoritative.
 
@@ -692,11 +692,11 @@ The workspace can also be managed as a Git repository.
 
 A typical workflow is:
 
-# 1. initialize Git for the workspace;
-# 2. create an initial commit;
-# 3. continue working normally;
-# 4. allow the WebIDE to maintain fine-grained automatic revisions;
-# 5. create intentional Git commits as meaningful engineering checkpoints.
+1. initialize Git for the workspace;
+2. create an initial commit;
+3. continue working normally;
+4. allow the WebIDE to maintain fine-grained automatic revisions;
+5. create intentional Git commits as meaningful engineering checkpoints.
 
 Creating a Git commit promotes that workspace state to an anchored human checkpoint. Fine-grained autosave revisions around that checkpoint may then be coalesced while retaining recoverability.
 
@@ -756,10 +756,10 @@ The WebIDE uses a non-destructive recovery mechanism.
 
 When you restore an earlier state:
 
-# 1. the current state is preserved;
-# 2. the WebIDE computes the difference between the current state and the selected previous revision;
-# 3. that change is applied;
-# 4. the restoration becomes a new revision.
+1. the current state is preserved;
+2. the WebIDE computes the difference between the current state and the selected previous revision;
+3. that change is applied;
+4. the restoration becomes a new revision.
 
 Nothing later in the history is deleted.
 
