@@ -1,8 +1,8 @@
-Audience: Systems engineers, model authors, analysts, and advanced engineering users
+**Audience: Systems engineers, model authors, analysts, and advanced engineering users**
 
 ---
 
-1. Introduction
+# 1. Introduction
 
 The SysML v2 WebIDE is an integrated engineering environment for working with SysML v2 and KerML models.
 
@@ -23,9 +23,9 @@ This allows the WebIDE to manage an engineering workspace, rather than treating 
 
 ---
 
-2. Main Concepts
+# 2. Main Concepts
 
-2.1 Workspace
+## 2.1 Workspace
 
 A workspace is the primary working context in the WebIDE.
 
@@ -39,10 +39,11 @@ Workspaces can be created from sources such as:
 
 Workspaces are isolated from one another, although some persistent database services may be shared.
 
-Typical workspace contents
+**Typical workspace contents**
 
 A workspace may contain:
 
+```text
 project/
   model/
     system.sysml
@@ -58,12 +59,13 @@ project/
     analysis.py
 
   .git/
+```
 
 The exact directory structure is up to the user or project.
 
 ---
 
-2.2 Model Context
+## 2.2 Model Context
 
 Many WebIDE tools automatically use the SysML model in the current workspace as their context.
 
@@ -73,7 +75,7 @@ The model context can be overridden when a user needs to operate on another dire
 
 ---
 
-3. WebIDE User Interface
+# 3. WebIDE User Interface
 
 The WebIDE follows the general interaction model of a modern development IDE.
 
@@ -95,13 +97,13 @@ Some advanced functionality may be hidden by default so that normal model-author
 
 ---
 
-4. Browser Storage and Persistence
+# 4. Browser Storage and Persistence
 
 In the browser version, files are stored in an emulated virtual filesystem rather than directly in the operating system filesystem.
 
 The browser allocates local storage for the application. This allows the WebIDE to behave similarly to a desktop IDE while operating in a browser.
 
-Important
+**Important**
 
 Browser storage should not be treated as the only durable backup mechanism.
 
@@ -114,9 +116,9 @@ Browser-managed storage may eventually be removed or evicted. Projects that must
 
 ---
 
-5. Working with SysML v2 Textual Models
+# 5. Working with SysML v2 Textual Models
 
-5.1 Opening a model
+## 5.1 Opening a model
 
 Open a ".sysml" or other supported model file from the workspace explorer.
 
@@ -126,7 +128,7 @@ As the model is edited, the WebIDE analyzes its syntax and semantics.
 
 ---
 
-6. Problems, Diagnostics, and Validation
+# 6. Problems, Diagnostics, and Validation
 
 Problems discovered in the model are displayed using standard IDE-style severity levels.
 
@@ -151,7 +153,7 @@ Selecting a problem should take you to the relevant model location where support
 
 ---
 
-7. Model Linting
+# 7. Model Linting
 
 Linting identifies modeling constructs that may technically be valid SysML but do not follow recommended modeling practices or project conventions.
 
@@ -159,13 +161,13 @@ For example, the demo showed a model element violating a naming convention.
 
 The IDE identified the issue and offered an automatic correction.
 
-7.1 Applying a quick fix
+## 7.1 Applying a quick fix
 
 When a lint problem provides a quick fix:
 
-1. Open the problem or the affected model element.
-2. Select the available quick-fix action.
-3. Choose the desired scope.
+# 1. Open the problem or the affected model element.
+# 2. Select the available quick-fix action.
+# 3. Choose the desired scope.
 
 Depending on the rule, the WebIDE may allow you to:
 
@@ -173,11 +175,13 @@ Depending on the rule, the WebIDE may allow you to:
 - fix all occurrences of the same lint rule in the file;
 - apply all available automatic lint fixes in the file.
 
-Example
+**Example**
 
 A naming rule may identify:
 
+```sysml
 part def drone_system
+```
 
 and recommend changing it to the naming convention required by the project.
 
@@ -185,7 +189,7 @@ The exact conventions depend on the configured lint rules.
 
 ---
 
-8. Formatting
+# 8. Formatting
 
 The WebIDE includes a SysML v2 formatter.
 
@@ -195,7 +199,7 @@ Formatting is also automatically used by some generated-content workflows, inclu
 
 ---
 
-9. Graphical Modeling
+# 9. Graphical Modeling
 
 The WebIDE includes a graphical editor for navigating and modifying the SysML model.
 
@@ -205,23 +209,23 @@ Users can therefore work with the representation most appropriate for the task.
 
 ---
 
-9.1 Graphical and textual synchronization
+## 9.1 Graphical and textual synchronization
 
 Changes made through one representation can be reflected in the other.
 
 For example:
 
-1. modify an element in the graphical editor;
-2. the corresponding model content changes;
-3. the textual representation is updated.
+# 1. modify an element in the graphical editor;
+# 2. the corresponding model content changes;
+# 3. the textual representation is updated.
 
 The reverse workflow is also supported conceptually:
 
-1. modify the SysML text;
-2. the model is re-evaluated;
-3. the graphical representation reflects the changed model.
+# 1. modify the SysML text;
+# 2. the model is re-evaluated;
+# 3. the graphical representation reflects the changed model.
 
-Current limitation
+**Current limitation**
 
 Preserving graphical identity and layout across certain textual operations remains an area under development.
 
@@ -234,7 +238,7 @@ This may affect graphical layout.
 
 ---
 
-9.2 Unnamed elements
+## 9.2 Unnamed elements
 
 Users should currently take care with unnamed elements created graphically.
 
@@ -246,7 +250,7 @@ Recommendation: Prefer named model elements where practical when the model must 
 
 ---
 
-10. Model Analysis and Constraint Propagation
+# 10. Model Analysis and Constraint Propagation
 
 The WebIDE provides model-aware engineering analysis rather than limiting model checking to syntax.
 
@@ -256,7 +260,9 @@ Constraint propagation determines information that follows logically from the co
 
 For example, suppose a model constrains:
 
+```text
 airframeMass + batteryMass < 1.8 kg
+```
 
 Even if "airframeMass" does not yet have one fixed value, the WebIDE may be able to infer a range within which it must fall.
 
@@ -264,7 +270,7 @@ Such an inferred range is not the same as assigning a value. It represents somet
 
 ---
 
-11. Understanding Verification Results
+# 11. Understanding Verification Results
 
 Constraint and requirement analysis may produce several kinds of result.
 
@@ -281,7 +287,7 @@ A blank or undecided result should not automatically be interpreted as success.
 
 ---
 
-12. Solver-Based Analysis
+# 12. Solver-Based Analysis
 
 Some constraints require more advanced mathematical reasoning.
 
@@ -294,21 +300,23 @@ An SMT solver can determine whether a collection of constraints is:
 
 and may provide a witness assignment showing a set of values that satisfies the constraints.
 
-Example
+**Example**
 
 A result might state that a model is satisfiable when:
 
+```text
 duty = 0
+```
 
 Such a value is a witness demonstrating one solution; it does not necessarily mean that it is the only possible solution.
 
-Availability
+**Availability**
 
 Z3 is not available in the running build.
 
 ---
 
-13. REPL — Interactive Model Evaluation
+# 13. REPL — Interactive Model Evaluation
 
 The WebIDE contains an interactive REPL for evaluating expressions.
 
@@ -325,7 +333,7 @@ The REPL is useful for:
 
 ---
 
-14. Terminal
+# 14. Terminal
 
 The WebIDE includes a browser-based terminal.
 
@@ -347,7 +355,7 @@ Use the terminal's "help" command to see the command-line programs available in 
 
 ---
 
-15. SysML v2 Command-Line Tools
+# 15. SysML v2 Command-Line Tools
 
 The WebIDE terminal provides access to the SysML v2 CLI.
 
@@ -355,25 +363,26 @@ Because the current workspace is normally automatically selected as the model co
 
 The CLI capabilities shown during the demo included:
 
-Capability| Purpose
-Contextual JSON| Convert model content to contextual/interchange JSON
-Semantic diff| Compare models at the semantic level
-Format| Format textual SysML
-Validate| Detect model validation errors
-Lint| Apply model linting rules
-Verify| Verify requirements and constraints
-Evaluate| Evaluate KerML/SysML expressions
-Query| Query model content
-Inspect| Inspect elements, metaclasses, owners, and members
-Parse / AST| Parse model content and inspect the syntax tree
-PlantUML| Emit PlantUML-based diagram information
-Refactor| Perform model-aware refactoring operations
+| Capability | Purpose |
+| --- | --- |
+| Contextual JSON | Convert model content to contextual/interchange JSON |
+| Semantic diff | Compare models at the semantic level |
+| Format | Format textual SysML |
+| Validate | Detect model validation errors |
+| Lint | Apply model linting rules |
+| Verify | Verify requirements and constraints |
+| Evaluate | Evaluate KerML/SysML expressions |
+| Query | Query model content |
+| Inspect | Inspect elements, metaclasses, owners, and members |
+| Parse / AST | Parse model content and inspect the syntax tree |
+| PlantUML | Emit PlantUML-based diagram information |
+| Refactor | Perform model-aware refactoring operations |
 
 The CLI is primarily an advanced-user capability. Most normal model-authoring workflows can be performed directly through the graphical or textual WebIDE interfaces.
 
 ---
 
-16. Local Services
+# 16. Local Services
 
 The WebIDE can run or expose several engineering services locally.
 
@@ -388,7 +397,7 @@ The Services panel is considered an advanced-user feature.
 
 ---
 
-16.1 Viewing service logs
+## 16.1 Viewing service logs
 
 Open the Services panel to inspect logs from the local services.
 
@@ -401,7 +410,7 @@ This can be useful for:
 
 ---
 
-16.2 Calling service APIs
+## 16.2 Calling service APIs
 
 The Services interface also allows HTTP requests to be sent directly to the services.
 
@@ -413,7 +422,7 @@ Normal users should generally access model functionality through the higher-leve
 
 ---
 
-17. Flexo / MMS
+# 17. Flexo / MMS
 
 The WebIDE integrates with Flexo/MMS for model persistence and model revision management.
 
@@ -430,7 +439,7 @@ Remote Flexo instances can also be configured.
 
 ---
 
-18. Connecting to a Remote Model Repository
+# 18. Connecting to a Remote Model Repository
 
 A remote Flexo/SysML v2 service can be connected to the WebIDE.
 
@@ -438,15 +447,15 @@ Once connected, available projects can be enumerated and a remote project can be
 
 A typical workflow is:
 
-1. configure the remote service;
-2. select a remote project;
-3. check out the project;
-4. work locally in a WebIDE workspace;
-5. synchronize or commit model changes according to the configured workflow.
+# 1. configure the remote service;
+# 2. select a remote project;
+# 3. check out the project;
+# 4. work locally in a WebIDE workspace;
+# 5. synchronize or commit model changes according to the configured workflow.
 
 ---
 
-19. Tables and SQLite
+# 19. Tables and SQLite
 
 The WebIDE includes a graphical Tables interface backed by SQLite.
 
@@ -464,7 +473,7 @@ The SQLite implementation demonstrated in the browser runs as a WebAssembly modu
 
 ---
 
-20. Working with CSV Data
+# 20. Working with CSV Data
 
 CSV files can be viewed through a table-oriented user interface.
 
@@ -478,7 +487,7 @@ This is useful when engineering source information is naturally represented in t
 
 ---
 
-20.1 Filtering tabular data
+## 20.1 Filtering tabular data
 
 The WebIDE can assist in creating filters.
 
@@ -488,7 +497,7 @@ Selecting a value generated the corresponding textual filter expression interact
 
 ---
 
-20.2 Exporting filtered data
+## 20.2 Exporting filtered data
 
 After filtering a data set, the resulting view can be used for additional operations.
 
@@ -497,13 +506,13 @@ The demo included:
 - export to other formats;
 - loading the filtered data into a new SQL table.
 
-Current limitation
+**Current limitation**
 
 Some advanced table operations discussed during the meeting were not yet implemented, including convenient projection/hiding of selected columns before loading data into another schema.
 
 ---
 
-21. Data-to-Model Transformations
+# 21. Data-to-Model Transformations
 
 The WebIDE supports transformation of external engineering data into SysML v2 model content.
 
@@ -519,7 +528,7 @@ Possible source information includes:
 
 ---
 
-22. Creating a Transformation
+# 22. Creating a Transformation
 
 The demonstrated workflow included creating a Transform Pipeline.
 
@@ -536,7 +545,7 @@ The transcript does not establish the exact final UI labels for every field, so 
 
 ---
 
-23. TypeScript Transformation Environment
+# 23. TypeScript Transformation Environment
 
 When working with a TypeScript transformation, the WebIDE provides a model-aware TypeScript environment.
 
@@ -558,38 +567,38 @@ As a result, TypeScript autocomplete and type checking can understand both the m
 
 ---
 
-24. Running a Transformation
+# 24. Running a Transformation
 
 The TypeScript transformation used a recognized transformer file and default export.
 
 When the transformer is run, the WebIDE:
 
-1. opens the debug/output environment;
-2. executes the transformation;
-3. generates a summary;
-4. generates SysML model content;
-5. applies the workspace formatter;
-6. applies lint rules;
-7. reports any lint warnings;
-8. stages the resulting model changes as a diff.
+# 1. opens the debug/output environment;
+# 2. executes the transformation;
+# 3. generates a summary;
+# 4. generates SysML model content;
+# 5. applies the workspace formatter;
+# 6. applies lint rules;
+# 7. reports any lint warnings;
+# 8. stages the resulting model changes as a diff.
 
 This allows generated changes to be inspected before becoming part of the accepted model.
 
 ---
 
-25. Reviewing Generated Changes
+# 25. Reviewing Generated Changes
 
 Generated model changes are presented for review.
 
 Before applying a transformation result:
 
-1. inspect the generated summary;
-2. review the model diff;
-3. review validation/lint findings;
-4. verify that the generated elements are appropriate;
-5. accept or reject the proposed changes.
+# 1. inspect the generated summary;
+# 2. review the model diff;
+# 3. review validation/lint findings;
+# 4. verify that the generated elements are appropriate;
+# 5. accept or reject the proposed changes.
 
-Current implementation note
+**Current implementation note**
 
 The transformation staging/rejection mechanism as an area requiring additional tests and guardrails.
 
@@ -597,7 +606,7 @@ Users should therefore review transformation results carefully.
 
 ---
 
-26. Generated Model Elements
+# 26. Generated Model Elements
 
 Elements created through a transformation are visually distinguished from manually authored model content.
 
@@ -614,7 +623,7 @@ This is intended to prevent divergence between:
 
 ---
 
-27. Transformation Provenance
+# 27. Transformation Provenance
 
 The WebIDE records provenance for generated model elements.
 
@@ -631,20 +640,20 @@ This allows the WebIDE to identify where generated content came from and whether
 
 ---
 
-28. Updating Source Data
+# 28. Updating Source Data
 
 When authoritative source data changes:
 
-1. edit the source data, for example "requirements.csv";
-2. rerun the transformer;
-3. review the generated summary and diff;
-4. accept the appropriate model changes.
+# 1. edit the source data, for example "requirements.csv";
+# 2. rerun the transformer;
+# 3. review the generated summary and diff;
+# 4. accept the appropriate model changes.
 
 Do not manually modify generated model content when the source data should remain authoritative.
 
 ---
 
-29. Detecting Changed Transformations
+# 29. Detecting Changed Transformations
 
 The WebIDE can detect when a transformation has changed since model content was generated.
 
@@ -657,7 +666,7 @@ This helps prevent users from assuming that generated model content is up to dat
 
 ---
 
-30. Workspace Revision History
+# 30. Workspace Revision History
 
 The WebIDE maintains automatic revision history.
 
@@ -677,23 +686,23 @@ Text files are represented using textual changes, while binary files require dif
 
 ---
 
-31. Git Integration
+# 31. Git Integration
 
 The workspace can also be managed as a Git repository.
 
 A typical workflow is:
 
-1. initialize Git for the workspace;
-2. create an initial commit;
-3. continue working normally;
-4. allow the WebIDE to maintain fine-grained automatic revisions;
-5. create intentional Git commits as meaningful engineering checkpoints.
+# 1. initialize Git for the workspace;
+# 2. create an initial commit;
+# 3. continue working normally;
+# 4. allow the WebIDE to maintain fine-grained automatic revisions;
+# 5. create intentional Git commits as meaningful engineering checkpoints.
 
 Creating a Git commit promotes that workspace state to an anchored human checkpoint. Fine-grained autosave revisions around that checkpoint may then be coalesced while retaining recoverability.
 
 ---
 
-32. Git and Flexo Commit Association
+# 32. Git and Flexo Commit Association
 
 When both Git and Flexo are used, a Git commit can be associated with the corresponding model commit.
 
@@ -706,19 +715,19 @@ The Git commit is being associated with the Flexo commit.
 
 ---
 
-33. Autosave versus Git Commit
+# 33. Autosave versus Git Commit
 
 The revision system and Git solve different problems.
 
-Automatic revisions
+**Automatic revisions**
 
 Provide fine-grained history while you work.
 
-Git commits
+**Git commits**
 
 Represent deliberate human checkpoints with commit messages and support normal Git workflows.
 
-Flexo commits
+**Flexo commits**
 
 Represent model repository states and can be associated with Git checkpoints.
 
@@ -726,7 +735,7 @@ Users therefore do not need to create a Git commit for every small edit.
 
 ---
 
-34. Undo versus Revision History
+# 34. Undo versus Revision History
 
 Normal editor Undo is separate from the workspace revision-history system.
 
@@ -741,16 +750,16 @@ Use:
 
 ---
 
-35. Restoring an Earlier Revision
+# 35. Restoring an Earlier Revision
 
 The WebIDE uses a non-destructive recovery mechanism.
 
 When you restore an earlier state:
 
-1. the current state is preserved;
-2. the WebIDE computes the difference between the current state and the selected previous revision;
-3. that change is applied;
-4. the restoration becomes a new revision.
+# 1. the current state is preserved;
+# 2. the WebIDE computes the difference between the current state and the selected previous revision;
+# 3. that change is applied;
+# 4. the restoration becomes a new revision.
 
 Nothing later in the history is deleted.
 
@@ -758,7 +767,7 @@ This approach is referred to as “always forward.”
 
 ---
 
-36. Shadow Git History
+# 36. Shadow Git History
 
 Fine-grained WebIDE revisions can also be represented in a private shadow tree in Git.
 
@@ -772,7 +781,7 @@ Most users can simply work with the normal revision-history interface.
 
 ---
 
-37. Model Quality and Flexo
+# 37. Model Quality and Flexo
 
 Git can contain intermediate engineering work, including incomplete model states.
 
@@ -792,12 +801,13 @@ This allows users to continue version-controlling incomplete work in Git while k
 
 ---
 
-38. Advanced Data and API Workflows
+# 38. Advanced Data and API Workflows
 
 The WebIDE is intended to support users who need to combine modeling with engineering automation.
 
 An advanced workflow might therefore include:
 
+```text
 External engineering data
         ↓
 CSV / SQL
@@ -815,27 +825,28 @@ Accept model changes
 Commit workspace to Git
         ↓
 Commit valid model state to Flexo
+```
 
 The WebIDE provides these capabilities within one workspace so that the associated artifacts can remain traceable.
 
 ---
 
-39. Recommended User Workflow
+# 39. Recommended User Workflow
 
 For normal engineering work, the following workflow is recommended.
 
-Step 1 — Open or create a workspace
+**Step 1 — Open or create a workspace**
 
 Create a project, clone a Git repository, or check out a project from the SysML v2 service.
 
-Step 2 — Edit the model
+**Step 2 — Edit the model**
 
 Use either:
 
 - textual SysML editing; or
 - graphical modeling.
 
-Step 3 — Resolve problems
+**Step 3 — Resolve problems**
 
 Review:
 
@@ -846,7 +857,7 @@ Review:
 
 Apply quick fixes where appropriate.
 
-Step 4 — Review analysis
+**Step 4 — Review analysis**
 
 Where relevant, review:
 
@@ -857,11 +868,11 @@ Where relevant, review:
 
 Do not interpret an undecided result as a successful verification.
 
-Step 5 — Integrate engineering data
+**Step 5 — Integrate engineering data**
 
 If model information originates in CSV, SQL, or another structured source, use a transformation rather than manually duplicating the information.
 
-Step 6 — Review generated changes
+**Step 6 — Review generated changes**
 
 Inspect:
 
@@ -871,19 +882,19 @@ Inspect:
 - lint results;
 - provenance.
 
-Step 7 — Create a Git checkpoint
+**Step 7 — Create a Git checkpoint**
 
 When the workspace reaches a meaningful state, create a Git commit.
 
-Step 8 — Promote valid model states
+**Step 8 — Promote valid model states**
 
 Synchronize valid model states with Flexo according to the project's model-management policy.
 
 ---
 
-40. Best Practices
+# 40. Best Practices
 
-Preserve the complete engineering workspace
+**Preserve the complete engineering workspace**
 
 Do not version only the SysML model if scripts, CSV files, or transformations are necessary to understand or reproduce it.
 
@@ -891,13 +902,13 @@ Git should normally contain the entire engineering workspace.
 
 ---
 
-Keep authoritative source information authoritative
+**Keep authoritative source information authoritative**
 
 If a model element is generated from another source, modify the source and regenerate the model rather than editing the generated element manually.
 
 ---
 
-Use meaningful Git checkpoints
+**Use meaningful Git checkpoints**
 
 Allow automatic revisions to capture small changes.
 
@@ -905,7 +916,7 @@ Use Git commits for intentional engineering milestones.
 
 ---
 
-Review generated content
+**Review generated content**
 
 Transformation output should be treated like generated code:
 
@@ -916,19 +927,19 @@ Transformation output should be treated like generated code:
 
 ---
 
-Name model elements when practical
+**Name model elements when practical**
 
 Named elements provide more reliable synchronization between textual and graphical representations than unnamed elements.
 
 ---
 
-Do not rely solely on browser storage
+**Do not rely solely on browser storage**
 
 Use Git, Flexo, or another persistent repository for important projects.
 
 ---
 
-Understand verification results
+**Understand verification results**
 
 Distinguish between:
 
@@ -942,26 +953,27 @@ These represent different engineering conclusions.
 
 ---
 
-41. Advanced Features
+# 41. Advanced Features
 
 The following features are intended primarily for advanced users:
 
-Feature| Typical User
-Terminal| Automation developer / power user
-SysML CLI| Advanced modeler / developer
-REPL| Analyst / developer
-Services panel| Developer / administrator
-Direct HTTP calls| Integration developer
-Flexo/MMS internals| Model repository administrator
-Transformation scripting| Automation/model integration developer
-SQL database| Analyst / integration developer
-Shadow Git history| Configuration-management expert
+| Feature | Typical User |
+| --- | --- |
+| Terminal | Automation developer / power user |
+| SysML CLI | Advanced modeler / developer |
+| REPL | Analyst / developer |
+| Services panel | Developer / administrator |
+| Direct HTTP calls | Integration developer |
+| Flexo/MMS internals | Model repository administrator |
+| Transformation scripting | Automation/model integration developer |
+| SQL database | Analyst / integration developer |
+| Shadow Git history | Configuration-management expert |
 
 Most everyday SysML modeling does not require direct interaction with these capabilities.
 
 ---
 
-42. Current Limitations Identified in the Demo
+# 42. Current Limitations Identified in the Demo
 
 Graphical/textual identity preservation
 
@@ -993,69 +1005,70 @@ A formal project/package dependency manifest comparable to software package-mana
 
 ---
 
-43. Feature Summary
+# 43. Feature Summary
 
-Area| Key Capabilities
-Modeling| Textual SysML v2/KerML and graphical modeling
-IDE assistance| Diagnostics, linting, formatting, quick fixes
-Analysis| Evaluation, requirement verification, constraint propagation
-Solver| SMT/Z3-based reasoning where available
-Data| CSV views, filters, SQLite tables and SQL
-Transformation| Typed transformation scripts, generated SysML, provenance
-CLI| Model conversion, query, validation, diff, formatting and analysis
-Scripting| Terminal, Bash-style scripting, REPL, TypeScript; Python integration discussed
-Repository| Local/remote SysML v2 and Flexo/MMS
-Version control| Autosave revisions, Git and Flexo association
-Recovery| Non-destructive rollback and shadow revision history
-Services| Local SysML v2, MMS, RDF and SQLite services
-Integration| Direct HTTP/API access for advanced users
+| Area | Key Capabilities |
+| --- | --- |
+| Modeling | Textual SysML v2/KerML and graphical modeling |
+| IDE assistance | Diagnostics, linting, formatting, quick fixes |
+| Analysis | Evaluation, requirement verification, constraint propagation |
+| Solver | SMT/Z3-based reasoning where available |
+| Data | CSV views, filters, SQLite tables and SQL |
+| Transformation | Typed transformation scripts, generated SysML, provenance |
+| CLI | Model conversion, query, validation, diff, formatting and analysis |
+| Scripting | Terminal, Bash-style scripting, REPL, TypeScript; Python integration discussed |
+| Repository | Local/remote SysML v2 and Flexo/MMS |
+| Version control | Autosave revisions, Git and Flexo association |
+| Recovery | Non-destructive rollback and shadow revision history |
+| Services | Local SysML v2, MMS, RDF and SQLite services |
+| Integration | Direct HTTP/API access for advanced users |
 
 ---
 
-44. Terminology
+# 44. Terminology
 
-Workspace
+**Workspace**
 The complete set of model files, data, scripts, and other files associated with an engineering project.
 
-Revision
+**Revision**
 A fine-grained automatically recorded change to the workspace.
 
-Git Commit
+**Git Commit**
 A deliberate workspace checkpoint stored through Git.
 
-Flexo Commit
+**Flexo Commit**
 A model repository revision representing a SysML model state.
 
-Model Context
+**Model Context**
 The SysML model currently loaded and used implicitly by WebIDE tooling.
 
-Lint
+**Lint**
 A modeling-quality rule that may identify questionable but syntactically valid constructs.
 
-Constraint Propagation
+**Constraint Propagation**
 Inference of values or ranges that follow from the model's constraints.
 
-Witness Assignment
+**Witness Assignment**
 One set of values demonstrating that a constraint system can be satisfied.
 
-Transformation
+**Transformation**
 A programmatic process for converting external engineering information into SysML model content.
 
-Provenance
+**Provenance**
 Metadata identifying the source and transformation responsible for generated model content.
 
-Generated Element
+**Generated Element**
 A SysML model element produced from another engineering source rather than manually authored.
 
-MMS
+**MMS**
 The model-management layer beneath the SysML v2 service in the demonstrated architecture.
 
-Shadow History
+**Shadow History**
 A Git-backed representation of the WebIDE's fine-grained automatic revision history.
 
 ---
 
-45. Important Usage Note
+# 45. Important Usage Note
 
 The WebIDE provides modeling, validation, transformation, and analysis capabilities intended to assist systems engineering work.
 
