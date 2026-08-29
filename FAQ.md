@@ -40,7 +40,7 @@ To workshop a query, create a file with the appropriate extension in your worksp
 
 For example, create a `.json` or `.jsonc` file to develop a JSON-based model query:
 
-![JSON query example](images/queries01.png)
+![JSON query example](images/Queries01.png)
 
 Similarly:
 
