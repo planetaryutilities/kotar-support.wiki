@@ -4,6 +4,10 @@ No. The WebIDE is a **serverless web application** that runs locally in your bro
 
 Model processing and normal file operations happen locally. Your workspace does not need to be uploaded to a WebIDE backend in order to edit, parse, validate, visualize, or otherwise work with your models.
 
+The following diagram shows the deployment architecture. Components inside the **Laptop** boundary execute locally. Connections to enterprise services such as a remote Flexo repository are optional.
+
+![WebIDE deployment architecture](https://raw.githubusercontent.com/planetaryutilities/webide-support/main/images/WebIDE-Architecture.png)
+
 The WebIDE also supports direct access to files on your machine through the browser's **File System Access** capabilities.
 
 This is different from web applications where the browser primarily acts as a front end and sends your content to a remote server for processing.
