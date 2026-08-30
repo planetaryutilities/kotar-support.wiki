@@ -47,3 +47,18 @@ Similarly:
 * Use `.rq` files for **SPARQL queries against MMS**
 * Use `.sql` files for **SQL queries against the relational database**
 * Use `.kq` files for **KerML queries against the live, in-memory model**
+
+# Why are some SysML v2 properties missing when I query the RDF graph?
+
+The RDF graph uses a **minified storage representation** of the SysML v2 model. To reduce database size and avoid storing redundant information, `flexo-sysml` does not persist properties that are implied by the model or can be re-derived from other information.
+
+This does **not** mean that these properties are lost. When accessing the model through the SysML v2 service endpoints, the service reconstructs the omitted properties and returns the expected SysML v2 representation.
+
+As a result, there is an important distinction between:
+
+* **SysML v2 API queries** — return the reconstructed SysML v2 model, including properties that can be derived from the stored representation.
+* **Direct SPARQL queries against the RDF graph** — currently operate on the lower-level, minified RDF storage representation and may therefore not expose all properties that would appear in the SysML v2 API representation.
+
+A future capability is planned to provide a **SysML v2 view of the RDF graph** for SPARQL queries. This may use a rule engine or "magic property" layer to derive the omitted properties dynamically, allowing SPARQL queries to operate against a logically fully materialized SysML v2 representation without requiring all derived information to be physically stored in the graph.
+
+> **Note:** This SysML v2 SPARQL view has not yet been implemented. When writing `.rq` queries today, be aware that you are querying the minified RDF storage representation directly.
