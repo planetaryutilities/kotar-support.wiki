@@ -208,3 +208,211 @@ There are two primary deployment approaches:
 * **Desktop installation** — installable locally for environments where a browser-hosted deployment is not appropriate.
 
 A shared backend is only required for capabilities that inherently require shared services, such as collaborative model repository access.
+
+# Can the WebIDE run locally and connect to our GitLab?
+
+Yes.
+
+The WebIDE can run entirely on the user's machine and use normal Git repositories for source control. A separately deployed Flexo backend is not required.
+
+For a GitLab-based workflow, the WebIDE can be configured to use the Git repository associated with a project for cloning, pulling, committing, and pushing model and workspace files.
+
+The local Flexo instance continues to run in the browser and can be used alongside Git. A remote Flexo deployment is optional and only needed if you want shared model-repository capabilities in addition to Git.
+
+# Do we need to deploy a Flexo server if we already use GitLab?
+
+No.
+
+Flexo is included as a **local, in-browser service** and does not require a separately deployed backend.
+
+If GitLab is your existing collaboration and source-control platform, you can initially use GitLab as the remote Git backend without deploying an enterprise Flexo instance.
+
+A remote Flexo instance can be added later if you want shared model-repository features such as persistent model identities, model queries, clone/push/pull of graph-based model revisions, or other collaborative Flexo capabilities.
+
+# Can the WebIDE be deployed behind our existing OAuth2 authentication?
+
+Technically, yes.
+
+Deploying the WebIDE behind an OAuth2 authentication proxy is feasible. For example, an organization could place the WebIDE behind an OAuth2 proxy or similar middleware and use its existing identity provider for authentication.
+
+The exact deployment and integration approach depends on the organization's infrastructure and still requires some deployment-specific configuration.
+
+# Can we launch the WebIDE already connected to a specific Git repository?
+
+This is an intended deployment workflow.
+
+A user could, for example, select **Open in WebIDE** from another engineering portal and launch the WebIDE with the appropriate project and Git remote already configured.
+
+This would allow an organization to integrate the WebIDE into an existing engineering environment without requiring users to manually configure the repository each time.
+
+Some of the packaging and deployment details for this workflow are still being developed.
+
+# Is the WebIDE open source?
+
+The WebIDE itself is **free to use but is not open source**.
+
+The underlying OpenMBEE SysML v2 kernel is being released as open source under the Apache 2.0 license.
+
+The kernel provides the core SysML v2 capabilities used by the WebIDE, including parsing, validation, command-line tooling, and model-processing functionality.
+
+# Can I use the SysML v2 kernel outside the WebIDE?
+
+Yes.
+
+The kernel is intended to be usable independently of the WebIDE, including through command-line tools and SDKs.
+
+This allows applications, scripts, CI/CD pipelines, engineering tools, and other integrations to use the same SysML v2 parsing and model-processing capabilities without requiring the WebIDE itself.
+
+# Will there be Python bindings for the SysML v2 kernel?
+
+Yes. Python support is planned as part of the SysML v2 SDK.
+
+The goal is to allow developers to install and use the SysML v2 kernel directly from a Python environment, so Python-based engineering tools can parse, inspect, generate, and manipulate SysML v2 models without depending on the WebIDE.
+
+Python SDK support is still under development.
+
+# What other programming-language SDKs are planned?
+
+The SysML v2 SDK is being developed for multiple programming environments, including:
+
+* Python
+* TypeScript
+* C#
+
+The intention is to make the kernel usable as a general-purpose SysML v2 library for applications, automation, CI/CD pipelines, and engineering-tool integrations.
+
+# Can I use the kernel from TypeScript code outside the WebIDE?
+
+That is the intended direction.
+
+The WebIDE already uses strongly typed TypeScript interfaces for scripting and transformations. The longer-term goal is for the same capabilities to be available as a reusable SDK dependency outside the WebIDE.
+
+Standalone SDK packaging and usage are still being finalized.
+
+# Does the WebIDE support scripting and transformations?
+
+Yes.
+
+The WebIDE supports scripting and model transformations directly in the workspace.
+
+For example, tabular data such as CSV files can be loaded, filtered, and transformed into SysML v2 model elements using transformation scripts.
+
+The WebIDE currently supports scripting with technologies including:
+
+* TypeScript
+* Python
+
+Transformation scripts can work with workspace files, structured data, model elements, and other local data sources.
+
+# Can external engineering tools connect to the model while the WebIDE is running?
+
+Yes.
+
+The local Flexo stack exposes the standard **SysML v2 API**, even though it is running locally with the WebIDE.
+
+This means other local engineering tools can interact with the active model through the SysML v2 API.
+
+For example, a locally running Jupyter environment or another engineering application can query or modify the model through the API while the user is working in the WebIDE.
+
+# Can specialty engineering tools update the model and have the changes appear in the WebIDE?
+
+This is an important intended integration pattern.
+
+Because the WebIDE operates on a live SysML v2 model and exposes the SysML v2 API, external tools can potentially interact with the same model session.
+
+This enables workflows where specialty engineering tools perform analyses or generate model changes and those changes are reflected back into the engineering environment.
+
+The exact live synchronization and integration mechanisms for external tools are still being developed.
+
+# Can the WebIDE be integrated with analysis and optimization tools?
+
+Yes.
+
+A core design goal is to make SysML v2 the integration layer between systems models and discipline-specific engineering tools.
+
+External tools can interact with the model through:
+
+* SysML v2 APIs
+* SDKs
+* Scripts and transformation pipelines
+* Git-based workflows
+* Model queries
+
+This makes it possible to integrate analysis, optimization, requirements, simulation, and other engineering tools into automated digital-engineering workflows.
+
+# Does the WebIDE support CI/CD workflows?
+
+Yes.
+
+Automation and CI/CD are core design goals of the WebIDE and the surrounding SysML v2 tooling.
+
+Git repositories can contain not only SysML v2 models, but also scripts, analysis code, transformations, and other supporting files.
+
+These artifacts can then participate in normal Git-based CI/CD workflows for tasks such as:
+
+* Model validation
+* Model transformations
+* Analysis execution
+* Verification
+* Documentation generation
+* Integration with external engineering tools
+
+Flexo can be used alongside Git when model-aware persistence and repository capabilities are required.
+
+# Can model changes be tracked with normal Git?
+
+Yes.
+
+Git can track the complete workspace, including:
+
+* `.sysml` files
+* Python scripts
+* TypeScript scripts
+* Configuration files
+* Data files
+* Other engineering artifacts
+
+The WebIDE can use Git and Flexo together. Git provides conventional source-control history, while Flexo provides model-aware persistence and identity management.
+
+When a Git commit is created, it can be associated with the corresponding Flexo model revision.
+
+# What happens if someone edits the SysML v2 files outside the WebIDE?
+
+External editing is supported.
+
+Users can clone a repository, edit the SysML v2 text using another editor, and push those changes through normal Git workflows.
+
+The WebIDE and kernel can reconstruct model information from the changed textual notation when the files are loaded again.
+
+However, preservation of persistent model identities across arbitrary text-only edits is currently a **best-effort process**. Model identity is more reliable when changes are made through tooling that integrates the SysML v2 kernel.
+
+# Does the WebIDE support document generation?
+
+Document generation is under active development.
+
+The planned approach is based on the OpenMBEE View Editor concept, where model information can be transcluded into model-based documents.
+
+The SysML v2 implementation is intended to use:
+
+* Views
+* Viewpoints
+* Queries
+* Model-linked document content
+
+This will support generation of documents that remain connected to the underlying SysML v2 model.
+
+# Can a SysML v2 View defined in the model be opened directly as a diagram?
+
+This is on the roadmap but is not yet implemented.
+
+The goal is to allow SysML v2 Views and Viewpoints defined in textual notation to drive graphical and document-oriented representations inside the WebIDE.
+
+# How does the WebIDE support AI and LLM integration?
+
+The broader Starforge environment uses SysML v2 as a semantic backbone for AI-assisted engineering.
+
+The general approach is to allow AI systems to interact with structured engineering models, rather than treating engineering information only as unstructured text.
+
+This can enable AI-assisted workflows involving model queries, analysis, transformations, engineering automation, and interaction with other digital-engineering services.
+
+More detailed AI integration capabilities are part of the broader Starforge platform rather than only the standalone WebIDE.
