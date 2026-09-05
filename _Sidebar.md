@@ -5,6 +5,7 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [User Manual](User-Manual)
+- [Features](Features)
 
 **Help**
 
