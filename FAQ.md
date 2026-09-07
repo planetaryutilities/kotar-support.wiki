@@ -211,13 +211,18 @@ A shared backend is only required for capabilities that inherently require share
 
 # Can the WebIDE run locally and connect to our GitLab?
 
-Yes.
+Yes, with some current limitations.
 
-The WebIDE can run entirely on the user's machine and use normal Git repositories for source control. A separately deployed Flexo backend is not required.
+The WebIDE can use GitLab as the remote Git repository for model and workspace files. A separately deployed Flexo backend is not required.
 
-For a GitLab-based workflow, the WebIDE can be configured to use the Git repository associated with a project for cloning, pulling, committing, and pushing model and workspace files.
+Currently:
 
-The local Flexo instance continues to run in the browser and can be used alongside Git. A remote Flexo deployment is optional and only needed if you want shared model-repository capabilities in addition to Git.
+* GitLab repositories can be accessed using the WebIDE's built-in terminal.
+* Git operations are routed through a same-origin Git proxy.
+* The graphical **Open from GitHub** workflow currently only accepts `github.com` repository URLs.
+* Direct GitLab support in the graphical clone workflow is planned.
+
+> **Note:** GitLab integration is currently being validated. If you encounter an issue with clone, fetch, pull, or push, please report it through the WebIDE support repository.
 
 # Do we need to deploy a Flexo server if we already use GitLab?
 
@@ -229,13 +234,113 @@ If GitLab is your existing collaboration and source-control platform, you can in
 
 A remote Flexo instance can be added later if you want shared model-repository features such as persistent model identities, model queries, clone/push/pull of graph-based model revisions, or other collaborative Flexo capabilities.
 
+# How do I connect the WebIDE to GitLab?
+
+The current deployment approach uses a same-origin Git proxy.
+
+1. Deploy the WebIDE static application.
+2. Provide a Git proxy at `/git-proxy/` on the same origin as the WebIDE.
+3. Configure the proxy to forward Git smart-HTTP requests to your GitLab server.
+4. Have the proxy attach the required GitLab credentials server-side.
+5. Clone the GitLab repository using the WebIDE terminal:
+
+```bash
+git clone https://<gitlab-host>/<group>/<project>.git
+```
+
+The GitLab credential can be held by the proxy and does not need to be exposed to the browser.
+
+# What does the Git proxy need to support?
+
+The WebIDE Git client follows the isomorphic-git CORS proxy convention.
+
+By default, Git requests are routed through:
+
+```text
+/git-proxy/
+```
+
+A request to:
+
+```text
+/git-proxy/<host>/<path>
+```
+
+is forwarded to:
+
+```text
+https://<host>/<path>
+```
+
+The proxy needs to support the standard Git smart-HTTP operations used for clone, fetch, pull, and push, including:
+
+* `GET /info/refs?service=git-upload-pack`
+* `POST /git-upload-pack`
+* `git-receive-pack` for push operations
+
+Relevant headers, including `authorization`, `content-type`, `accept`, and `git-protocol`, should be forwarded appropriately.
+
+> **Note:** The exact proxy requirements are still being validated against GitLab deployments.
+
+# Can we keep our GitLab credentials out of the browser?
+
+Yes.
+
+The recommended deployment keeps the GitLab credential in the server-side Git proxy.
+
+The proxy attaches the credential when forwarding Git requests to GitLab, so the credential does not need to be exposed to browser-side WebIDE code.
+
+# Can we use a different Git proxy URL?
+
+Yes.
+
+The default Git proxy path is:
+
+```text
+/git-proxy/
+```
+
+When using the built-in terminal, another proxy can currently be selected using the `GIT_CORS_PROXY` environment variable.
+
+Deployment-level configuration of the proxy URL is planned so administrators can configure the proxy once for an entire WebIDE deployment.
+
+# Why can't I open a GitLab repository using "Open from GitHub"?
+
+The current graphical clone workflow only accepts `github.com` repository URLs.
+
+Until GitLab support is added to the graphical clone workflow, use the built-in terminal:
+
+```bash
+git clone https://<gitlab-host>/<group>/<project>.git
+```
+
+Direct GitLab support in the graphical clone workflow is planned.
+
+# Do we need to deploy a Flexo server if we already use GitLab?
+
+No.
+
+Flexo is included as a local, in-browser service and does not require a separately deployed backend.
+
+If GitLab is your existing collaboration and source-control platform, GitLab can be used as the remote Git backend while the local Flexo instance continues to run in the browser.
+
+A remote Flexo instance is only required if shared model-repository capabilities are desired in addition to Git-based collaboration.
+
+
 # Can the WebIDE be deployed behind our existing OAuth2 authentication?
 
-Technically, yes.
+Yes.
 
-Deploying the WebIDE behind an OAuth2 authentication proxy is feasible. For example, an organization could place the WebIDE behind an OAuth2 proxy or similar middleware and use its existing identity provider for authentication.
+The WebIDE is a static web application and can be deployed behind an OAuth2 authentication proxy or similar middleware using an organization's existing identity provider.
 
-The exact deployment and integration approach depends on the organization's infrastructure and still requires some deployment-specific configuration.
+For a GitLab deployment, the WebIDE and its `/git-proxy/` should normally be exposed through the same origin. This avoids introducing an additional browser CORS boundary between the WebIDE and Git proxy.
+
+Authentication can therefore be separated into:
+
+* **WebIDE authentication** — OAuth2 Proxy or another identity provider authenticates users accessing the WebIDE.
+* **GitLab authentication** — the Git proxy authenticates outbound Git operations to GitLab.
+
+The exact configuration depends on the organization's infrastructure.
 
 # Can we launch the WebIDE already connected to a specific Git repository?
 
@@ -247,9 +352,17 @@ This would allow an organization to integrate the WebIDE into an existing engine
 
 Some of the packaging and deployment details for this workflow are still being developed.
 
+# Can we launch the WebIDE already connected to a specific Git repository?
+
+This is an intended deployment workflow but is not yet fully implemented.
+
+For example, an engineering portal could provide an **Open in WebIDE** action that launches the WebIDE with the appropriate project, Git remote, and deployment configuration.
+
+Until this workflow is available, GitLab repositories can be cloned using the built-in terminal.
+
 # Is the WebIDE open source?
 
-The WebIDE itself is **free to use but is not open source**.
+The WebIDE itself is **permanently free to use but is not open source**.
 
 The underlying OpenMBEE SysML v2 kernel is being released as open source under the Apache 2.0 license.
 
