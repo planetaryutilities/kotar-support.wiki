@@ -1,4 +1,4 @@
-# Starforge WebIDE Documentation
+# Starforge Kotar Documentation
 
 Welcome to the Starforge WebIDE documentation.
 
