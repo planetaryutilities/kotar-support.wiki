@@ -9,6 +9,7 @@ Starforge WebIDE is a browser-based environment for working with SysML v2 models
 - [Getting Started](Getting-Started)
 - [User Manual](User-Manual)
 - [Features](Features)
+- [Installation](Installation)
 
 ## Help
 
