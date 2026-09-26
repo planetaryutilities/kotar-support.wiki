@@ -453,6 +453,46 @@ A typical workflow is:
 4. work locally in a WebIDE workspace;
 5. synchronize or commit model changes according to the configured workflow.
 
+## Steps to configure a remote SysML/MMS service. 
+
+1. **Open the Flexo panel.** In the bottom panel, click the **FLEXO** tab (next to Problems). The built-in Mesh SysMLv2 connection is active by default.
+
+2. **Go to Manage connections.** Click the connection dropdown (showing "Mesh SysMLv2 /svc/sysmlv2") and choose **Manage connections…**. This lists the two built-in connections, Mesh MMS and Mesh SysMLv2. Neither can be edited.
+
+3. **Open settings.json.** Click **Open settings.json** in the top right of the Connections view. This opens your User settings file in the editor.
+
+4. **Add a `sysmlv2.flexo.connections` block.** It accepts MMS and SysMLv2 connections in the following format.
+
+```json
+   "sysmlv2.flexo.connections": [
+     {
+       "name": "<connection-name>",
+       "kind": "mms",
+       "url": "<mms-url>",
+       "token": "<your-token>",
+       "readOnly": true
+     },
+     {
+       "name": "<connection-name>",
+       "kind": "sysmlv2",
+       "url": "<sysmlv2-url>",
+       "token": "<your-token>",
+       "mms": "<mms-connection-name>"
+     }
+   ]
+```
+> Do not include the "Bearer " prefix with your token.
+
+5. **Save the file.** 
+
+6. **Select the new connection.** Go back to the Flexo tab, pick your connection from the dropdown, and confirm your projects load.
+
+7. Right click a project and select "Clone"
+
+## Using the form instead
+
+The **+ Add connection** form has the same fields: Name, Kind (MMS or SysMLv2), URL, Token, History limit (MMS only), linked MMS (SysMLv2 only), a Read-only checkbox, and a User vs. Workspace settings layer.
+
 ---
 
 # 19. Tables and SQLite
