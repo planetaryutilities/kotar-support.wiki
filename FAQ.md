@@ -544,3 +544,12 @@ To share a comment through the remote Flexo, write it as a model comment:
 ```
 
 > **Note:** `//` notes stay in the `.sysml` text, so they are still shared if you collaborate through Git. They are only left out of Flexo, which stores the model rather than the text.
+
+# Why doesn't my remote Flexo connection appear when I open the WebIDE on another machine?
+
+Remote Flexo connections are saved locally, not to your account.
+
+The WebIDE is a serverless application, so settings such as remote Flexo connections are stored in your local browser environment, the same way the local Flexo repository is. They are not synced between machines, browsers, or browser profiles.
+
+If you use the WebIDE on more than one machine, add the remote Flexo connection to the settings JSON on each one:
+
