@@ -534,7 +534,7 @@ More detailed AI integration capabilities are part of the broader Starforge plat
 
 In SysML v2, `//` creates a **note**, which the textual notation ignores. It is not a model element. `/* ... */` creates a **Comment**, which is a real element in the model.
 
-When you add a `//` note, the text of the file changes, so the WebIDE still records an automatic local Flexo commit. But the model itself hasn't changed. The **Model Remotes** panel compares model revisions, so it has nothing to show as **Ahead** and nothing to push.
+When you add a `//` note, the text of the file changes, so Kotar still records an automatic local Flexo commit. But the model itself hasn't changed. The **Model Remotes** panel compares model revisions, so it has nothing to show as **Ahead** and nothing to push.
 
 To share a comment through the remote Flexo, write it as a model comment:
 
@@ -549,7 +549,7 @@ To share a comment through the remote Flexo, write it as a model comment:
 
 Remote Flexo connections are saved locally, not to your account.
 
-The WebIDE is a serverless application, so settings such as remote Flexo connections are stored in your local browser environment, the same way the local Flexo repository is. They are not synced between machines, browsers, or browser profiles.
+The Kotar is a serverless application, so settings such as remote Flexo connections are stored in your local browser environment, the same way the local Flexo repository is. They are not synced between machines.
 
-If you use the WebIDE on more than one machine, add the remote Flexo connection to the settings JSON on each one:
+If you use the Kotar on more than one machine, add the remote Flexo connection to the settings JSON on each one.
 
