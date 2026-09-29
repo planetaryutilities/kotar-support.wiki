@@ -529,3 +529,18 @@ The general approach is to allow AI systems to interact with structured engineer
 This can enable AI-assisted workflows involving model queries, analysis, transformations, engineering automation, and interaction with other digital-engineering services.
 
 More detailed AI integration capabilities are part of the broader Starforge platform rather than only the standalone WebIDE.
+
+# Why can't I push a `//` comment to the remote Flexo?
+
+In SysML v2, `//` creates a **note**, which the textual notation ignores. It is not a model element. `/* ... */` creates a **Comment**, which is a real element in the model.
+
+When you add a `//` note, the text of the file changes, so the WebIDE still records an automatic local Flexo commit. But the model itself hasn't changed. The **Model Remotes** panel compares model revisions, so it has nothing to show as **Ahead** and nothing to push.
+
+To share a comment through the remote Flexo, write it as a model comment:
+
+```sysml
+/* This comment is part of the model and will be pushed. */
+// This note is ignored by the model and will not be pushed.
+```
+
+> **Note:** `//` notes stay in the `.sysml` text, so they are still shared if you collaborate through Git. They are only left out of Flexo, which stores the model rather than the text.
