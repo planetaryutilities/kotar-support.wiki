@@ -117,6 +117,7 @@ As you work, Kotar provides IDE-style assistance such as:
 * linting and quick fixes
 
 Example: quickly jump to the definition of a usage by right-click >> Go to Definition or using the keyboard shortcut (cmd F12).
+
 <img width="708" height="352" alt="four2" src="https://github.com/user-attachments/assets/bda276d5-fbf9-4c04-8736-4817e4930fa6" />
 
 Detected model problems are shown using familiar severity levels such as:
