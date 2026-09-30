@@ -4,11 +4,11 @@
 
 # 1. Introduction
 
-The SysML v2 WebIDE is an integrated engineering environment for working with SysML v2 and KerML models.
+Kotar is an integrated engineering environment for working with SysML v2 and KerML models.
 
 It combines familiar software-development IDE capabilities with model-based systems engineering functionality. Users can author textual SysML v2, work with graphical representations, validate and analyze models, manage engineering files and data, execute scripts and command-line tools, transform external data into model content, and maintain model and workspace revision history.
 
-A WebIDE workspace can contain more than the SysML model itself. It can also contain supporting engineering information such as:
+The Kotar workspace can contain more than the SysML model itself. It can also contain supporting engineering information such as:
 
 - SysML v2 and KerML files;
 - Python or TypeScript scripts;
@@ -19,7 +19,7 @@ A WebIDE workspace can contain more than the SysML model itself. It can also con
 - generated artifacts;
 - other files used as part of the engineering workflow.
 
-This allows the WebIDE to manage an engineering workspace, rather than treating the SysML model as an isolated artifact.
+This allows Kotar to manage an engineering workspace, rather than treating the SysML model as an isolated artifact.
 
 ---
 
@@ -27,7 +27,7 @@ This allows the WebIDE to manage an engineering workspace, rather than treating 
 
 ## 2.1 Workspace
 
-A workspace is the primary working context in the WebIDE.
+A workspace is the primary working context in Kotar.
 
 Each workspace contains the files and models associated with a particular project or engineering activity.
 
@@ -67,7 +67,7 @@ The exact directory structure is up to the user or project.
 
 ## 2.2 Model Context
 
-Many WebIDE tools automatically use the SysML model in the current workspace as their context.
+Many WebIDE tools (including Kotar) automatically use the SysML model in the current workspace as their context.
 
 For example, when using the SysML v2 command-line tools, you normally do not need to explicitly specify every SysML file. The current workspace/model is selected automatically.
 
@@ -75,9 +75,9 @@ The model context can be overridden when a user needs to operate on another dire
 
 ---
 
-# 3. WebIDE User Interface
+# 3. Kotar User Interface
 
-The WebIDE follows the general interaction model of a modern development IDE.
+Kotar follows the general interaction model of a modern development IDE.
 
 The primary areas include:
 
@@ -101,7 +101,7 @@ Some advanced functionality may be hidden by default so that normal model-author
 
 In the browser version, files are stored in an emulated virtual filesystem rather than directly in the operating system filesystem.
 
-The browser allocates local storage for the application. This allows the WebIDE to behave similarly to a desktop IDE while operating in a browser.
+The browser allocates local storage for the application. This allows Kotar to behave similarly to a desktop IDE while operating in a browser.
 
 **Important**
 
@@ -124,7 +124,7 @@ Open a ".sysml" or other supported model file from the workspace explorer.
 
 The textual editor provides language-aware functionality backed by the SysML v2 language tooling.
 
-As the model is edited, the WebIDE analyzes its syntax and semantics.
+As the model is edited, Kotar analyzes its syntax and semantics.
 
 ---
 
@@ -169,7 +169,7 @@ When a lint problem provides a quick fix:
 2. Select the available quick-fix action.
 3. Choose the desired scope.
 
-Depending on the rule, the WebIDE may allow you to:
+Depending on the rule, Kotar may allow you to:
 
 - fix the selected occurrence;
 - fix all occurrences of the same lint rule in the file;
@@ -191,7 +191,7 @@ The exact conventions depend on the configured lint rules.
 
 # 8. Formatting
 
-The WebIDE includes a SysML v2 formatter.
+Kotar includes a SysML v2 formatter.
 
 Formatting can be used to normalize textual SysML according to the formatting rules configured for the workspace.
 
@@ -201,7 +201,7 @@ Formatting is also automatically used by some generated-content workflows, inclu
 
 # 9. Graphical Modeling
 
-The WebIDE includes a graphical editor for navigating and modifying the SysML model.
+Kotar includes a graphical editor for navigating and modifying the SysML model.
 
 Graphical and textual representations operate on the same underlying semantic model.
 
@@ -252,7 +252,7 @@ Recommendation: Prefer named model elements where practical when the model must 
 
 # 10. Model Analysis and Constraint Propagation
 
-The WebIDE provides model-aware engineering analysis rather than limiting model checking to syntax.
+Kotar provides model-aware engineering analysis rather than limiting model checking to syntax.
 
 One important capability is constraint propagation.
 
@@ -264,7 +264,7 @@ For example, suppose a model constrains:
 airframeMass + batteryMass < 1.8 kg
 ```
 
-Even if "airframeMass" does not yet have one fixed value, the WebIDE may be able to infer a range within which it must fall.
+Even if "airframeMass" does not yet have one fixed value, Kotar may be able to infer a range within which it must fall.
 
 Such an inferred range is not the same as assigning a value. It represents something that must be true for models satisfying the applicable constraints.
 
@@ -291,7 +291,7 @@ A blank or undecided result should not automatically be interpreted as success.
 
 Some constraints require more advanced mathematical reasoning.
 
-The WebIDE architecture supports use of an SMT solver such as Z3 for these cases.
+The Kotar architecture supports use of an SMT solver such as Z3 for these cases.
 
 An SMT solver can determine whether a collection of constraints is:
 
@@ -318,7 +318,7 @@ Z3 is not available in the running build.
 
 # 13. REPL — Interactive Model Evaluation
 
-The WebIDE contains an interactive REPL for evaluating expressions.
+Kotar contains an interactive REPL for evaluating expressions.
 
 The REPL can be used to evaluate KerML/SysML expressions without creating a separate script.
 
@@ -335,7 +335,7 @@ The REPL is useful for:
 
 # 14. Terminal
 
-The WebIDE includes a browser-based terminal.
+Kotar includes a browser-based terminal.
 
 The terminal is intended primarily for advanced users, developers, automation authors, and scripted workflows.
 
@@ -357,7 +357,7 @@ Use the terminal's "help" command to see the command-line programs available in 
 
 # 15. SysML v2 Command-Line Tools
 
-The WebIDE terminal provides access to the SysML v2 CLI.
+The Kotar terminal provides access to the SysML v2 CLI.
 
 Because the current workspace is normally automatically selected as the model context, CLI commands can work against the loaded model without requiring every source file to be provided manually.
 
@@ -378,13 +378,13 @@ The CLI capabilities shown during the demo included:
 | PlantUML | Emit PlantUML-based diagram information |
 | Refactor | Perform model-aware refactoring operations |
 
-The CLI is primarily an advanced-user capability. Most normal model-authoring workflows can be performed directly through the graphical or textual WebIDE interfaces.
+The CLI is primarily an advanced-user capability. Most normal model-authoring workflows can be performed directly through the graphical or textual Kotar interfaces.
 
 ---
 
 # 16. Local Services
 
-The WebIDE can run or expose several engineering services locally.
+Kotar can run or expose several engineering services locally.
 
 The demo included:
 
@@ -418,15 +418,15 @@ The interaction was described as similar to using a Swagger/OpenAPI interface.
 
 This feature is intended primarily for developers and advanced users.
 
-Normal users should generally access model functionality through the higher-level WebIDE interface rather than interacting directly with MMS.
+Normal users should generally access model functionality through the higher-level Kotar interface rather than interacting directly with MMS.
 
 ---
 
 # 17. Flexo / MMS
 
-The WebIDE integrates with Flexo/MMS for model persistence and model revision management.
+Kotar integrates with Flexo/MMS for model persistence and model revision management.
 
-MMS operates beneath the SysML v2 service. Normal users generally interact with the SysML v2 service or WebIDE facade rather than using the MMS API directly.
+MMS operates beneath the SysML v2 service. Normal users generally interact with the SysML v2 service or Kotar facade rather than using the MMS API directly.
 
 The Flexo interface can be used to inspect model repository information such as:
 
@@ -441,7 +441,7 @@ Remote Flexo instances can also be configured.
 
 # 18. Connecting to a Remote Model Repository
 
-A remote Flexo/SysML v2 service can be connected to the WebIDE.
+A remote Flexo/SysML v2 service can be connected to Kotar.
 
 Once connected, available projects can be enumerated and a remote project can be checked out as a local workspace.
 
@@ -450,7 +450,7 @@ A typical workflow is:
 1. configure the remote service;
 2. select a remote project;
 3. check out the project;
-4. work locally in a WebIDE workspace;
+4. work locally in a Kotar workspace;
 5. synchronize or commit model changes according to the configured workflow.
 
 ## Steps to configure a remote SysML/MMS service. 
@@ -497,7 +497,7 @@ The **+ Add connection** form has the same fields: Name, Kind (MMS or SysMLv2), 
 
 # 19. Tables and SQLite
 
-The WebIDE includes a graphical Tables interface backed by SQLite.
+Kotar includes a graphical Tables interface backed by SQLite.
 
 The table database is a general engineering-data capability. It is not itself the SysML model.
 
@@ -529,9 +529,9 @@ This is useful when engineering source information is naturally represented in t
 
 ## 20.1 Filtering tabular data
 
-The WebIDE can assist in creating filters.
+Kotar can assist in creating filters.
 
-In the demonstrated requirements CSV, the WebIDE recognized repeated category values and presented them as enum-like choices.
+In the demonstrated requirements CSV, Kotar recognized repeated category values and presented them as enum-like choices.
 
 Selecting a value generated the corresponding textual filter expression interactively.
 
@@ -554,7 +554,7 @@ Some advanced table operations discussed during the meeting were not yet impleme
 
 # 21. Data-to-Model Transformations
 
-The WebIDE supports transformation of external engineering data into SysML v2 model content.
+Kotar supports transformation of external engineering data into SysML v2 model content.
 
 One demonstrated example transformed requirements contained in a CSV file into SysML requirement elements.
 
@@ -587,11 +587,11 @@ The transcript does not establish the exact final UI labels for every field, so 
 
 # 23. TypeScript Transformation Environment
 
-When working with a TypeScript transformation, the WebIDE provides a model-aware TypeScript environment.
+When working with a TypeScript transformation, Kotar provides a model-aware TypeScript environment.
 
 A global "transform" object is made available to transformation scripts.
 
-The WebIDE also creates contextual TypeScript configuration and virtual type-definition files.
+Kotar also creates contextual TypeScript configuration and virtual type-definition files.
 
 These include:
 
@@ -611,7 +611,7 @@ As a result, TypeScript autocomplete and type checking can understand both the m
 
 The TypeScript transformation used a recognized transformer file and default export.
 
-When the transformer is run, the WebIDE:
+When the transformer is run, Kotar:
 
 1. opens the debug/output environment;
 2. executes the transformation;
@@ -665,7 +665,7 @@ This is intended to prevent divergence between:
 
 # 27. Transformation Provenance
 
-The WebIDE records provenance for generated model elements.
+Kotar records provenance for generated model elements.
 
 There is an included a companion provenance file.
 
@@ -676,7 +676,7 @@ Provenance information links generated model content to:
 - a digest/version of that source;
 - the generated model elements.
 
-This allows the WebIDE to identify where generated content came from and whether the source or transformer has changed.
+This allows Kotar to identify where generated content came from and whether the source or transformer has changed.
 
 ---
 
@@ -695,7 +695,7 @@ Do not manually modify generated model content when the source data should remai
 
 # 29. Detecting Changed Transformations
 
-The WebIDE can detect when a transformation has changed since model content was generated.
+Kotar can detect when a transformation has changed since model content was generated.
 
 This condition appeared in the Problems interface.
 
@@ -708,7 +708,7 @@ This helps prevent users from assuming that generated model content is up to dat
 
 # 30. Workspace Revision History
 
-The WebIDE maintains automatic revision history.
+Kotar maintains automatic revision history.
 
 Changes to workspace files generate revisions without requiring the user to explicitly create a commit every time.
 
@@ -735,7 +735,7 @@ A typical workflow is:
 1. initialize Git for the workspace;
 2. create an initial commit;
 3. continue working normally;
-4. allow the WebIDE to maintain fine-grained automatic revisions;
+4. allow Kotar to maintain fine-grained automatic revisions;
 5. create intentional Git commits as meaningful engineering checkpoints.
 
 Creating a Git commit promotes that workspace state to an anchored human checkpoint. Fine-grained autosave revisions around that checkpoint may then be coalesced while retaining recoverability.
@@ -792,12 +792,12 @@ Use:
 
 # 35. Restoring an Earlier Revision
 
-The WebIDE uses a non-destructive recovery mechanism.
+Kotar uses a non-destructive recovery mechanism.
 
 When you restore an earlier state:
 
 1. the current state is preserved;
-2. the WebIDE computes the difference between the current state and the selected previous revision;
+2. Kotar computes the difference between the current state and the selected previous revision;
 3. that change is applied;
 4. the restoration becomes a new revision.
 
@@ -809,11 +809,11 @@ This approach is referred to as “always forward.”
 
 # 36. Shadow Git History
 
-Fine-grained WebIDE revisions can also be represented in a private shadow tree in Git.
+Fine-grained KotarE revisions can also be represented in a private shadow tree in Git.
 
-The shadow tree corresponds to automatic WebIDE revisions.
+The shadow tree corresponds to automatic Kotar revisions.
 
-It can optionally be pushed to a remote Git repository using a separate name, allowing the automatic WebIDE revision history to be persisted remotely as well.
+It can optionally be pushed to a remote Git repository using a separate name, allowing the automatic Kotar revision history to be persisted remotely as well.
 
 This is an advanced capability.
 
@@ -843,7 +843,7 @@ This allows users to continue version-controlling incomplete work in Git while k
 
 # 38. Advanced Data and API Workflows
 
-The WebIDE is intended to support users who need to combine modeling with engineering automation.
+Kotar is intended to support users who need to combine modeling with engineering automation.
 
 An advanced workflow might therefore include:
 
@@ -867,7 +867,7 @@ Commit workspace to Git
 Commit valid model state to Flexo
 ```
 
-The WebIDE provides these capabilities within one workspace so that the associated artifacts can remain traceable.
+Kotar provides these capabilities within one workspace so that the associated artifacts can remain traceable.
 
 ---
 
@@ -1080,7 +1080,7 @@ A deliberate workspace checkpoint stored through Git.
 A model repository revision representing a SysML model state.
 
 **Model Context**
-The SysML model currently loaded and used implicitly by WebIDE tooling.
+The SysML model currently loaded and used implicitly by Kotar tooling.
 
 **Lint**
 A modeling-quality rule that may identify questionable but syntactically valid constructs.
@@ -1104,13 +1104,13 @@ A SysML model element produced from another engineering source rather than manua
 The model-management layer beneath the SysML v2 service in the demonstrated architecture.
 
 **Shadow History**
-A Git-backed representation of the WebIDE's fine-grained automatic revision history.
+A Git-backed representation of Kotar's fine-grained automatic revision history.
 
 ---
 
 # 45. Important Usage Note
 
-The WebIDE provides modeling, validation, transformation, and analysis capabilities intended to assist systems engineering work.
+Kotar provides modeling, validation, transformation, and analysis capabilities intended to assist systems engineering work.
 
 Users remain responsible for reviewing model content and analysis results and for applying the engineering verification, validation, review, and certification processes appropriate to their project.
 
