@@ -183,7 +183,7 @@ part def drone_system
 
 and recommend changing it to the naming convention required by the project.
 
-The exact conventions depend on the configured lint rules.
+The exact conventions depend on the configured lint rules. Lint rules can be configured in the SysML tab under the "Lint rules" option.
 
 ---
 
@@ -195,6 +195,8 @@ Formatting can be used to normalize textual SysML according to the formatting ru
 
 Formatting is also automatically used by some generated-content workflows, including model transformations.
 
+See [Getting Started](Getting-Started) for an example.
+
 ---
 
 # 9. Graphical Modeling
@@ -204,6 +206,9 @@ Kotar includes a graphical editor for navigating and modifying the SysML model.
 Graphical and textual representations operate on the same underlying semantic model.
 
 Users can therefore work with the representation most appropriate for the task.
+
+See [Getting Started](Getting-Started) for examples.
+
 
 ---
 
@@ -217,15 +222,19 @@ For example:
 2. the corresponding model content changes;
 3. the textual representation is updated.
 
-The reverse workflow is also supported conceptually:
+The reverse workflow is also supported:
 
 1. modify the SysML text;
 2. the model is re-evaluated;
 3. the graphical representation reflects the changed model.
 
-**Current limitation**
 
-Preserving graphical identity and layout across certain textual operations remains an area under development.
+
+---
+
+## 9.2 **Current limitations**
+
+1. Preserving graphical identity and layout across certain textual operations remains an area under development.
 
 Moving, cutting, pasting, or restructuring textual model elements can make it difficult to determine whether an element is:
 
@@ -234,17 +243,16 @@ Moving, cutting, pasting, or restructuring textual model elements can make it di
 
 This may affect graphical layout.
 
----
+2. Users should take care with unnamed elements created graphically.
 
-## 9.2 Unnamed elements
-
-Users should currently take care with unnamed elements created graphically.
-
-Current limitation: the semantic model can contain elements with identities that cannot always be represented unambiguously in the textual notation.
+The semantic model can contain elements with identities that cannot always be represented unambiguously in the textual notation.
 
 This is particularly relevant to graphical relationships involving unnamed model elements.
 
 Recommendation: Prefer named model elements where practical when the model must be edited interchangeably through graphical and textual representations.
+
+See See [Known Issues](Known-Issues) for more information.
+
 
 ---
 
@@ -382,16 +390,14 @@ The CLI is primarily an advanced-user capability. Most normal model-authoring wo
 
 # 16. Local Services
 
-Kotar can run or expose several engineering services locally.
+Under the hood Kotar runs several engineering services locally including:
 
-The demo included:
+- SysML v2 service
+- Flexo/MMS
+- RDF Quad Store
+- SQLite3
 
-- SysML v2 service;
-- Flexo/MMS;
-- RDF Quad Store;
-- SQLite3.
-
-The Services panel is considered an advanced-user feature.
+The Services panel can be used to check on the running services but is considered an advanced feature that most users will not interact with.
 
 ---
 
@@ -410,13 +416,9 @@ This can be useful for:
 
 ## 16.2 Calling service APIs
 
-The Services interface also allows HTTP requests to be sent directly to the services.
+The Services interface also allows HTTP requests to be sent directly to the services. This is similar to using a Swagger/OpenAPI interface.
 
-The interaction was described as similar to using a Swagger/OpenAPI interface.
-
-This feature is intended primarily for developers and advanced users.
-
-Normal users should generally access model functionality through the higher-level Kotar interface rather than interacting directly with MMS.
+This feature is intended primarily for developers and advanced users. Normal users are recommended to access model functionality through the higher-level Kotar interface rather than interacting directly with MMS.
 
 ---
 
@@ -433,7 +435,7 @@ The Flexo interface can be used to inspect model repository information such as:
 - model revisions;
 - model deltas.
 
-Remote Flexo instances can also be configured.
+Remote Flexo instances can also be configured through this interface.
 
 ---
 
@@ -481,11 +483,14 @@ A typical workflow is:
 ```
 > Do not include the "Bearer " prefix with your token.
 
+
 5. **Save the file.** 
 
 6. **Select the new connection.** Go back to the Flexo tab, pick your connection from the dropdown, and confirm your projects load.
 
 7. Right click a project and select "Clone"
+
+Check out [this page](https://github.com/Open-MBEE/open-mbee.github.io/wiki/Participate-in-OpenMBEE-and-OpenSysML) from OpenMBEE if you are interesting in using the public remote flexo.
 
 ## Using the form instead
 
