@@ -34,7 +34,7 @@ The interface follows the general layout of a modern development IDE. See the di
 You can easily control the panels that are displayed with the quick layout buttons: 
 
 <img width="1728"  alt="new24" src="https://github.com/user-attachments/assets/d831b391-5cef-46eb-8a0b-e802efc1d241" />
-                                    Figure 1: Kotar Overview Diagram
+**Figure 1: Kotar Overview Diagram**
 
 ---
  
@@ -51,7 +51,7 @@ Depending on your environment, a workspace may be created from:
 * a project retrieved from a remote SysML v2 service.
 
 <img width="638" height="441" alt="two" src="https://github.com/user-attachments/assets/fa4da904-466b-45f6-afdf-8a13cc2d6c22" />
-
+**Figure 1: Kotar Workspace Diagram**
 
 A workspace might contain files such as:
  
@@ -77,7 +77,7 @@ The exact organization of the workspace is up to the project.
  
 ## 3. Open or Create a SysML v2 Model
  
-Use the **File Explorer** (see the overview diagram above) to locate a `.sysml` file.
+Use the **File Explorer** (see Figure 1) to locate a `.sysml` file.
  
 Select the file to open it in the textual editor.
  
@@ -122,7 +122,7 @@ Detected model problems are shown using familiar severity levels such as:
  
 ## 5. Check the Problems Panel
  
-Open the **Problems** panel (see the overview diagram above) to see issues detected in the model.
+Open the **Problems** panel (see Figure 1) to see issues detected in the model.
  
 Problems may result from:
  
