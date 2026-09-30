@@ -130,6 +130,8 @@ As the model is edited, Kotar analyzes its syntax and semantics.
 
 Problems discovered in the model are displayed using standard IDE-style severity levels.
 
+See [Getting Started](Getting-Started) for examples.
+
 These include:
 
 - Hint
@@ -147,7 +149,7 @@ Problems may originate from:
 
 Use the Problems panel to review detected issues.
 
-Selecting a problem should take you to the relevant model location where supported.
+Selecting a problem highlights the relevant model location.
 
 ---
 
@@ -155,9 +157,7 @@ Selecting a problem should take you to the relevant model location where support
 
 Linting identifies modeling constructs that may technically be valid SysML but do not follow recommended modeling practices or project conventions.
 
-For example, the demo showed a model element violating a naming convention.
-
-The IDE identified the issue and offered an automatic correction.
+See [Getting Started](Getting-Started) for examples.
 
 ## 7.1 Applying a quick fix
 
