@@ -118,7 +118,7 @@ Browser-managed storage may eventually be removed or evicted. Projects that must
 
 ## 5.1 Opening a model
 
-Open a ".sysml" or other supported model file from the workspace explorer.
+Open a ".sysml" or other supported model file from the workspace explorer. Files can be created within the workspace, uploaded from the desktop by dragging and dropping, retrieved from a remote git or remote Model Management System such as OpenMBEE Flexo.
 
 The textual editor provides language-aware functionality backed by the SysML v2 language tooling.
 
