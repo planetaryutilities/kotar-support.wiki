@@ -1,14 +1,14 @@
 # This is a web interface — doesn't that mean our data goes to a server?
 
-No. KOTAR is a **serverless web application** that runs locally in your browser.
+No. Kotar is a **serverless web application** that runs locally in your browser.
 
 Model processing and normal file operations happen locally. Your workspace does not need to be uploaded to a WebIDE backend in order to edit, parse, validate, visualize, or otherwise work with your models.
 
 The following diagram shows the deployment architecture. Components inside the **Laptop** boundary execute locally. Connections to enterprise services such as a remote Flexo repository are optional.
 
-![WebIDE deployment architecture](https://raw.githubusercontent.com/planetaryutilities/webide-support/main/images/WebIDE-Architecture.png)
+![Kotar deployment architecture](https://raw.githubusercontent.com/planetaryutilities/webide-support/main/images/WebIDE-Architecture.png)
 
-The WebIDE also supports direct access to files on your machine through the browser's **File System Access** capabilities.
+Kotar also supports direct access to files on your machine through the browser's **File System Access** capabilities.
 
 This is different from web applications where the browser primarily acts as a front end and sends your content to a remote server for processing.
 
@@ -20,40 +20,40 @@ It is pronounced KOH-tar.
 KOH sounds like the "ko" in Kodak, 
 tar rhymes with "car" or "jar".
 
-# How does the WebIDE interact with my local file system?
+# How does Kotar interact with my local file system?
 
-The WebIDE supports the browser's **File System Access** capabilities, allowing you to open and work directly with files stored on your local machine.
+Kotar supports the browser's **File System Access** capabilities, allowing you to open and work directly with files stored on your local machine.
 
-You can open a local workspace and work with its files directly from the WebIDE. The files remain normal files on your machine and are not uploaded to a WebIDE server.
+You can open a local workspace and work with its files directly from Kotar. The files remain normal files on your machine and are not uploaded to some Kotar server.
 
-# Can I edit the same files outside the WebIDE?
+# Can I edit the same files outside Kotar?
 
 Yes.
 
 Files opened through local File System Access are normal files on your machine and can also be edited using other applications and development tools.
 
-Changes made outside the WebIDE are supported, allowing the WebIDE to participate in normal local development workflows with tools such as:
+Changes made outside Kotar are supported, allowing Kotar to participate in normal local development workflows with tools such as:
 
 * Git clients
 * Other text editors and IDEs
 * Scripts
 * Command-line utilities
 
-From a file-access perspective, the browser-based WebIDE therefore behaves much like a locally installed application: both the WebIDE and your other local tools can work with the same files.
+From a file-access perspective, Kotar therefore behaves much like a locally installed application: both the WebIDE and your other local tools can work with the same files.
 
 # Does using local File System Access upload my files?
 
 No.
 
-Granting the WebIDE access to a local file or directory allows the browser application to work with that file on your machine. It does not, by itself, upload the file to a remote WebIDE service.
+Granting Kotar access to a local file or directory allows the browser application to work with that file on your machine. It does not, by itself, upload the file to a remote Kotar service.
 
 Remote communication only occurs when you explicitly use functionality configured to communicate with a remote service.
 
-# If the WebIDE runs in a browser, what is different from running a local desktop application?
+# If Kotar runs in a browser, what is different from running a local desktop application?
 
 For normal file-based workflows, very little.
 
-The WebIDE can access an explicitly opened local workspace through the browser's File System Access capabilities, and files can be modified both inside and outside the WebIDE.
+Kotar can access an explicitly opened local workspace through the browser's File System Access capabilities, and files can be modified both inside and outside Kotar.
 
 The main difference is access to other local services. Because the WebIDE runs within the browser's security environment, connecting directly to arbitrary local services may require those services to be exposed appropriately.
 
