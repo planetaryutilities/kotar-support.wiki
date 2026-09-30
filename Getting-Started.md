@@ -109,6 +109,7 @@ As you work, Kotar may provide IDE-style assistance such as:
 * model validation;
 * formatting;
 * linting and quick fixes.
+
 Detected model problems are shown using familiar severity levels such as:
  
 * Hint
