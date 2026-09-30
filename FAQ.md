@@ -1,6 +1,6 @@
 # This is a web interface — doesn't that mean our data goes to a server?
 
-No. The WebIDE is a **serverless web application** that runs locally in your browser.
+No. KOTAR is a **serverless web application** that runs locally in your browser.
 
 Model processing and normal file operations happen locally. Your workspace does not need to be uploaded to a WebIDE backend in order to edit, parse, validate, visualize, or otherwise work with your models.
 
