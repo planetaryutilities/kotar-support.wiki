@@ -83,7 +83,7 @@ Use the **File Explorer** (see Figure 1) to locate a `.sysml` file. If you are s
 
 View your model in the Graphical Model Editor. Note: You can filter the graphical view by package.
  
-<img width="1007" height="633" alt="three" src="https://github.com/user-attachments/assets/e10ad010-a79e-445e-8d73-1f4e457d4db8" />
+<img width="1007"  alt="three" src="https://github.com/user-attachments/assets/e10ad010-a79e-445e-8d73-1f4e457d4db8" />
 
 
 Example SysML:
