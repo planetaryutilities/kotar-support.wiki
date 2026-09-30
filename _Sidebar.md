@@ -1,4 +1,4 @@
-## Starforge WebIDE
+## Kotar
 
 **Documentation**
 
