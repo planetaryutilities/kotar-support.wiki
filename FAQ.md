@@ -14,6 +14,12 @@ This is different from web applications where the browser primarily acts as a fr
 
 Remote communication only occurs when you explicitly use functionality configured to communicate with an external or shared service, such as a remote enterprise Flexo instance.
 
+# How do you pronounce Kotar?
+It is pronounced KOH-tar.
+
+KOH sounds like the "ko" in Kodak.
+tar rhymes with "car" or "jar".
+
 # How does the WebIDE interact with my local file system?
 
 The WebIDE supports the browser's **File System Access** capabilities, allowing you to open and work directly with files stored on your local machine.
