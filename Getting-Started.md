@@ -119,7 +119,7 @@ Detected model problems are shown using familiar severity levels such as:
  
 ## 5. Check the Problems Panel
  
-Open the **Problems** panel to see issues detected in the model.
+Open the **Problems** panel (see the diagram above) to see issues detected in the model.
  
 Problems may result from:
  
