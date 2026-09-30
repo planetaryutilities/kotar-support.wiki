@@ -30,11 +30,7 @@ The interface follows the general layout of a modern development IDE. See the di
     * Tables and data tools
     * Model repository tools
 5. Model Browser
-
-You can easily control which panels are displayed with the quick layout buttons.
-
-<img width="1692"  alt="Screenshot 2026-09-30 at 10 58 59 AM" src="https://github.com/user-attachments/assets/92e5e6bc-121c-4e7b-ad08-769736179d94" />
-
+<img width="1728"  alt="new23" src="https://github.com/user-attachments/assets/727c83de-6906-4320-a3db-47f441b84aab" />
 
 
  
