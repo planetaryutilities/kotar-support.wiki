@@ -1,8 +1,10 @@
 # Getting Started
  
-This guide introduces the basic workflow for using **Kotar**.
- 
+
 Kotar is a browser-based engineering environment for working with **SysML v2 and KerML models**. It combines textual and graphical model authoring with IDE-style capabilities such as diagnostics, navigation, command-line tools, data handling, and model analysis.
+
+
+This guide introduces the basic workflow for using **Kotar**.
  
 For a complete description of available capabilities, see the [[User Manual]](User-Manual).
  
