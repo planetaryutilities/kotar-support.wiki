@@ -17,7 +17,7 @@ Remote communication only occurs when you explicitly use functionality configure
 # How do you pronounce Kotar?
 It is pronounced KOH-tar.
 
-KOH sounds like the "ko" in Kodak.
+KOH sounds like the "ko" in Kodak, 
 tar rhymes with "car" or "jar".
 
 # How does the WebIDE interact with my local file system?
