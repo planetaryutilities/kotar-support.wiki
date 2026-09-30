@@ -147,6 +147,7 @@ When a quick fix is available:
 1. Select the affected model element or diagnostic.
 2. Open the available quick-fix action.
 3. Select the appropriate correction.
+
 Depending on the rule, Kotar may allow you to correct:
  
 * one occurrence;
@@ -168,7 +169,7 @@ Use formatting periodically to keep model files consistent and readable.
  
 Where supported, open the graphical model editor to inspect the model visually.
  
-The textual and graphical editors operate on the same underlying semantic model, allowing users to work with whichever representation is most appropriate for the current task.
+The textual and graphical editors operate on the same underlying semantic model, allowing users to work with whichever representation is most appropriate for the them and their current task.
  
 Changes made in one representation can be reflected in the other.
  
@@ -198,6 +199,7 @@ Available capabilities may include:
 * model refactoring;
 * diagram generation;
 * conversion to JSON.
+
 Use:
  
 ```bash
