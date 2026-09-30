@@ -51,7 +51,7 @@ Depending on your environment, a workspace may be created from:
 * a project retrieved from a remote SysML v2 service.
 
 <img width="638" height="441" alt="two" src="https://github.com/user-attachments/assets/fa4da904-466b-45f6-afdf-8a13cc2d6c22" />
-**Figure 1: Kotar Workspace Diagram**
+**Figure 2: Kotar Workspace Diagram**
 
 A workspace might contain files such as:
  
