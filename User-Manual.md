@@ -504,7 +504,7 @@ Kotar includes a graphical Tables interface backed by SQLite.
 
 The table database is a general engineering-data capability. It is not itself the SysML model.
 
-The demo showed users being able to:
+Users can:
 
 - create a database;
 - create a table;
@@ -512,7 +512,7 @@ The demo showed users being able to:
 - edit cells;
 - run SQL.
 
-The SQLite implementation demonstrated in the browser runs as a WebAssembly module.
+This allows users to develop complex engineering workflows.
 
 ---
 
