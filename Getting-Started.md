@@ -155,10 +155,11 @@ Selecting a problem navigates directly to the affected model element.
  
 ### Example
  
-If you enter invalid SysML syntax, the editor may identify the problem and display an error in the Problems panel.
+The model
+ is missing a ';' at the end of line 5. Selecting the problem in the Problems tab highlights the problem in the model.
  
-Correct the model and the diagnostic should update automatically.
- 
+<img height="300" alt="Screenshot 2026-09-30 at 1 52 35 PM" src="https://github.com/user-attachments/assets/c045cb4f-91d2-40fa-88a8-6f81aa76cf1c" />
+
 ---
  
 ## 6. Apply Quick Fixes
