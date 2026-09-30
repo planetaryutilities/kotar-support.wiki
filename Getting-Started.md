@@ -28,6 +28,8 @@ The interface follows the general layout of a modern development IDE and may inc
 * Tables and data tools
 * Model repository tools
 Some advanced tools may be hidden by default.
+<img alt="Screenshot 2026-09-30 at 10 07 18 AM" src="https://github.com/user-attachments/assets/ab6c7d04-0c22-4a37-9c3a-ee99f4962528" />
+
  
 ---
  
