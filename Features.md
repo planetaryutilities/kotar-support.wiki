@@ -1,7 +1,7 @@
 | Feature | Description |
 |---|---|
 | **Bidirectional Projective Editing** | Provides synchronized textual and graphical editing of the same underlying SysML v2 semantic model. Users can modify the model through either representation: graphical edits are projected back into SysML text, while textual edits are re-evaluated and reflected in the graphical representation. This allows engineers to move between textual and graphical modeling without maintaining separate model representations. |
-| **Browser-Based SysML v2 Environment** | Integrated browser-based engineering environment for working with SysML v2 and KerML models. |
+| **Browser-Based SysML v2 Model Development and Integration** | Integrated browser-based engineering environment for working with SysML v2 and KerML models. |
 | **Serverless / Local Execution** | Kotar runs locally in the browser. Normal model processing and file operations do not require model data to be uploaded to a Kotar backend. |
 | **Local File System Access** | Opens and works directly with local files and directories using browser File System Access capabilities. Files remain accessible to other local tools such as Git clients, editors, scripts, and command-line utilities. |
 | **Engineering Workspaces** | Manages complete engineering workspaces containing SysML/KerML models, scripts, CSV data, configuration, generated artifacts, and other supporting files. |
