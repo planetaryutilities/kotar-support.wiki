@@ -193,10 +193,15 @@ To format the model:
  
 Where supported, open the graphical model editor to inspect the model visually.
  
-The textual and graphical editors operate on the same underlying semantic model, allowing users to work with whichever representation is most appropriate for the them and their current task.
+The textual and graphical editors operate on the same underlying semantic model, allowing users to work with whichever representation is most appropriate for the them and their current task. Changes made in one representation can are automatically reflected in the other.
+
+Things to try:
+1. Select different view type (Structure, Interconnection, etc...)
+2. Filter the diagram to a given set of packages
+3. Change the display style
  
-Changes made in one representation can be reflected in the other.
- 
+<img width="649" height="341" alt="eight" src="https://github.com/user-attachments/assets/318aadd2-059b-4ae9-9822-1caf8e403690" />
+
 ### Recommendation
  
 Prefer **named model elements** when possible if a model will be edited interchangeably through graphical and textual representations.
