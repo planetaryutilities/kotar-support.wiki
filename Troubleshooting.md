@@ -11,7 +11,7 @@ This page provides solutions for the most common Kotar problems.
 | **Local service cannot be reached** | Browser security restrictions can prevent access to arbitrary local services. Verify that the service is running and that its endpoint is accessible from the browser. |
 | **Remote Flexo/MMS connection fails** | Verify the configured server URL, authentication, network/VPN access, and server availability. Check the Kotar service logs for additional information. |
 | **Model changes cannot be committed to Flexo** | Verify that the model is valid and that the Flexo repository/service is available. Invalid intermediate model states may remain in the local/Git workspace without being promoted to Flexo. |
-| **Git operation fails** | Verify repository configuration, credentials, remote URL, branch permissions, and network connectivity. |
+| **Git operation fails** | Verify repository configuration, credentials, remote URL, branch permissions, and netwofwebrk connectivity. |
 | **SPARQL query appears to be missing SysML properties** | Direct SPARQL queries operate on the minified RDF representation. Some derived SysML properties are reconstructed by the SysML v2 API and are therefore not directly present in RDF. |
 | **Query does not execute as expected** | Verify the query file extension: `.json`/`.jsonc` for JSON queries, `.rq` for SPARQL, `.sql` for SQL, and `.kq` for KerML queries. |
 | **Kotar behaves unexpectedly after an update** | Reload the application. If the problem persists, close and reopen the browser tab and workspace. |
