@@ -55,19 +55,19 @@ For normal file-based workflows, very little.
 
 Kotar can access an explicitly opened local workspace through the browser's File System Access capabilities, and files can be modified both inside and outside Kotar.
 
-The main difference is access to other local services. Because the WebIDE runs within the browser's security environment, connecting directly to arbitrary local services may require those services to be exposed appropriately.
+The main difference is access to other local services. Because Kotar runs within the browser's security environment, connecting directly to arbitrary local services may require those services to be exposed appropriately.
 
 Support for accessing local services through `file:///`-based configuration can also be added where required.
 
-# Is the WebIDE qualified for EAR 7x export-controlled or proprietary material?
+# Is Kotar qualified for EAR 7x export-controlled or proprietary material?
 
-The WebIDE is designed so that modeling can be performed **entirely locally**, without sending model data to a WebIDE backend.
+Kotar is designed so that modeling can be performed **entirely locally**, without sending model data to a WebIDE backend.
 
 The hosted WebIDE is a **serverless web application**: the application is delivered through the browser, while the modeling environment, workspace, and local Flexo instance run locally. A desktop-installable version is also available.
 
 However, technical data locality should not be confused with formal authorization to handle export-controlled or company-proprietary information.
 
-Whether the WebIDE is approved for EAR-controlled data, proprietary information, or a particular security classification depends on the applicable organizational IT, cybersecurity, export-control, and deployment requirements.
+Whether Kotar is approved for EAR-controlled data, proprietary information, or a particular security classification depends on the applicable organizational IT, cybersecurity, export-control, and deployment requirements.
 
 For environments with specific security requirements, the desktop/local deployment can be evaluated and approved through the applicable organizational security process.
 
@@ -75,7 +75,7 @@ For environments with specific security requirements, the desktop/local deployme
 
 Yes.
 
-The WebIDE includes a **local, in-browser Flexo instance**. This Flexo instance is private to the individual user and does not require a separately deployed Flexo server.
+Kotar includes a **local, in-browser Flexo instance**. This Flexo instance is private to the individual user and does not require a separately deployed Flexo server.
 
 For enterprise collaboration, the **Enterprise Edition** can optionally connect to a remote, shared Flexo instance. This enables workflows such as:
 
@@ -88,7 +88,7 @@ Using a remote Flexo instance is optional.
 
 # Where is the local Flexo repository stored?
 
-The WebIDE includes a **local, in-browser Flexo instance**. Its model repository is local to the user's environment and is not a shared remote repository.
+Kotar includes a **local, in-browser Flexo instance**. Its model repository is local to the user's environment and is not a shared remote repository.
 
 The local Flexo instance provides model persistence and identity management while allowing the WebIDE to operate without a separately deployed Flexo server.
 
@@ -102,21 +102,21 @@ Git can be used for source-based model management without Flexo.
 
 However, Flexo provides additional model repository capabilities, including persistence of model identities and graph-based model information.
 
-The WebIDE therefore supports a hybrid configuration-management approach in which **Git and Flexo work together**.
+Kotar therefore supports a hybrid configuration-management approach in which **Git and Flexo work together**.
 
 Every valid model can be automatically committed during editing, providing fine-grained ("micro-commit") model history while Flexo maintains the repository-level model representation.
 
-# Can the WebIDE work with a repository other than Flexo?
+# Can Kotar work with a repository other than Flexo?
 
 Potentially.
 
-The architecture is designed around standard SysML v2 APIs rather than requiring the IDE itself to depend on a specific repository implementation.
+The architecture is designed around standard SysML v2 APIs rather than requiring Kotar itself to depend on a specific repository implementation.
 
 A different repository implementation could therefore potentially be integrated if it provides the required compatible APIs and semantics.
 
 Flexo is the currently integrated model repository and provides functionality beyond basic Git-based storage.
 
-# Could the WebIDE integrate with Teamwork Cloud?
+# Could Kotar integrate with Teamwork Cloud?
 
 Potentially, but this is **not currently a supported integration**.
 
@@ -130,7 +130,7 @@ Flexo persists model identities, including UUIDs, as part of the repository repr
 
 The textual SysML v2 representation currently does not contain all of the information necessary to independently preserve UUID identity through arbitrary text operations.
 
-For this reason, the WebIDE combines textual model management with repository-level identity management rather than relying exclusively on text files for model identity.
+For this reason, Kotar combines textual model management with repository-level identity management rather than relying exclusively on text files for model identity.
 
 # Does Git contain the UUIDs as well as the SysML v2 text?
 
@@ -138,21 +138,21 @@ Currently, UUIDs are **not directly tracked in the SysML v2 textual representati
 
 Git therefore primarily versions the textual model, while Flexo maintains repository-level model identities.
 
-The WebIDE combines the two mechanisms so that Git can provide familiar source configuration management while Flexo provides model-aware persistence.
+Kotar combines the two mechanisms so that Git can provide familiar source configuration management while Flexo provides model-aware persistence.
 
 # How does model versioning and diffing work?
 
-The WebIDE uses a hybrid **Git + Flexo** configuration-management approach.
+Kotar uses a hybrid **Git + Flexo** configuration-management approach.
 
 Git provides fine-grained version history of the textual SysML v2 model. Valid model states can be automatically committed while editing, providing a micro-commit history.
 
 Because a purely textual diff is not always sufficient to understand semantic model changes, model-aware diff capabilities are also being developed.
 
-The WebIDE has an initial model diff capability, and integration with LieberLieber LemonTree is being investigated/developed for more advanced model comparison.
+Kotar has an initial model diff capability, and integration with LieberLieber LemonTree is being investigated/developed for more advanced model comparison.
 
 # What kind of model queries are supported?
 
-The WebIDE lets you develop and test queries directly from files in your workspace. This can be more convenient for developing and experimenting with queries than using the web service's stored-query functionality.
+Kotar lets you develop and test queries directly from files in your workspace. This can be more convenient for developing and experimenting with queries than using the web service's stored-query functionality.
 
 The query type is determined by the file extension:
 
@@ -163,7 +163,7 @@ The query type is determined by the file extension:
 | `.sql` | SQL | Relational database |
 | `.kq` | KerML Query | Live, in-memory model |
 
-To workshop a query, create a file with the appropriate extension in your workspace, enter the query, and execute it from the WebIDE.
+To workshop a query, create a file with the appropriate extension in your workspace, enter the query, and execute it from Kotar.
 
 For example, create a `.json` or `.jsonc` file to develop a JSON-based model query:
 
@@ -194,7 +194,7 @@ A future capability is planned to provide a **SysML v2 view of the RDF graph** f
 
 # Is the diagram generator based on Tom Sawyer?
 
-The WebIDE includes an **in-house diagram generator**.
+Kotar includes an **in-house diagram generator**.
 
 Tom Sawyer can also be used as an option for diagram generation where its automatic layout capabilities are desired.
 
@@ -204,22 +204,22 @@ User control over automatic source-change detection has been identified as a des
 
 If this option is not present in the current release, it is planned to be added.
 
-# Can the WebIDE be deployed without an enterprise backend?
+# Can Kotar be deployed without an enterprise backend?
 
 Yes.
 
 There are two primary deployment approaches:
 
-* **Hosted serverless WebIDE** — delivered as a web application with no WebIDE application backend.
+* **Hosted serverless Kotar** — delivered as a web application with no WebIDE application backend.
 * **Desktop installation** — installable locally for environments where a browser-hosted deployment is not appropriate.
 
 A shared backend is only required for capabilities that inherently require shared services, such as collaborative model repository access.
 
-# Can the WebIDE run locally and connect to our GitLab?
+# Can Kotar run locally and connect to our GitLab?
 
 Yes, with some current limitations.
 
-The WebIDE can use GitLab as the remote Git repository for model and workspace files. A separately deployed Flexo backend is not required.
+Kotar can use GitLab as the remote Git repository for model and workspace files. A separately deployed Flexo backend is not required.
 
 Currently:
 
@@ -240,12 +240,12 @@ If GitLab is your existing collaboration and source-control platform, you can in
 
 A remote Flexo instance can be added later if you want shared model-repository features such as persistent model identities, model queries, clone/push/pull of graph-based model revisions, or other collaborative Flexo capabilities.
 
-# How do I connect the WebIDE to GitLab?
+# How do I connect Kotar to GitLab?
 
 The current deployment approach uses a same-origin Git proxy.
 
-1. Deploy the WebIDE static application.
-2. Provide a Git proxy at `/git-proxy/` on the same origin as the WebIDE.
+1. Deploy Kotar.
+2. Provide a Git proxy at `/git-proxy/` on the same origin as Kotar.
 3. Configure the proxy to forward Git smart-HTTP requests to your GitLab server.
 4. Have the proxy attach the required GitLab credentials server-side.
 5. Clone the GitLab repository using the WebIDE terminal:
@@ -258,7 +258,7 @@ The GitLab credential can be held by the proxy and does not need to be exposed t
 
 # What does the Git proxy need to support?
 
-The WebIDE Git client follows the isomorphic-git CORS proxy convention.
+The Kotar Git client follows the isomorphic-git CORS proxy convention.
 
 By default, Git requests are routed through:
 
@@ -294,7 +294,7 @@ Yes.
 
 The recommended deployment keeps the GitLab credential in the server-side Git proxy.
 
-The proxy attaches the credential when forwarding Git requests to GitLab, so the credential does not need to be exposed to browser-side WebIDE code.
+The proxy attaches the credential when forwarding Git requests to GitLab, so the credential does not need to be exposed to browser-side Kotar code.
 
 # Can we use a different Git proxy URL?
 
@@ -337,56 +337,56 @@ A remote Flexo instance is only required if shared model-repository capabilities
 
 Yes.
 
-The WebIDE is a static web application and can be deployed behind an OAuth2 authentication proxy or similar middleware using an organization's existing identity provider.
+Kotar is a static web application and can be deployed behind an OAuth2 authentication proxy or similar middleware using an organization's existing identity provider.
 
-For a GitLab deployment, the WebIDE and its `/git-proxy/` should normally be exposed through the same origin. This avoids introducing an additional browser CORS boundary between the WebIDE and Git proxy.
+For a GitLab deployment, Kotar and its `/git-proxy/` should normally be exposed through the same origin. This avoids introducing an additional browser CORS boundary between Kotar and Git proxy.
 
 Authentication can therefore be separated into:
 
-* **WebIDE authentication** — OAuth2 Proxy or another identity provider authenticates users accessing the WebIDE.
+* **Kotar authentication** — OAuth2 Proxy or another identity provider authenticates users accessing Kotar.
 * **GitLab authentication** — the Git proxy authenticates outbound Git operations to GitLab.
 
 The exact configuration depends on the organization's infrastructure.
 
-# Can we launch the WebIDE already connected to a specific Git repository?
+# Can we launch Kotar already connected to a specific Git repository?
 
 This is an intended deployment workflow.
 
-A user could, for example, select **Open in WebIDE** from another engineering portal and launch the WebIDE with the appropriate project and Git remote already configured.
+A user could, for example, select **Open in Kotar** from another engineering portal and launch Kotar with the appropriate project and Git remote already configured.
 
-This would allow an organization to integrate the WebIDE into an existing engineering environment without requiring users to manually configure the repository each time.
+This would allow an organization to integrate Kotar into an existing engineering environment without requiring users to manually configure the repository each time.
 
 Some of the packaging and deployment details for this workflow are still being developed.
 
-# Can we launch the WebIDE already connected to a specific Git repository?
+# Can we launch Kotar already connected to a specific Git repository?
 
 This is an intended deployment workflow but is not yet fully implemented.
 
-For example, an engineering portal could provide an **Open in WebIDE** action that launches the WebIDE with the appropriate project, Git remote, and deployment configuration.
+For example, an engineering portal could provide an **Open in Kotar** action that launches Kotar with the appropriate project, Git remote, and deployment configuration.
 
 Until this workflow is available, GitLab repositories can be cloned using the built-in terminal.
 
-# Is the WebIDE open source?
+# Is Kotar open source?
 
-The WebIDE itself is **permanently free to use but is not open source**.
+Kotar itself is **permanently free to use but is not open source**.
 
 The underlying OpenMBEE SysML v2 kernel is being released as open source under the Apache 2.0 license.
 
-The kernel provides the core SysML v2 capabilities used by the WebIDE, including parsing, validation, command-line tooling, and model-processing functionality.
+The kernel provides the core SysML v2 capabilities used by Kotar, including parsing, validation, command-line tooling, and model-processing functionality.
 
-# Can I use the SysML v2 kernel outside the WebIDE?
+# Can I use the SysML v2 kernel outside Kotar?
 
 Yes.
 
-The kernel is intended to be usable independently of the WebIDE, including through command-line tools and SDKs.
+The kernel is intended to be usable independently of Kotar, including through command-line tools and SDKs.
 
-This allows applications, scripts, CI/CD pipelines, engineering tools, and other integrations to use the same SysML v2 parsing and model-processing capabilities without requiring the WebIDE itself.
+This allows applications, scripts, CI/CD pipelines, engineering tools, and other integrations to use the same SysML v2 parsing and model-processing capabilities without requiring Kotar itself.
 
 # Will there be Python bindings for the SysML v2 kernel?
 
 Yes. Python support is planned as part of the SysML v2 SDK.
 
-The goal is to allow developers to install and use the SysML v2 kernel directly from a Python environment, so Python-based engineering tools can parse, inspect, generate, and manipulate SysML v2 models without depending on the WebIDE.
+The goal is to allow developers to install and use the SysML v2 kernel directly from a Python environment, so Python-based engineering tools can parse, inspect, generate, and manipulate SysML v2 models without depending on Kotar.
 
 Python SDK support is still under development.
 
@@ -400,50 +400,50 @@ The SysML v2 SDK is being developed for multiple programming environments, inclu
 
 The intention is to make the kernel usable as a general-purpose SysML v2 library for applications, automation, CI/CD pipelines, and engineering-tool integrations.
 
-# Can I use the kernel from TypeScript code outside the WebIDE?
+# Can I use the kernel from TypeScript code outside Kotar?
 
 That is the intended direction.
 
-The WebIDE already uses strongly typed TypeScript interfaces for scripting and transformations. The longer-term goal is for the same capabilities to be available as a reusable SDK dependency outside the WebIDE.
+Kotar already uses strongly typed TypeScript interfaces for scripting and transformations. The longer-term goal is for the same capabilities to be available as a reusable SDK dependency outside Kotar.
 
 Standalone SDK packaging and usage are still being finalized.
 
-# Does the WebIDE support scripting and transformations?
+# Does Kotar support scripting and transformations?
 
 Yes.
 
-The WebIDE supports scripting and model transformations directly in the workspace.
+Kotar supports scripting and model transformations directly in the workspace.
 
 For example, tabular data such as CSV files can be loaded, filtered, and transformed into SysML v2 model elements using transformation scripts.
 
-The WebIDE currently supports scripting with technologies including:
+Kotar currently supports scripting with technologies including:
 
 * TypeScript
 * Python
 
 Transformation scripts can work with workspace files, structured data, model elements, and other local data sources.
 
-# Can external engineering tools connect to the model while the WebIDE is running?
+# Can external engineering tools connect to the model while Kotar is running?
 
 Yes.
 
-The local Flexo stack exposes the standard **SysML v2 API**, even though it is running locally with the WebIDE.
+The local Flexo stack exposes the standard **SysML v2 API**, even though it is running locally with Kotar.
 
 This means other local engineering tools can interact with the active model through the SysML v2 API.
 
-For example, a locally running Jupyter environment or another engineering application can query or modify the model through the API while the user is working in the WebIDE.
+For example, a locally running Jupyter environment or another engineering application can query or modify the model through the API while the user is working in Kotar.
 
-# Can specialty engineering tools update the model and have the changes appear in the WebIDE?
+# Can specialty engineering tools update the model and have the changes appear in Kotar?
 
 This is an important intended integration pattern.
 
-Because the WebIDE operates on a live SysML v2 model and exposes the SysML v2 API, external tools can potentially interact with the same model session.
+Because Kotar operates on a live SysML v2 model and exposes the SysML v2 API, external tools can potentially interact with the same model session.
 
 This enables workflows where specialty engineering tools perform analyses or generate model changes and those changes are reflected back into the engineering environment.
 
 The exact live synchronization and integration mechanisms for external tools are still being developed.
 
-# Can the WebIDE be integrated with analysis and optimization tools?
+# Can Kotar be integrated with analysis and optimization tools?
 
 Yes.
 
@@ -459,11 +459,11 @@ External tools can interact with the model through:
 
 This makes it possible to integrate analysis, optimization, requirements, simulation, and other engineering tools into automated digital-engineering workflows.
 
-# Does the WebIDE support CI/CD workflows?
+# Does Kotar support CI/CD workflows?
 
 Yes.
 
-Automation and CI/CD are core design goals of the WebIDE and the surrounding SysML v2 tooling.
+Automation and CI/CD are core design goals of Kotar and the surrounding SysML v2 tooling.
 
 Git repositories can contain not only SysML v2 models, but also scripts, analysis code, transformations, and other supporting files.
 
@@ -491,11 +491,11 @@ Git can track the complete workspace, including:
 * Data files
 * Other engineering artifacts
 
-The WebIDE can use Git and Flexo together. Git provides conventional source-control history, while Flexo provides model-aware persistence and identity management.
+Kotar can use Git and Flexo together. Git provides conventional source-control history, while Flexo provides model-aware persistence and identity management.
 
 When a Git commit is created, it can be associated with the corresponding Flexo model revision.
 
-# What happens if someone edits the SysML v2 files outside the WebIDE?
+# What happens if someone edits the SysML v2 files outside Kotar?
 
 External editing is supported.
 
