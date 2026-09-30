@@ -16,19 +16,26 @@ Depending on your deployment, authentication may be required before Kotar opens.
  
 After startup, Kotar displays the main engineering workspace.
  
-The interface follows the general layout of a modern development IDE and may include:
+The interface follows the general layout of a modern development IDE. See the diagram below for a quick tour:
  
-* Workspace / File Explorer
-* Textual Model Editor
-* Graphical Model Editor
-* Problems panel
-* Output panel
-* Terminal
-* Version-control tools
-* Tables and data tools
-* Model repository tools
-Some advanced tools may be hidden by default.
-<img alt="Screenshot 2026-09-30 at 10 07 18 AM" src="https://github.com/user-attachments/assets/ab6c7d04-0c22-4a37-9c3a-ee99f4962528" />
+1. Workspace / File Explorer
+2. Textual Model Editor
+3. Graphical Model Editor
+4. Helpful Tools
+    * Problems panel
+    * Output panel
+    * Terminal
+    * REPL
+    * Version-control tools
+    * Tables and data tools
+    * Model repository tools
+5. Model Browser
+
+You can easily control which panels are displayed with the quick layout buttons.
+
+<img width="1692"  alt="Screenshot 2026-09-30 at 10 58 59 AM" src="https://github.com/user-attachments/assets/92e5e6bc-121c-4e7b-ad08-769736179d94" />
+
+
 
  
 ---
