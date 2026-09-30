@@ -555,7 +555,7 @@ To share a comment through the remote Flexo, write it as a model comment:
 
 Remote Flexo connections are saved locally, not to your account.
 
-The Kotar is a serverless application, so settings such as remote Flexo connections are stored in your local browser environment, the same way the local Flexo repository is. They are not synced between machines.
+Kotar is a serverless application, so settings such as remote Flexo connections are stored in your local browser environment, the same way the local Flexo repository is. They are not synced between machines.
 
-If you use the Kotar on more than one machine, add the remote Flexo connection to the settings JSON on each one.
+If you use Kotar on more than one machine, add the remote Flexo connection to the settings JSON on each one.
 
