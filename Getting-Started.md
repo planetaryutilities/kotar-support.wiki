@@ -106,21 +106,31 @@ Kotar analyzes SysML v2 model content as it is edited and provides language-awar
  
 Edit the SysML v2 text directly in the editor.
  
-As you work, Kotar may provide IDE-style assistance such as:
+As you work, Kotar provides IDE-style assistance such as:
  
-* syntax highlighting;
-* diagnostics;
-* code completion;
-* navigation;
-* model validation;
-* formatting;
-* linting and quick fixes.
+* syntax highlighting
+* diagnostics
+* code completion
+* navigation
+* model validation
+* formatting
+* linting and quick fixes
+
+Example: quickly just to the definition of a usage by right-click >> Go to Definition or using the keyboard shortcut (cmd F12)
+<img width="708" height="352" alt="four2" src="https://github.com/user-attachments/assets/bda276d5-fbf9-4c04-8736-4817e4930fa6" />
 
 Detected model problems are shown using familiar severity levels such as:
  
 * Hint
+<img width="542" height="179" alt="hint" src="https://github.com/user-attachments/assets/7a0902b1-61de-4dfa-b8e8-bf9ba9b08177" />
+
 * Warning
+<img width="572" height="118" alt="warning" src="https://github.com/user-attachments/assets/ba58995a-02c4-401f-bae8-6baea5b4e50b" />
+
 * Error
+<img width="559" height="97" alt="error" src="https://github.com/user-attachments/assets/0d250969-cf79-41eb-9b23-fc2d04095b5a" />
+
+
 ---
  
 ## 5. Check the Problems Panel
@@ -150,9 +160,14 @@ Some diagnostics and linting rules provide automatic corrections.
  
 When a quick fix is available:
  
-1. Select the affected model element or diagnostic.
+1. Hover over the affected model element or diagnostic to view the problem.
 2. Open the available quick-fix action.
 3. Select the appropriate correction.
+
+The example below shows the linter recognizing that usage names should be camel case.
+<img  height="460" alt="four" src="https://github.com/user-attachments/assets/69e403f1-23c1-4a5a-8f83-cc652e5b98d3" />
+
+Alternatively, quick fixes can be accessed view the Problems tab by right-clicking on the given problem.
 
 Depending on the rule, Kotar may allow you to correct:
  
