@@ -120,7 +120,11 @@ Example: quickly jump to the definition of a usage by right-click >> Go to Defin
 
 <img width="708" height="352" alt="four2" src="https://github.com/user-attachments/assets/bda276d5-fbf9-4c04-8736-4817e4930fa6" />
 
-Detected model problems are shown using familiar severity levels such as:
+---
+ 
+## 5. Detecting and Resolving Model Problems
+
+As you work, Kotar automatically detects problems in the model. Detected model problems are shown using familiar severity levels such as:
  
 * Hint
 <img width="542" height="179" alt="hint" src="https://github.com/user-attachments/assets/7a0902b1-61de-4dfa-b8e8-bf9ba9b08177" />
@@ -131,10 +135,6 @@ Detected model problems are shown using familiar severity levels such as:
 * Error
 <img width="559" height="97" alt="error" src="https://github.com/user-attachments/assets/0d250969-cf79-41eb-9b23-fc2d04095b5a" />
 
-
----
- 
-## 5. Check the Problems Panel
  
 Open the **Problems** panel (see Figure 1) to see issues detected in the model.
  
@@ -145,7 +145,7 @@ Problems may result from:
 * validation rules;
 * lint rules;
 * other model-analysis checks.
-Where supported, selecting a problem navigates directly to the affected model element.
+Selecting a problem navigates directly to the affected model element.
  
 ### Example
  
@@ -155,20 +155,19 @@ Correct the model and the diagnostic should update automatically.
  
 ---
  
-## 6. Use Quick Fixes
+## 6. Apply Quick Fixes
  
 Some diagnostics and linting rules provide automatic corrections.
  
 When a quick fix is available:
  
 1. Hover over the affected model element or diagnostic to view the problem.
+    * Alternatively, right-clicking on a problem in the Problems tab will offer quick fix options (if a quick fix is available).
 2. Open the available quick-fix action.
 3. Select the appropriate correction.
 
 The example below shows the linter recognizing that usage names should be camel case.
 <img  height="460" alt="four" src="https://github.com/user-attachments/assets/69e403f1-23c1-4a5a-8f83-cc652e5b98d3" />
-
-Alternatively, quick fixes can be accessed view the Problems tab by right-clicking on the given problem.
 
 Depending on the rule, Kotar may allow you to correct:
  
@@ -179,12 +178,15 @@ Depending on the rule, Kotar may allow you to correct:
  
 ## 7. Format the Model
  
-Kotar includes formatting support for textual SysML v2.
- 
-Formatting can normalize the textual representation of your model according to the formatting rules available in the workspace.
- 
-Use formatting periodically to keep model files consistent and readable.
- 
+Kotar includes formatting support for textual SysML v2. Formatting can normalize the textual representation of your model according to the formatting rules available in the workspace. Use formatting periodically to keep model files consistent and readable.
+
+To format the model:
+1. Right-click anywhere in the Textual Editor
+2. Select Format Document
+<img  height="400" alt="seven" src="https://github.com/user-attachments/assets/ee68e532-e566-4319-96be-2c63ed2bc592" />
+
+
+
 ---
  
 ## 8. View the Model Graphically
