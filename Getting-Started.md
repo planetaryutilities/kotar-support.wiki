@@ -30,7 +30,7 @@ The interface follows the general layout of a modern development IDE. See the di
     * Tables and data tools
     * Model repository tools
 5. Model Browser
-<img width="1728"  alt="new23" src="https://github.com/user-attachments/assets/727c83de-6906-4320-a3db-47f441b84aab" />
+<img  alt="new23" src="https://github.com/user-attachments/assets/727c83de-6906-4320-a3db-47f441b84aab" />
 
 
  
