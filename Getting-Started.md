@@ -210,71 +210,19 @@ Some operations involving unnamed elements or major textual restructuring may af
  
 ---
  
-## 9. Use the Terminal
+## 9. Save and Preserve Your Work
  
-For advanced workflows, open the integrated **Terminal**.
+The browser version of Kotar stores workspace files in a browser-managed virtual filesystem. It also tracks and version controls the model through local git and a local Model Management System (OpenMBEE Flexo). This makes Kotar behave similarly to a desktop development environment, but browser storage should **not be treated as the only durable backup of important engineering work**. Projects that need to be preserved should also use an appropriate persistent mechanism. Kotar provides the following options but is not limited to:
  
-The terminal provides a browser-based shell-like environment and access to SysML v2 command-line tools.
- 
-Available capabilities may include:
- 
-* model validation;
-* formatting;
-* linting;
-* model queries;
-* model inspection;
-* semantic comparison;
-* expression evaluation;
-* model refactoring;
-* diagram generation;
-* conversion to JSON.
-
-Use:
- 
-```bash
-help
-```
- 
-to inspect commands available in the current Kotar distribution.
- 
-Most users do not need the terminal for normal model-authoring workflows.
- 
----
- 
-## 10. Save and Preserve Your Work
- 
-The browser version of Kotar may store workspace files in a browser-managed virtual filesystem.
- 
-This makes Kotar behave similarly to a desktop development environment, but browser storage should **not be treated as the only durable backup of important engineering work**.
- 
-Projects that need to be preserved should also use an appropriate persistent mechanism, such as:
- 
-* Git;
-* a remote repository;
-* a remote SysML v2 / Flexo service;
-* another supported persistent storage mechanism.
+* connecting a remote git repository;
+* a remote SysML v2 Model Management System / Flexo service;
 > **Important:** Do not rely exclusively on browser-local storage for important project data.
  
+Refer to the [[User Manual]](User-Manual) for steps to setup remote git and remote flexo. 
+
 ---
  
-## 11. Typical First Workflow
- 
-A simple first Kotar session might look like this:
- 
-1. Open Kotar.
-2. Create or open a workspace.
-3. Open a `.sysml` file.
-4. Add or modify a SysML v2 element.
-5. Review diagnostics in the Problems panel.
-6. Correct any reported problems.
-7. Format the model.
-8. Inspect the graphical representation.
-9. Save the work to an appropriate persistent repository.
-Once you are comfortable with this workflow, you can explore the more advanced capabilities of Kotar.
- 
----
- 
-## 12. Next Steps
+## 10. Next Steps
  
 Continue with the [[User Manual]](User-Manual) for detailed information about:
  
