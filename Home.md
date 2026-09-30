@@ -1,8 +1,8 @@
 # Starforge Kotar Documentation
 
-Welcome to the Starforge WebIDE documentation.
+Welcome to the Starforge Kotar documentation.
 
-Starforge WebIDE is a browser-based environment for working with SysML v2 models.
+Starforge Kotar is a browser-based environment for working with SysML v2 models.
 
 ## Getting Started
 
