@@ -78,7 +78,7 @@ The exact organization of the workspace is up to the project.
  
 ## 3. Open or Create a SysML v2 Model
  
-Use the **File Explorer** to locate a `.sysml` file.
+Use the **File Explorer** (see the diagram above) to locate a `.sysml` file.
  
 Select the file to open it in the textual editor.
  
