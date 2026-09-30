@@ -1,6 +1,4 @@
-**Audience: Systems engineers, model authors, analysts, and advanced engineering users**
 
----
 
 # 1. Introduction
 
