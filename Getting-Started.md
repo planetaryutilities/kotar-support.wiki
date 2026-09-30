@@ -34,9 +34,8 @@ The interface follows the general layout of a modern development IDE. See the di
 You can easily control the panels that are displayed with the quick layout buttons: 
 
 <img width="1728"  alt="new24" src="https://github.com/user-attachments/assets/d831b391-5cef-46eb-8a0b-e802efc1d241" />
-*Overview Diagram*
+                                    Figure 1: Kotar Overview Diagram
 
- 
 ---
  
 ## 2. Create or Open a Workspace
