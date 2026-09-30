@@ -77,15 +77,16 @@ The exact organization of the workspace is up to the project.
  
 ---
  
-## 3. Open or Create a SysML v2 Model
+## 3. Editing/Viewing Your First Model
  
-Use the **File Explorer** (see Figure 1) to locate a `.sysml` file.
+Use the **File Explorer** (see Figure 1) to locate a `.sysml` file. If you are starting a new model, create a new `.sysml` file in the workspace. Select the file to open it in the textual editor. Edit the SysML or paste the example below.
+
+View your model in the Graphical Model Editor. Note: You can filter the graphical view by package.
  
-Select the file to open it in the textual editor.
- 
-If you are starting a new model, create a new `.sysml` file in the workspace.
- 
-For example:
+<img width="1007" height="633" alt="three" src="https://github.com/user-attachments/assets/e10ad010-a79e-445e-8d73-1f4e457d4db8" />
+
+
+Example SysML:
  
 ```sysml
 package Example {
