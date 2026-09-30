@@ -2,7 +2,7 @@
 |---|---|
 | **Bidirectional Projective Editing** | Provides synchronized textual and graphical editing of the same underlying SysML v2 semantic model. Users can modify the model through either representation: graphical edits are projected back into SysML text, while textual edits are re-evaluated and reflected in the graphical representation. This allows engineers to move between textual and graphical modeling without maintaining separate model representations. |
 | **Browser-Based SysML v2 Environment** | Integrated browser-based engineering environment for working with SysML v2 and KerML models. |
-| **Serverless / Local Execution** | The WebIDE runs locally in the browser. Normal model processing and file operations do not require model data to be uploaded to a WebIDE backend. |
+| **Serverless / Local Execution** | Kotar runs locally in the browser. Normal model processing and file operations do not require model data to be uploaded to a Kotar backend. |
 | **Local File System Access** | Opens and works directly with local files and directories using browser File System Access capabilities. Files remain accessible to other local tools such as Git clients, editors, scripts, and command-line utilities. |
 | **Engineering Workspaces** | Manages complete engineering workspaces containing SysML/KerML models, scripts, CSV data, configuration, generated artifacts, and other supporting files. |
 | **SysML v2 / KerML Text Editor** | Language-aware textual model editor with syntax and semantic analysis. |
@@ -26,7 +26,7 @@
 | **Local Engineering Services** | Can run engineering services locally, including a SysML v2 service, Flexo/MMS, RDF Quad Store, and SQLite. |
 | **Service/API Interface** | Provides an advanced interface for inspecting local services, viewing logs, and issuing HTTP/API requests. |
 | **Flexo / MMS Integration** | Integrates with Flexo/MMS for SysML model persistence, commits, revision management, and model deltas. |
-| **Remote Model Repository Access** | Connects to remote Flexo/SysML v2 services, enumerates projects, and checks projects out into local WebIDE workspaces. |
+| **Remote Model Repository Access** | Connects to remote Flexo/SysML v2 services, enumerates projects, and checks projects out into local Kotar workspaces. |
 | **SQLite Engineering Data** | Provides a graphical table interface backed by SQLite for managing structured engineering data. |
 | **CSV Data Interface** | Opens CSV engineering data in a table-oriented interface with filtering and data-processing capabilities. |
 | **Data-to-Model Transformation** | Transforms external engineering information such as CSV or SQL data into SysML v2 model content. |
@@ -38,7 +38,7 @@
 | **Automatic Workspace Revision History** | Automatically records fine-grained revisions of the complete engineering workspace, including models, scripts, data, and configuration. |
 | **Non-Destructive Revision Restore** | Restores previous workspace states by creating a new forward revision rather than deleting later history. |
 | **Git Integration** | Allows engineering workspaces to be managed as Git repositories and uses Git commits as intentional engineering checkpoints. |
-| **Shadow Git History** | Can represent fine-grained automatic WebIDE revisions in a separate Git history and optionally persist that history remotely. |
+| **Shadow Git History** | Can represent fine-grained automatic Kotar revisions in a separate Git history and optionally persist that history remotely. |
 | **Git / Flexo Traceability** | Associates Git workspace commits with corresponding Flexo model commits, linking the complete engineering workspace to the authoritative model state. |
 | **Model Quality Gates** | Supports keeping incomplete engineering work in Git while promoting valid model states to Flexo based on model validity and quality criteria. |
 | **External Tool Compatibility** | Local workspace files can also be edited by external editors, Git clients, scripts, and other development tools. |
