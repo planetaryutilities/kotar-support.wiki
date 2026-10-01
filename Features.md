@@ -33,7 +33,7 @@
 | **TypeScript Transformations** | Supports model-aware TypeScript transformation scripts with generated type information for both the SysML model and engineering data sources. |
 | **Transformation Review** | Stages generated model changes as diffs so users can review generated content, validation, and lint results before accepting changes. |
 | **Generated-Element Identification** | Visually distinguishes generated model elements from manually authored model content. |
-| **Transformation Provenance** | Records the relationship between generated model elements, transformation logic, source data, and source versions/digests. |
+| **Digital Thread Engine** | Records the relationship between generated model elements, transformation logic, source data, and source versions/digests. |
 | **Transformation Change Detection** | Detects when source data or transformation logic has changed since model content was generated. |
 | **Automatic Workspace Revision History** | Automatically records fine-grained revisions of the complete engineering workspace, including models, scripts, data, and configuration. |
 | **Non-Destructive Revision Restore** | Restores previous workspace states by creating a new forward revision rather than deleting later history. |
