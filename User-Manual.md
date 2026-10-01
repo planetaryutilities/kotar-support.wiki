@@ -534,7 +534,7 @@ This is useful when engineering source information is naturally represented in t
 
 Kotar can assist in creating filters.
 
-In the demonstrated requirements CSV, Kotar recognized repeated category values and presented them as enum-like choices.
+For example: in a requirements CSV, Kotar can recognize repeated category values and present them as enum-like choices.
 
 Selecting a value generated the corresponding textual filter expression interactively.
 
