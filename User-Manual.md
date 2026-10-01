@@ -516,7 +516,7 @@ This allows users to develop complex engineering workflows.
 
 ---
 
-# 20. Working with CSV Data
+# 20. Managing Tabular Data
 
 CSV files can be viewed through a table-oriented user interface.
 
@@ -526,32 +526,22 @@ This is useful when engineering source information is naturally represented in t
 - parameter sets;
 - interface data;
 - test data;
-- engineering inventories.
+- engineering inventories
 
----
-
-## 20.1 Filtering tabular data
-
-Kotar can assist in creating filters.
+Kotar can load the selected tabular data in the local SQLite database and can assist in creating filters.
 
 For example: in a requirements CSV, Kotar can recognize repeated category values and present them as enum-like choices.
 
-Selecting a value generated the corresponding textual filter expression interactively.
+Selecting a value generates the corresponding textual filter expression interactively.
 
----
+After filtering a data set, the resulting view can be used for additional operations such as:
 
-## 20.2 Exporting filtered data
-
-After filtering a data set, the resulting view can be used for additional operations.
-
-The demo included:
-
-- export to other formats;
-- loading the filtered data into a new SQL table.
+- export to other formats
+- loading the filtered data into a new SQL table
 
 **Current limitation**
 
-Some advanced table operations discussed during the meeting were not yet implemented, including convenient projection/hiding of selected columns before loading data into another schema.
+Some advanced table operations are still in development.
 
 ---
 
