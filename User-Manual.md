@@ -31,9 +31,9 @@ Each workspace contains the files and models associated with a particular projec
 
 Workspaces can be created from sources such as:
 
-- a new project;
-- a Git repository;
-- a project checked out from a remote SysML v2 service.
+- a directory on the device running Kotar
+- a Git repository
+- a project checked out from a remote SysML v2 service
 
 Workspaces are isolated from one another, although some persistent database services may be shared.
 
@@ -107,11 +107,22 @@ Browser storage should not be treated as the only durable backup mechanism.
 
 Browser-managed storage may eventually be removed or evicted. Projects that must be preserved should therefore also be stored using one or more persistent mechanisms such as:
 
-- Git;
-- a remote repository;
-- a remote SysML v2/Flexo service;
-- another supported persistent storage mechanism.
+- Saving to a local directory on your computer
+- Git
+- a remote repository
+- a remote SysML v2/Flexo service
+- another supported persistent storage mechanism
 
+To setup a workspace that connects to the host device file system follow the steps below:
+
+Workspaces > Open local folder > Allow Edits > Edit the Model > File/Save > Open from your local file system
+
+<img width="200"  alt="Screenshot 2026-10-02 at 8 32 39 AM" src="https://github.com/user-attachments/assets/197dde5f-0850-4414-b13d-48bd8ffb08f1" />
+<img width="300"  alt="Screenshot 2026-10-02 at 8 33 07 AM" src="https://github.com/user-attachments/assets/f96e8901-7a15-40b0-b9fe-af438de3e6b3" />
+<img width="400" alt="Screenshot 2026-10-02 at 8 33 43 AM" src="https://github.com/user-attachments/assets/041873fe-4e56-4a7a-a672-eb4cc44cea76" />
+<img width="300"  alt="Screenshot 2026-10-02 at 8 34 28 AM" src="https://github.com/user-attachments/assets/a6712776-11e0-4cb8-8e89-9378dff1ea5e" />
+
+To configure a remote git repository or a remote SysML v2/Flexo service refer to the sections later in this guide.
 ---
 
 # 5. Working with SysML v2 Textual Models
