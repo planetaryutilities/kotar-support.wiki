@@ -524,23 +524,18 @@ The example below shows a workspace that has diverged. By selecting the diverged
 
 # 16. Git Integration
 
-The workspace can also be managed as a Git repository.
+The workspace can also be managed as a Git repository. The settings for local and remote git can be found in the Source Control panel.
 
 A typical workflow is:
 
-1. initialize Git for the workspace;
-2. create an initial commit;
-3. continue working normally;
-4. allow Kotar to maintain fine-grained automatic revisions;
-5. create intentional Git commits as meaningful engineering checkpoints.
-
-Creating a Git commit promotes that workspace state to an anchored human checkpoint. Fine-grained autosave revisions around that checkpoint may then be coalesced while retaining recoverability.
-
-The git can be 
+1. initialize Git for the workspace
+2. create an initial commit
+3. continue working normally - Kotar will maintain fine-grained automatic revisions
+4. create intentional Git commits as meaningful checkpoints
 
 ---
 
-# 19. Tables and SQLite
+# 17. Tables and SQLite
 
 Kotar includes a graphical Tables interface backed by SQLite.
 
@@ -548,26 +543,26 @@ The table database is a general engineering-data capability. It is not itself th
 
 Users can:
 
-- create a database;
-- create a table;
-- inspect data;
-- edit cells;
-- run SQL.
+- create a database
+- create a table
+- inspect data
+- edit cells
+- run SQL
 
 This allows users to develop complex engineering workflows.
 
 ---
 
-# 20. Managing Tabular Data
+# 18. Managing Tabular Data
 
 CSV files can be viewed through a table-oriented user interface.
 
 This is useful when engineering source information is naturally represented in tabular form, such as:
 
-- requirements;
-- parameter sets;
-- interface data;
-- test data;
+- requirements
+- parameter sets
+- interface data
+- test data
 - engineering inventories
 
 Kotar can load the selected tabular data in the local SQLite database and can assist in creating filters.
@@ -587,40 +582,37 @@ Some advanced table operations are still in development.
 
 ---
 
-# 21. Data-to-Model Transformations
+# 19. Data-to-Model Transformations
 
 Kotar supports transformation of external engineering data into SysML v2 model content.
 
-One demonstrated example transformed requirements contained in a CSV file into SysML requirement elements.
+For example: requirements contained in a CSV file can be turned into SysML requirement elements
 
 Transformations are useful when authoritative engineering information originates outside the SysML model.
 
 Possible source information includes:
 
-- CSV;
-- SQL tables;
-- other structured engineering data sources.
+- CSV
+- SQL tables
+- other structured engineering data sources
 
 ---
 
-# 22. Creating a Transformation
+# 20. Creating a Transformation
 
-The demonstrated workflow included creating a Transform Pipeline.
-
-The transformation can be implemented using TypeScript; Python was also discussed as a desired language option.
+Transformations can be implemented using TypeScript or Python
 
 A transformation can specify information such as:
 
-- transformation source;
-- target package;
-- generated model content;
-- optional templates.
+- transformation source
+- target package
+- generated model content
+- optional templates
 
-The transcript does not establish the exact final UI labels for every field, so those names should be confirmed against the production build.
 
 ---
 
-# 23. TypeScript Transformation Environment
+# 21. TypeScript Transformation Environment
 
 When working with a TypeScript transformation, Kotar provides a model-aware TypeScript environment.
 
@@ -642,106 +634,97 @@ As a result, TypeScript autocomplete and type checking can understand both the m
 
 ---
 
-# 24. Running a Transformation
+# 22. Running a Transformation
 
 The TypeScript transformation used a recognized transformer file and default export.
 
 When the transformer is run, Kotar:
 
-1. opens the debug/output environment;
-2. executes the transformation;
-3. generates a summary;
-4. generates SysML model content;
-5. applies the workspace formatter;
-6. applies lint rules;
-7. reports any lint warnings;
-8. stages the resulting model changes as a diff.
+1. opens the debug/output environment
+2. executes the transformation
+3. generates a summary
+4. generates SysML model content
+5. applies the workspace formatter
+6. applies lint rules
+7. reports any lint warnings
+8. stages the resulting model changes as a diff
 
 This allows generated changes to be inspected before becoming part of the accepted model.
 
 ---
 
-# 25. Reviewing Generated Changes
+# 23. Reviewing Generated Changes
 
 Generated model changes are presented for review.
 
 Before applying a transformation result:
 
-1. inspect the generated summary;
-2. review the model diff;
-3. review validation/lint findings;
-4. verify that the generated elements are appropriate;
-5. accept or reject the proposed changes.
+1. inspect the generated summary
+2. review the model diff
+3. review validation/lint findings
+4. verify that the generated elements are appropriate
+5. accept or reject the proposed changes
 
-**Current implementation note**
-
-The transformation staging/rejection mechanism as an area requiring additional tests and guardrails.
-
-Users should therefore review transformation results carefully.
+Use transformations with care.
 
 ---
 
-# 26. Generated Model Elements
+# 24. Generated Model Elements
 
 Elements created through a transformation are visually distinguished from manually authored model content.
 
-Generated requirements were displayed using different coloring.
+For example: generated requirements are displayed using different coloring.
 
-Hovering over a generated element displayed information equivalent to:
+Hovering over a generated element displays information equivalent to:
 
 «Generated from "requirements.csv" by the transformation script. Edit the data, not the model.»
 
-This is intended to prevent divergence between:
-
-- authoritative source data; and
-- generated SysML model content.
+This is intended to prevent divergence between the authoritative source data and generated SysML model content.
 
 ---
 
-# 27. Transformation Provenance
+# 25. Digital Thread Engine
 
-Kotar records provenance for generated model elements.
+Kotar records traceability and relationship information for generated model elements. Allowing users to author digital threads.
 
-There is an included a companion provenance file.
+This information links generated model content to:
 
-Provenance information links generated model content to:
-
-- the transformation;
-- the source file;
-- a digest/version of that source;
-- the generated model elements.
+- the transformation
+- the source file
+- a digest/version of that source
+- the generated model elements
 
 This allows Kotar to identify where generated content came from and whether the source or transformer has changed.
 
 ---
 
-# 28. Updating Source Data
+# 26. Updating Source Data
 
 When authoritative source data changes:
 
-1. edit the source data, for example "requirements.csv";
-2. rerun the transformer;
-3. review the generated summary and diff;
-4. accept the appropriate model changes.
+1. edit the source data, for example "requirements.csv"
+2. rerun the transformer
+3. review the generated summary and diff
+4. accept the appropriate model changes
 
 Do not manually modify generated model content when the source data should remain authoritative.
 
 ---
 
-# 29. Detecting Changed Transformations
+# 27. Detecting Changed Transformations
 
 Kotar can detect when a transformation has changed since model content was generated.
 
-This condition appeared in the Problems interface.
+This condition appears in the Problems interface.
 
-This helps prevent users from assuming that generated model content is up to date when either:
+This helps prevent users from assuming that generated model content is up to date when:
 
-- its source has changed; or
-- the transformation logic has changed.
+- its source has changed
+- the transformation logic has changed
 
 ---
 
-# 30. Workspace Revision History
+# 28. Workspace Revision History
 
 Kotar maintains automatic revision history.
 
@@ -751,31 +734,26 @@ The revision system tracks the engineering workspace, not only SysML files.
 
 It may therefore include:
 
-- model files;
-- scripts;
-- CSV files;
-- configuration;
-- other workspace artifacts.
+- model files
+- scripts
+- CSV files
+- configuration
+- other workspace artifacts
 
-Text files are represented using textual changes, while binary files require different revision handling.
+Text files are represented using textual changes.
 
-
----
-
-# 32. Git and Flexo Commit Association
-
-When both Git and Flexo are used, a Git commit can be associated with the corresponding model commit.
-
-This creates traceability between:
-
-- the complete engineering workspace in Git; and
-- the corresponding SysML model state in Flexo.
-
-The Git commit is being associated with the Flexo commit.
 
 ---
 
-# 33. Autosave versus Git Commit
+# 29. Git and Flexo Commit Association
+
+When both Git and Flexo are used, a Git commit can be associated with the corresponding flexo commit.
+
+This creates traceability between the complete engineering workspace in Git and the corresponding SysML model state in Flexo.
+
+---
+
+# 30. Autosave versus Git Commit
 
 The revision system and Git solve different problems.
 
@@ -785,7 +763,7 @@ Provide fine-grained history while you work.
 
 **Git commits**
 
-Represent deliberate human checkpoints with commit messages and support normal Git workflows.
+Represent deliberate checkpoints with commit messages and support normal Git workflows.
 
 **Flexo commits**
 
@@ -795,7 +773,7 @@ Users therefore do not need to create a Git commit for every small edit.
 
 ---
 
-# 34. Undo versus Revision History
+# 31. Undo versus Revision History
 
 Normal editor Undo is separate from the workspace revision-history system.
 
@@ -805,21 +783,21 @@ Revision history records workspace states and deltas separately.
 
 Use:
 
-- Undo for immediate local editing mistakes;
-- Revision History when you need to inspect or restore an earlier workspace state.
+- Undo for immediate local editing mistakes
+- Revision History when you need to inspect or restore an earlier workspace state
 
 ---
 
-# 35. Restoring an Earlier Revision
+# 32. Restoring an Earlier Revision
 
 Kotar uses a non-destructive recovery mechanism.
 
 When you restore an earlier state:
 
-1. the current state is preserved;
-2. Kotar computes the difference between the current state and the selected previous revision;
-3. that change is applied;
-4. the restoration becomes a new revision.
+1. the current state is preserved
+2. Kotar computes the difference between the current state and the selected previous revision
+3. that change is applied
+4. the restoration becomes a new revision
 
 Nothing later in the history is deleted.
 
@@ -827,11 +805,9 @@ This approach is referred to as “always forward.”
 
 ---
 
-# 36. Shadow Git History
+# 33. Shadow Git History
 
-Fine-grained KotarE revisions can also be represented in a private shadow tree in Git.
-
-The shadow tree corresponds to automatic Kotar revisions.
+Fine-grained Kotar revisions can also be represented in a private shadow tree in Git.
 
 It can optionally be pushed to a remote Git repository using a separate name, allowing the automatic Kotar revision history to be persisted remotely as well.
 
@@ -841,27 +817,19 @@ Most users can simply work with the normal revision-history interface.
 
 ---
 
-# 37. Model Quality and Flexo
+# 34. Model Quality and Flexo
 
 Git can contain intermediate engineering work, including incomplete model states.
 
 Flexo can be configured or used more conservatively as the location for valid or authoritative model states.
 
-The current implementation already commits automatic model revisions to Flexo only when the model is valid. The discussion proposed extending this with additional gates.
-
-Possible gates include:
-
-- successful parsing;
-- model validity;
-- validation rules;
-- constraint checks;
-- project-specific quality policies.
+The current implementation already commits automatic model revisions to Flexo only when the model is valid. 
 
 This allows users to continue version-controlling incomplete work in Git while keeping the authoritative model repository healthy.
 
 ---
 
-# 38. Advanced Data and API Workflows
+# 35. Advanced Data and API Workflows
 
 Kotar is intended to support users who need to combine modeling with engineering automation.
 
@@ -891,20 +859,17 @@ Kotar provides these capabilities within one workspace so that the associated ar
 
 ---
 
-# 39. Recommended User Workflow
+# 36. Recommended User Workflow
 
 For normal engineering work, the following workflow is recommended.
 
 **Step 1 — Open or create a workspace**
 
-Create a project, clone a Git repository, or check out a project from the SysML v2 service.
+Create a project in local file system, clone a Git repository, or check out a project from the SysML v2 service.
 
 **Step 2 — Edit the model**
 
-Use either:
-
-- textual SysML editing; or
-- graphical modeling.
+Use the textual and graphical editors to build a model.
 
 **Step 3 — Resolve problems**
 
@@ -921,12 +886,10 @@ Apply quick fixes where appropriate.
 
 Where relevant, review:
 
-- requirement verification;
-- constraint results;
-- inferred ranges;
-- solver findings.
-
-Do not interpret an undecided result as a successful verification.
+- requirement verification
+- constraint results
+- inferred ranges
+- solver findings
 
 **Step 5 — Integrate engineering data**
 
@@ -936,11 +899,11 @@ If model information originates in CSV, SQL, or another structured source, use a
 
 Inspect:
 
-- transformation summary;
-- model diff;
-- validation;
-- lint results;
-- provenance.
+- transformation summary
+- model diff
+- validation
+- lint results
+- traceability
 
 **Step 7 — Create a Git checkpoint**
 
@@ -948,11 +911,11 @@ When the workspace reaches a meaningful state, create a Git commit.
 
 **Step 8 — Promote valid model states**
 
-Synchronize valid model states with Flexo according to the project's model-management policy.
+Synchronize valid model states with Flexo. Push results to a remote if configured.
 
 ---
 
-# 40. Best Practices
+# 37. Best Practices
 
 **Preserve the complete engineering workspace**
 
@@ -980,10 +943,10 @@ Use Git commits for intentional engineering milestones.
 
 Transformation output should be treated like generated code:
 
-- inspect it;
-- validate it;
-- review its diff;
-- confirm its provenance.
+- inspect it
+- validate it
+- review its diff
+- confirm its provenance
 
 ---
 
@@ -995,7 +958,7 @@ Named elements provide more reliable synchronization between textual and graphic
 
 **Do not rely solely on browser storage**
 
-Use Git, Flexo, or another persistent repository for important projects.
+Use local files, Git, Flexo, or another persistent repository for important projects.
 
 ---
 
@@ -1003,17 +966,15 @@ Use Git, Flexo, or another persistent repository for important projects.
 
 Distinguish between:
 
-- a concrete evaluated value;
-- an inferred constraint or range;
-- satisfiability;
-- a witness value;
-- an undecided result.
-
-These represent different engineering conclusions.
+- a concrete evaluated value
+- an inferred constraint or range
+- satisfiability
+- a witness value
+- an undecided result
 
 ---
 
-# 41. Advanced Features
+# 38. Advanced Features
 
 The following features are intended primarily for advanced users:
 
@@ -1033,59 +994,19 @@ Most everyday SysML modeling does not require direct interaction with these capa
 
 ---
 
-# 42. Current Limitations Identified in the Demo
+# 39. Current Limitations
 
-Graphical/textual identity preservation
-
-Certain textual restructuring operations may interfere with graphical layout or element identity.
-
-Unnamed graphical elements
-
-Not every semantic relationship involving unnamed elements has an equivalent textual representation.
-
-Solver availability
-
-Z3-based analysis may not be available in every build.
-
-Transformation staging
-
-Apply/reject workflows require additional hardening and testing.
-
-Table projection
-
-Conveniently hiding/projecting columns while transferring data between table schemas was discussed but was not implemented in the demonstrated version.
-
-Real-time collaboration
-
-CRDT-based multi-user editing was discussed as a future architecture but was not demonstrated as an available user capability.
-
-Package dependency manifests
-
-A formal project/package dependency manifest comparable to software package-management systems was discussed but was explicitly identified as not yet implemented.
+See the [Known Issues](Known-Issues) for more information.
 
 ---
 
-# 43. Feature Summary
+# 40. Feature Summary
 
-| Area | Key Capabilities |
-| --- | --- |
-| Modeling | Textual SysML v2/KerML and graphical modeling |
-| IDE assistance | Diagnostics, linting, formatting, quick fixes |
-| Analysis | Evaluation, requirement verification, constraint propagation |
-| Solver | SMT/Z3-based reasoning where available |
-| Data | CSV views, filters, SQLite tables and SQL |
-| Transformation | Typed transformation scripts, generated SysML, provenance |
-| CLI | Model conversion, query, validation, diff, formatting and analysis |
-| Scripting | Terminal, Bash-style scripting, REPL, TypeScript; Python integration discussed |
-| Repository | Local/remote SysML v2 and Flexo/MMS |
-| Version control | Autosave revisions, Git and Flexo association |
-| Recovery | Non-destructive rollback and shadow revision history |
-| Services | Local SysML v2, MMS, RDF and SQLite services |
-| Integration | Direct HTTP/API access for advanced users |
+See the [Features](Features)
 
 ---
 
-# 44. Terminology
+# 41. Terminology
 
 **Workspace**
 The complete set of model files, data, scripts, and other files associated with an engineering project.
@@ -1103,13 +1024,10 @@ A model repository revision representing a SysML model state.
 The SysML model currently loaded and used implicitly by Kotar tooling.
 
 **Lint**
-A modeling-quality rule that may identify questionable but syntactically valid constructs.
+A model quality rule that flags syntactically correct code that violates best practices.
 
 **Constraint Propagation**
 Inference of values or ranges that follow from the model's constraints.
-
-**Witness Assignment**
-One set of values demonstrating that a constraint system can be satisfied.
 
 **Transformation**
 A programmatic process for converting external engineering information into SysML model content.
@@ -1121,14 +1039,14 @@ Metadata identifying the source and transformation responsible for generated mod
 A SysML model element produced from another engineering source rather than manually authored.
 
 **MMS**
-The model-management layer beneath the SysML v2 service in the demonstrated architecture.
+The model-management layer beneath the SysML v2 service responsible for storing semantic models.
 
 **Shadow History**
 A Git-backed representation of Kotar's fine-grained automatic revision history.
 
 ---
 
-# 45. Important Usage Note
+# 42. Important Usage Note
 
 Kotar provides modeling, validation, transformation, and analysis capabilities intended to assist systems engineering work.
 
