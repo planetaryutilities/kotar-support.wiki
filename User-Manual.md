@@ -96,9 +96,9 @@ Some advanced functionality may be hidden by default so that normal model-author
 
 ---
 
-# 5. Working with SysML v2 Textual Models
+# 4. Working with SysML v2 Textual Models
 
-## 5.1 Opening a model
+## 4.1 Opening a model
 
 Open a ".sysml" or other supported model file from the workspace explorer. Files can be created within the workspace, uploaded from the desktop by dragging and dropping, retrieved from a remote git or remote Model Management System such as OpenMBEE Flexo.
 
@@ -107,7 +107,7 @@ The textual editor provides language-aware functionality backed by the SysML v2 
 As the model is edited, Kotar analyzes its syntax and semantics.
 
 
-## 5.2 Problems, Diagnostics, and Validation
+## 4.2 Problems, Diagnostics, and Validation
 
 Problems discovered in the model are displayed using standard IDE-style severity levels.
 
@@ -134,13 +134,13 @@ Selecting a problem highlights the relevant model location.
 
 ---
 
-## 5.3 Model Linting
+## 4.3 Model Linting
 
 Linting identifies modeling constructs that may technically be valid SysML but do not follow recommended modeling practices or project conventions.
 
 See [Getting Started](Getting-Started) for examples.
 
-## 5.4 Applying a quick fix
+## 4.4 Applying a quick fix
 
 When a lint problem provides a quick fix:
 
@@ -168,7 +168,7 @@ The exact conventions depend on the configured lint rules. Lint rules can be con
 
 ---
 
-# 8. Formatting
+# 5. Formatting
 
 Kotar includes a SysML v2 formatter.
 
@@ -260,7 +260,6 @@ Kotar also evaluates expression and displays the result inline. It is capable of
 
 # 8. Model Analysis Constraint Propagation
 
-## 10.1 Model Analysis Constraint Propagation
 
 Kotar provides model-aware engineering analysis rather than limiting model checking to syntax. 
 
@@ -280,7 +279,7 @@ Such an inferred range is not the same as assigning a value. It represents somet
 
 ---
 
-# 11. Understanding Verification Results
+# 9. Understanding Verification Results
 
 Kotar evaluates constraints in real-time and displays the results in-line.
 
@@ -297,7 +296,7 @@ A blank or undecided result should not automatically be interpreted as success.
 
 ---
 
-# 12. Solver-Based Analysis
+# 10. Solver-Based Analysis
 
 Some constraints require more advanced mathematical reasoning.
 
@@ -326,7 +325,7 @@ Z3 is not available in the running build.
 
 ---
 
-# 13. REPL — Interactive Model Evaluation
+# 11. REPL — Interactive Model Evaluation
 
 Kotar contains an interactive REPL for evaluating expressions.
 
@@ -343,7 +342,7 @@ The REPL is useful for:
 
 ---
 
-# 14. Terminal
+# 12. Terminal
 
 Kotar includes a browser-based terminal.
 
@@ -365,7 +364,7 @@ Use the terminal's "help" command to see the command-line programs available in 
 
 ---
 
-# 15. SysML v2 Command-Line Tools
+# 13. SysML v2 Command-Line Tools
 
 The Kotar terminal provides access to the SysML v2 CLI.
 
@@ -392,7 +391,7 @@ The CLI is primarily an advanced-user capability. Most normal model-authoring wo
 
 ---
 
-# 16. Local Services
+# 14. Local Services
 
 Under the hood Kotar runs several engineering services locally including:
 
@@ -405,7 +404,7 @@ The Services panel can be used to check on the running services but is considere
 
 ---
 
-## 16.1 Viewing service logs
+## 14.1 Viewing service logs
 
 Open the Services panel to inspect logs from the local services.
 
@@ -418,7 +417,7 @@ This can be useful for:
 
 ---
 
-## 16.2 Calling service APIs
+## 14.2 Calling service APIs
 
 The Services interface also allows HTTP requests to be sent directly to the services. This is similar to using a Swagger/OpenAPI interface.
 
@@ -426,11 +425,9 @@ This feature is intended primarily for developers and advanced users. Normal use
 
 ---
 
-# 17. Flexo / MMS
+## 14.3 Local Flexo / MMS
 
-Kotar integrates with Flexo/MMS for model persistence and model revision management.
-
-MMS operates beneath the SysML v2 service. Normal users generally interact with the SysML v2 service or Kotar facade rather than using the MMS API directly.
+Kotar integrates with Flexo/MMS for model persistence and model revision management. As you work changes are automatically committed to the locally running flexo (not an external server). 
 
 The Flexo interface can be used to inspect model repository information such as:
 
@@ -459,13 +456,21 @@ A typical workflow is:
 
 ## Steps to configure a remote SysML/MMS service. 
 
-1. **Open the Flexo panel.** In the bottom panel, click the **FLEXO** tab (next to Problems). The built-in Mesh SysMLv2 connection is active by default.
+### Using the form 
 
-2. **Go to Manage connections.** Click the connection dropdown (showing "Mesh SysMLv2 /svc/sysmlv2") and choose **Manage connections…**. This lists the two built-in connections, Mesh MMS and Mesh SysMLv2. Neither can be edited.
+From the Flexo tab select the current flexo instance (default is Mesh SysMLv2) 
 
-3. **Open settings.json.** Click **Open settings.json** in the top right of the Connections view. This opens your User settings file in the editor.
+<img width="533" height="78" alt="Screenshot 2026-10-02 at 12 25 20 PM" src="https://github.com/user-attachments/assets/12829548-c979-4526-8a1f-53d769bfbe73" />
 
-4. **Add a `sysmlv2.flexo.connections` block.** It accepts MMS and SysMLv2 connections in the following format.
+Then select Manage Connections
+
+Select the **+ Add connection** button. Configure the fields: Name, Kind (MMS or SysMLv2), URL, Token. You can test the connection first with the "Test Connection" button. Then select "Add Connection"
+
+### Using the settings.json
+
+1.  **Open settings.json.** Click **Open settings.json** in the top right of the Connections view. This opens your User settings file in the editor.
+
+2. **Add a `sysmlv2.flexo.connections` block.** It accepts MMS and SysMLv2 connections in the following format.
 
 ```json
    "sysmlv2.flexo.connections": [
@@ -487,18 +492,15 @@ A typical workflow is:
 ```
 > Do not include the "Bearer " prefix with your token.
 
+3. **Save the file.** 
 
-5. **Save the file.** 
+4. **Select the new connection.** Go back to the Flexo tab, pick your connection from the dropdown, and confirm your projects load.
 
-6. **Select the new connection.** Go back to the Flexo tab, pick your connection from the dropdown, and confirm your projects load.
-
-7. Right click a project and select "Clone"
+5. Right click a project and select "Clone"
 
 Check out [this page](https://github.com/Open-MBEE/open-mbee.github.io/wiki/Participate-in-OpenMBEE-and-OpenSysML) from OpenMBEE if you are interesting in using the public remote flexo.
 
-## Using the form instead
 
-The **+ Add connection** form has the same fields: Name, Kind (MMS or SysMLv2), URL, Token, History limit (MMS only), linked MMS (SysMLv2 only), a Read-only checkbox, and a User vs. Workspace settings layer.
 
 ---
 
