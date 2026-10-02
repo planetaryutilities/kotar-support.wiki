@@ -60,7 +60,7 @@ For your first workspace choose "Create from local folder" and select a location
 **Figure 2: Kotar Workspace Diagram**
 
 ### Saving your work
-If you followed the steps above you already connected Kotar to your local file system. You can save your work through File >> Save. 
+If you followed the steps above you already connected Kotar to your local file system. You can save your work by selecting File >> Save. 
 
 Please note: to protect the privacy of your data by default Kotar does not save any data to the cloud, external servers or local files until you explicitly choose to do so (if you followed the step above you opted to store files locally on your computer). All files are initially stored in a virtual file system local to the browser Kotar is running in. The virtual file system is not intended to store data long term nor make it available on other devices. If you want to save your work or transfer it to other devices you have the options below:
 
