@@ -33,7 +33,7 @@ Open local folder > Allow Edits > Edit the Model > File/Save > Open from your lo
 
 <img width="200"  alt="Screenshot 2026-10-02 at 8 32 39 AM" src="https://github.com/user-attachments/assets/197dde5f-0850-4414-b13d-48bd8ffb08f1" />
 <img width="300"  alt="Screenshot 2026-10-02 at 8 33 07 AM" src="https://github.com/user-attachments/assets/f96e8901-7a15-40b0-b9fe-af438de3e6b3" />
-<img width="400"  alt="Screenshot 2026-10-02 at 8 33 43 AM" src="https://github.com/user-attachments/assets/e0e35dcc-3151-4db1-99c9-389cccf9b9d3" />
+<img width="400" alt="Screenshot 2026-10-02 at 8 33 43 AM" src="https://github.com/user-attachments/assets/041873fe-4e56-4a7a-a672-eb4cc44cea76" />
 <img width="300"  alt="Screenshot 2026-10-02 at 8 34 28 AM" src="https://github.com/user-attachments/assets/a6712776-11e0-4cb8-8e89-9378dff1ea5e" />
 
 
