@@ -440,7 +440,9 @@ Remote Flexo instances can also be configured through this interface.
 
 ---
 
-# 18. Connecting to a Remote Model Repository
+# 15. Remote Model Repositories
+
+## 15.1 Connecting to remotes
 
 A remote Flexo/SysML v2 service can be connected to Kotar.
 
@@ -500,7 +502,29 @@ Select the **+ Add connection** button. Configure the fields: Name, Kind (MMS or
 
 Check out [this page](https://github.com/Open-MBEE/open-mbee.github.io/wiki/Participate-in-OpenMBEE-and-OpenSysML) from OpenMBEE if you are interesting in using the public remote flexo.
 
+## 15.2 
 
+## 15.3 Committing, pushing and pulling to remotes
+
+Once the connection to a remote is established the user can push, pull 
+
+---
+
+# 16. Git Integration
+
+The workspace can also be managed as a Git repository.
+
+A typical workflow is:
+
+1. initialize Git for the workspace;
+2. create an initial commit;
+3. continue working normally;
+4. allow Kotar to maintain fine-grained automatic revisions;
+5. create intentional Git commits as meaningful engineering checkpoints.
+
+Creating a Git commit promotes that workspace state to an anchored human checkpoint. Fine-grained autosave revisions around that checkpoint may then be coalesced while retaining recoverability.
+
+The git can be 
 
 ---
 
@@ -723,21 +747,6 @@ It may therefore include:
 
 Text files are represented using textual changes, while binary files require different revision handling.
 
----
-
-# 31. Git Integration
-
-The workspace can also be managed as a Git repository.
-
-A typical workflow is:
-
-1. initialize Git for the workspace;
-2. create an initial commit;
-3. continue working normally;
-4. allow Kotar to maintain fine-grained automatic revisions;
-5. create intentional Git commits as meaningful engineering checkpoints.
-
-Creating a Git commit promotes that workspace state to an anchored human checkpoint. Fine-grained autosave revisions around that checkpoint may then be coalesced while retaining recoverability.
 
 ---
 
