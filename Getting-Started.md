@@ -120,11 +120,14 @@ Example: quickly jump to the definition of a usage by right-click >> Go to Defin
 
 As you work, Kotar automatically detects problems in the model. Detected model problems are shown using familiar severity levels such as:
  
+
 * Hint
 <img width="542" height="179" alt="hint" src="https://github.com/user-attachments/assets/7a0902b1-61de-4dfa-b8e8-bf9ba9b08177" />
 
+
 * Warning
 <img width="572" height="118" alt="warning" src="https://github.com/user-attachments/assets/ba58995a-02c4-401f-bae8-6baea5b4e50b" />
+
 
 * Error
 <img width="559" height="97" alt="error" src="https://github.com/user-attachments/assets/0d250969-cf79-41eb-9b23-fc2d04095b5a" />
@@ -143,6 +146,7 @@ Problems may result from:
 * validation rules;
 * lint rules;
 * other model-analysis checks.
+
 Selecting a problem navigates directly to the affected model element.
  
 ### Example
