@@ -2,11 +2,12 @@
 
 No. Kotar is a **serverless web application** that runs locally in your browser.
 
-Model processing and normal file operations happen locally. Your workspace does not need to be uploaded to a WebIDE backend in order to edit, parse, validate, visualize, or otherwise work with your models.
+Model processing and normal file operations happen locally. There is no "backend" server with which Kotar exchanges data. Everything in order to edit, parse, validate, visualize, or otherwise work with your models happens locally on your machine. 
 
-The following diagram shows the deployment architecture. Components inside the **Laptop** boundary execute locally. Connections to enterprise services such as a remote Flexo repository are optional.
+The following diagram shows the deployment architecture. Components inside the **Kotar** boundary execute locally. Connections to enterprise services such as a remote Flexo repository are optional. The SysML service pattern shows how you can utilize the local services provided by Kotar to access the model in other tools. 
 
-![Kotar deployment architecture](https://raw.githubusercontent.com/planetaryutilities/webide-support/main/images/WebIDE-Architecture.png)
+<img alt="Architecture Clean (10)" src="https://github.com/user-attachments/assets/a92c3453-d1f5-4518-aca0-dc1537d13814" />
+
 
 Kotar also supports direct access to files on your machine through the browser's **File System Access** capabilities.
 
