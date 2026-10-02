@@ -6,7 +6,8 @@ Model processing and normal file operations happen locally. There is no "backend
 
 The following diagram shows the deployment architecture. Components inside the **Kotar** boundary are what you receive when you open Kotar; all of them execute locally within your browser. Connections to the local file system and services, such as a remote Flexo repository or remote git repository, are optional.
 
-<img alt="Architecture Clean (10)" src="https://github.com/user-attachments/assets/a92c3453-d1f5-4518-aca0-dc1537d13814" />
+<img width="1906" height="1381" alt="Architecture Clean (12)" src="https://github.com/user-attachments/assets/7510e193-d237-4880-af4e-391c37455fb1" />
+
 
 The SysML service pattern here illustrates a common way of connecting models to other services. Kotar running locally in the browser gives the user access to a local model that can be used to develop connections to other tools if desired.
 
