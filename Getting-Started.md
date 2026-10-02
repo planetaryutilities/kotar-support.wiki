@@ -45,15 +45,26 @@ You can easily control the panels that are displayed with the quick layout butto
  
 A **workspace** is the primary working context in Kotar.
  
-A workspace contains the files, models, scripts, data, and other engineering artifacts associated with a project or activity.
+A workspace contains the files, models, scripts, data, and other engineering artifacts associated with a project or activity. 
  
 Depending on your environment, a workspace may be created from:
  
-* a new project;
-* an existing Git repository;
-* a project retrieved from a remote SysML v2 service.
+* a local file directory on the device running Kotar
+* an existing Git repository
+* a project retrieved from a remote SysML v2 service
+
+For your first workspace choose "Create from local folder" and select a location to save your files.
 
 <img width="638" height="441" alt="two" src="https://github.com/user-attachments/assets/fa4da904-466b-45f6-afdf-8a13cc2d6c22" />
+
+### Saving your work
+If you followed the steps above you already connected Kotar to your local file system. You can save your work through File >> Save. 
+
+Please note: to protect the privacy of your data by default Kotar does not save any data to the cloud, external servers or local files until you explicitly choose to do so (if you followed the step above you opted to store files locally on your computer). All files are initially stored in a virtual file system local to the browser Kotar is running in. The virtual file system is not intended to store data long term nor make it available on other devices. If you want to save your work or transfer it to other devices you have the options below:
+
+- save files to a local director on the device running Kotar (what you did in the example above)
+- connect a remote git repository to commit and push (see the User Manual for more info)
+- connect a remote SysMLv2/Flexo service to commit and push (see the User Manual for more info)
 
 **Figure 2: Kotar Workspace Diagram**
 
