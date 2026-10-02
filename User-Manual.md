@@ -1,3 +1,22 @@
+# Kotar Overview
+
+Kotar is a **serverless web application** that runs locally in your browser.
+
+Model processing and normal file operations happen locally. There is no "backend" server with which Kotar exchanges data. Everything in order to edit, parse, validate, visualize, or otherwise work with your models happens locally on your machine. 
+
+The following diagram shows the deployment architecture. Components inside the **Kotar** boundary are what you receive when you open Kotar and all of them execute locally within your browser. Connections to the local file system and services such as a remote Flexo repository or remote git repository are optional.
+
+<img alt="Architecture Clean (10)" src="https://github.com/user-attachments/assets/a92c3453-d1f5-4518-aca0-dc1537d13814" />
+
+The SysML service pattern here illustrates a common way of connecting models to other services. Kotar running locally in the browser gives the user access to a local model that can be used to develop connections to other tools if desired.
+
+Kotar also supports direct access to files on your machine through the browser's **File System Access** capabilities.
+
+This is different from web applications where the browser primarily acts as a front end and sends your content to a remote server for processing.
+
+Remote communication only occurs when you explicitly use functionality configured to communicate with an external or shared service, such as a remote enterprise Flexo instance.
+
+It is highly recommended to save you models in your local file system or a remote repository.
 
 
 # 1. Introduction
