@@ -1,10 +1,10 @@
 # Kotar Overview
 
-Kotar is a **serverless web application** that runs locally in your browser. NO DATA IS STORED ON SERVER SIDE when using Kotar unless explicitly connecting to git or a remote Flexo.
+Kotar (pronounced KOH-tar) is a **serverless web application** that runs locally in your browser. NO DATA IS STORED ON SERVER SIDE when using Kotar _unless_ explicitly connecting to git or a remote Flexo.
 
-Model processing and normal file operations happen locally. There is no "backend" server with which Kotar exchanges data. Everything in order to edit, parse, validate, visualize, or otherwise work with your models happens locally on your machine. 
+Model processing and normal file operations happen locally. There is no "backend" server with which Kotar exchanges data. All features that help you edit, parse, validate, visualize, or otherwise work with your models happens locally on your machine. 
 
-The following diagram shows the deployment architecture. Components inside the **Kotar** boundary are what you receive when you open Kotar and all of them execute locally within your browser. Connections to the local file system and services such as a remote Flexo repository or remote git repository are optional.
+The following diagram shows the deployment architecture. Components inside the **Kotar** boundary are what you receive when you open Kotar; all of them execute locally within your browser. Connections to the local file system and services, such as a remote Flexo repository or remote git repository, are optional.
 
 <img alt="Architecture Clean (10)" src="https://github.com/user-attachments/assets/a92c3453-d1f5-4518-aca0-dc1537d13814" />
 
@@ -119,7 +119,7 @@ Some advanced functionality may be hidden by default so that normal model-author
 
 ## 4.1 Opening a model
 
-Open a ".sysml" or other supported model file from the workspace explorer. Files can be created within the workspace, uploaded from the desktop by dragging and dropping, retrieved from a remote git or remote Model Management System such as OpenMBEE Flexo.
+Open a ".sysml" or other supported model file from the workspace explorer. Files can be created within the workspace, uploaded from the desktop by dragging and dropping, and/or retrieved from a remote git or remote Model Management System, such as OpenMBEE Flexo.
 
 The textual editor provides language-aware functionality backed by the SysML v2 language tooling.
 
@@ -181,7 +181,7 @@ A naming rule may identify:
 part def drone_system
 ```
 
-and recommend changing it to the naming convention required by the project.
+and recommend changing it to the naming convention required by the project, in this case would be camel case of "DroneSystem".
 
 The exact conventions depend on the configured lint rules. Lint rules can be configured in the SysML tab under the "Lint rules" option.
 
@@ -189,13 +189,7 @@ The exact conventions depend on the configured lint rules. Lint rules can be con
 
 # 5. Formatting
 
-Kotar includes a SysML v2 formatter.
-
-Formatting can be used to normalize textual SysML according to the formatting rules configured for the workspace.
-
-Formatting is also automatically used by some generated-content workflows, including model transformations.
-
-Formatting can be applied by right-clicking in the textual model and selecting "Format Document"
+Kotar includes a SysML v2 formatter. This formatter can be used to normalize textual SysML according to the formatting rules configured for the workspace. Formatting is also automatically used by some generated-content workflows, including model transformations. It can be applied to a textual model by right-clicking in he Editor and selecting "Format Document"
 
 See [Getting Started](Getting-Started) for an example.
 
@@ -203,11 +197,7 @@ See [Getting Started](Getting-Started) for an example.
 
 # 6. Graphical Modeling
 
-Kotar includes a graphical editor for navigating and modifying the SysML model.
-
-Graphical and textual representations operate on the same underlying semantic model.
-
-Users can therefore work with the representation most appropriate for the task.
+Kotar includes a graphical editor for navigating and modifying the SysML model. Graphical and textual representations operate on the same underlying semantic model. This means that there is no "syncing" happening between the representations - both are showing the same model. Users can therefore work with the representation that is most appropriate for the task.
 
 See [Getting Started](Getting-Started) for examples.
 
@@ -218,48 +208,45 @@ See [Getting Started](Getting-Started) for examples.
 
 Changes made through one representation can be reflected in the other.
 
-For example:
+The following steps are provided as an example to show these capabilities:
 
-1. modify an element in the graphical editor;
-2. the corresponding model content changes;
-3. the textual representation is updated.
+1. Modify an element in the graphical editor;
+2. The corresponding model content changes;
+3. The textual representation is updated.
 
 The reverse workflow is also supported:
 
-1. modify the SysML text;
-2. the model is re-evaluated;
-3. the graphical representation reflects the changed model.
+1. Modify the SysML text;
+2. The model is re-evaluated;
+3. The graphical representation reflects the changed model.
 
 
 ---
 
 ## 6.2 **Current limitations**
+The following are current limitations of Kotar.
 
 1. Preserving graphical identity and layout across certain textual operations remains an area under development.
 
-Moving, cutting, pasting, or restructuring textual model elements can make it difficult to determine whether an element is:
-
-- the same semantic element moved to another location; or
-- a newly created element.
-
-This may affect graphical layout.
+- Moving, cutting, pasting, or restructuring textual model elements can make it difficult to determine whether an element is:
+-- the same semantic element moved to another location; or
+-- a newly created element.
+-This may affect graphical layout.
 
 2. Users should take care with unnamed elements created graphically.
 
-The semantic model can contain elements with identities that cannot always be represented unambiguously in the textual notation.
-
-This is particularly relevant to graphical relationships involving unnamed model elements.
+The semantic model can contain elements with identities that cannot always be represented unambiguously in the textual notation. This is particularly relevant to graphical relationships involving unnamed model elements.
 
 Recommendation: Prefer named model elements where practical when the model must be edited interchangeably through graphical and textual representations.
 
-See See [Known Issues](Known-Issues) for more information.
+See [Known Issues](Known-Issues) for more information.
 
 
 ---
 
 # 7 Units, Quantities and Calculations
 
-Kotar has access to the standard libraries for units and quantities and will automatically import the unit or quantity needed as you model. To add units to a value simply type the unit as you would in SysML v2 (example below) and Kotar will offer the option to import the quantity and units. It also supports compound units defined with mathematical expressions of existing units.
+Kotar has access to the standard libraries for units and quantities and will automatically import the unit or quantity needed as you model. To add units to a value, simply type the unit as you would in SysML v2 (example below), and Kotar will offer the option to import the quantity and units. It also supports compound units defined with mathematical expressions of existing units.
 
 ```sysml
 package Example {
@@ -280,11 +267,7 @@ Kotar also evaluates expression and displays the result inline. It is capable of
 # 8. Model Analysis Constraint Propagation
 
 
-Kotar provides model-aware engineering analysis rather than limiting model checking to syntax. 
-
-One important capability is constraint propagation.
-
-Constraint propagation determines information that follows logically from the constraints in the model.
+Kotar provides model-aware engineering analysis rather than limiting model checking to syntax, including the important capability of constraint propagation. Constraint propagation determines information that follows logically from the constraints in the model.
 
 For example, suppose a model constrains:
 
@@ -292,9 +275,7 @@ For example, suppose a model constrains:
 airframeMass + batteryMass < 1.8 kg
 ```
 
-Even if "airframeMass" does not yet have one fixed value, Kotar may be able to infer a range within which it must fall.
-
-Such an inferred range is not the same as assigning a value. It represents something that must be true for models satisfying the applicable constraints.
+Even if "airframeMass" does not yet have one fixed value, Kotar may be able to infer a range within which it must fall. Such an inferred range is not the same as assigning a value. It represents something that must be true for models satisfying the applicable constraints.
 
 ---
 
