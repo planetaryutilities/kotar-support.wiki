@@ -21,9 +21,7 @@ This allows Kotar to manage an engineering workspace, rather than treating the S
 
 ---
 
-# 2. Main Concepts
-
-## 2.1 Workspace
+# 2. Workspace
 
 A **workspace** is the primary working context in Kotar.
  
@@ -58,50 +56,6 @@ project/
   .git/
 ```
 
-The exact directory structure is up to the user or project.
-
-
-
-# 3. Kotar User Interface
-
-Kotar follows the general interaction model of a modern development IDE.
-
-The primary areas include:
-
-- workspace/file explorer;
-- textual editor;
-- graphical model editor;
-- Problems panel;
-- Output panel;
-- Debug Console;
-- Terminal;
-- version-control panel;
-- Tables/data interface;
-- Flexo/model repository interface;
-- advanced Services panel.
-
-Some advanced functionality may be hidden by default so that normal model-authoring workflows remain uncluttered.
-
----
-
-# 4. Browser Storage and Persistence
-
-In the browser version, files are stored in an emulated virtual filesystem rather than directly in the operating system filesystem.
-
-The browser allocates local storage for the application. This allows Kotar to behave similarly to a desktop IDE while operating in a browser.
-
-**Important**
-
-Browser storage should not be treated as the only durable backup mechanism.
-
-Browser-managed storage may eventually be removed or evicted. Projects that must be preserved should therefore also be stored using one or more persistent mechanisms such as:
-
-- Saving to a local directory on your computer
-- Git
-- a remote repository
-- a remote SysML v2/Flexo service
-- another supported persistent storage mechanism
-
 To setup a workspace that connects to the host device file system follow the steps below:
 
 Workspaces > Open local folder > Allow Edits > Edit the Model > File/Save > Open from your local file system
@@ -112,6 +66,38 @@ Workspaces > Open local folder > Allow Edits > Edit the Model > File/Save > Open
 <img width="300"  alt="Screenshot 2026-10-02 at 8 34 28 AM" src="https://github.com/user-attachments/assets/a6712776-11e0-4cb8-8e89-9378dff1ea5e" />
 
 To configure a remote git repository or a remote SysML v2/Flexo service refer to the sections later in this guide.
+
+
+# 3. Kotar User Interface
+
+The interface follows the general layout of a modern development IDE. See the diagram below for a quick tour:
+ 
+1. Workspace / File Explorer
+2. Textual Model Editor
+3. Graphical Model Editor
+4. Helpful Tools
+    * Problems panel
+    * Output panel
+    * Terminal
+    * REPL
+    * Version-control tools
+    * Tables and data tools
+    * Model repository tools
+5. Model Browser
+
+You can easily control the panels that are displayed with the quick layout buttons: 
+
+<img width="1728"  alt="new24" src="https://github.com/user-attachments/assets/d831b391-5cef-46eb-8a0b-e802efc1d241" />
+
+**Figure 1: Kotar Overview Diagram**
+
+Some advanced functionality may be hidden by default so that normal model-authoring workflows remain uncluttered.
+
+---
+
+# 4. Browser Storage and Persistence
+
+
 ---
 
 # 5. Working with SysML v2 Textual Models
