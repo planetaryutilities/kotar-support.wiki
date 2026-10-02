@@ -25,19 +25,18 @@ This allows Kotar to manage an engineering workspace, rather than treating the S
 
 ## 2.1 Workspace
 
-A workspace is the primary working context in Kotar.
+A **workspace** is the primary working context in Kotar.
+ 
+A workspace contains the files, models, scripts, data, and other engineering artifacts associated with a project or activity. 
+ 
+To protect the privacy of your data by default Kotar does not save any data to the cloud, external servers or local files until you explicitly choose to do so. All files are stored in a virtual file system local to the browser running Kotar. The virtual file system is not intended to store data long term nor make it available on other devices. If you want to save your work or transfer it to other devices you have the options below:
+ 
+* save work to a local file directory on the device running Kotar
+* commit to an existing Git repository
+* commit to a project retrieved from a remote SysML v2 service
+* download your project files
 
-Each workspace contains the files and models associated with a particular project or engineering activity.
-
-Workspaces can be created from sources such as:
-
-- a directory on the device running Kotar
-- a Git repository
-- a project checked out from a remote SysML v2 service
-
-Workspaces are isolated from one another, although some persistent database services may be shared.
-
-**Typical workspace contents**
+>IMPORTANT: If you do not opt for one of these options any data stored in Kotar will not persist after the browser clears its cache and will not be accessible on any other device.
 
 A workspace may contain:
 
@@ -61,17 +60,7 @@ project/
 
 The exact directory structure is up to the user or project.
 
----
 
-## 2.2 Model Context
-
-Many WebIDE tools (including Kotar) automatically use the SysML model in the current workspace as their context.
-
-For example, when using the SysML v2 command-line tools, you normally do not need to explicitly specify every SysML file. The current workspace/model is selected automatically.
-
-The model context can be overridden when a user needs to operate on another directory or subset of the model.
-
----
 
 # 3. Kotar User Interface
 
