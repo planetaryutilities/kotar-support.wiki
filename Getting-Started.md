@@ -115,6 +115,29 @@ Example: quickly jump to the definition of a usage by right-click >> Go to Defin
 <img width="708" height="352" alt="four2" src="https://github.com/user-attachments/assets/bda276d5-fbf9-4c04-8736-4817e4930fa6" />
 
 ---
+
+## 5. Units, Quantities and Calculations
+
+Kotar helps you model with units and quantities. Try adding units to a value and Kotar will recognize the unit and help you import and type the by the appropriate quantity. Units and quantities come from the SysML v2 standard libraries.
+
+Kotar also performs caluclations automatically and displays the results in line for you. Try the example below to see both in action:
+
+<img width="639" height="174" alt="Screenshot 2026-10-02 at 12 10 08 PM" src="https://github.com/user-attachments/assets/00965956-0643-4612-af13-258ca6634f67" />
+
+
+```sysml
+package Package1 {
+    private import SI::m;
+    private import SI::cm;
+    attribute a : ISQ::LengthValue = 5 [m];
+    attribute b : ISQ::LengthValue = 10 [cm];
+
+    attribute c : ISQ::LengthValue = a + b;
+}
+```
+
+---
+
  
 ## 5. Detecting and Resolving Model Problems
 
