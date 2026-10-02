@@ -208,13 +208,15 @@ Some operations involving unnamed elements or major textual restructuring may af
  
 ---
  
-## 9. Save and Preserve Your Work
+## 9. Saving, Version control and connecting to remote repositories
  
-The browser version of Kotar stores workspace files in a browser-managed virtual filesystem. It also tracks and version controls the model through local git and a local Model Management System (OpenMBEE Flexo). This makes Kotar behave similarly to a desktop development environment, but browser storage should **not be treated as the only durable backup of important engineering work**. Projects that need to be preserved should also use an appropriate persistent mechanism. Kotar provides the following options but is not limited to:
+As mentioned above, Kotar stores workspace files in a browser-managed virtual filesystem. It also tracks and version controls the model through local git and a local Model Management System (OpenMBEE Flexo) also running only in the browser. This makes Kotar behave similarly to a desktop development environment, but browser storage should **not be treated as the only durable backup of important engineering work**. Projects that need to be preserved should also use an appropriate persistent mechanism. Kotar provides the following options but is not limited to:
  
-* connecting a remote git repository;
-* a remote SysML v2 Model Management System / Flexo service;
-> **Important:** Do not rely exclusively on browser-local storage for important project data.
+* saving to a directory on the host device (this is what you already did if you followed the steps above)
+* committing to a remote git repository
+* committing to a remote SysML v2 Model Management System / Flexo service
+* downloading the SysML files
+> **Important:** Do not rely exclusively on browser-local storage for important project data
  
 Refer to the [[User Manual]](User-Manual) for steps to setup remote git and remote flexo. 
 
