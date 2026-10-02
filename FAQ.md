@@ -8,6 +8,7 @@ The following diagram shows the deployment architecture. Components inside the *
 
 <img alt="Architecture Clean (10)" src="https://github.com/user-attachments/assets/a92c3453-d1f5-4518-aca0-dc1537d13814" />
 
+The SysML service pattern here illustrates a common way of connecting models to other services. Kotar running locally in the browser gives the user access to a local model that can be used to develop connections to other tools if desired.
 
 Kotar also supports direct access to files on your machine through the browser's **File System Access** capabilities.
 
