@@ -1,6 +1,6 @@
 # Kotar Overview
 
-Kotar is a **serverless web application** that runs locally in your browser.
+Kotar is a **serverless web application** that runs locally in your browser. NO DATA IS STORED ON SERVER SIDE when using Kotar unless explicitly connecting to git or a remote Flexo.
 
 Model processing and normal file operations happen locally. There is no "backend" server with which Kotar exchanges data. Everything in order to edit, parse, validate, visualize, or otherwise work with your models happens locally on your machine. 
 
