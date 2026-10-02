@@ -502,11 +502,23 @@ Select the **+ Add connection** button. Configure the fields: Name, Kind (MMS or
 
 Check out [this page](https://github.com/Open-MBEE/open-mbee.github.io/wiki/Participate-in-OpenMBEE-and-OpenSysML) from OpenMBEE if you are interesting in using the public remote flexo.
 
-## 15.2 
+## 15.2 Cloning a project
+
+Once connected to a remote, the Flexo tab in Kotar shows the list of projects on that remote. Right click on a project and select Clone to local. The local workspace is now linked to the remote and you can fetch, push, pull and resolve conflict from the Model Remotes menu in the Version Control panel.
+
 
 ## 15.3 Committing, pushing and pulling to remotes
 
-Once the connection to a remote is established the user can push, pull 
+Model Remotes menu in the Version Control panel you can see the status of the remote relative to the local workspace. It can show the following: 
+
+- Up to date - both local and remote are in sync
+- Ahead - the local model has changes not present in the remote
+- Behind - the remote has changes not present in the local
+- Diverged - both the local and remote have changes that are conflicting
+
+The example below shows a workspace that has diverged. By selecting the diverged chip the user can choose how to resolve the conflict.
+
+<img width="341" height="75" alt="Screenshot 2026-10-02 at 12 37 54 PM" src="https://github.com/user-attachments/assets/2259dc00-5280-4c0f-ba4e-ce8918ce8903" />
 
 ---
 
