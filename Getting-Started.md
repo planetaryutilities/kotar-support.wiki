@@ -18,7 +18,7 @@ Depending on your deployment, authentication may be required before Kotar opens.
  
 After startup, Kotar displays the main engineering workspace.
  
-The interface follows the general layout of a modern development IDE. See the diagram below for a quick tour:
+The interface follows the general layout of a modern development IDE. See the diagram below for a quick tour, starting on the left panel and moving clockwise:
  
 1. Workspace / File Explorer
 2. Textual Model Editor
@@ -62,11 +62,11 @@ For your first workspace choose "Create from local folder" and select a location
 ### Saving your work
 If you followed the steps above you already connected Kotar to your local file system. You can save your work by selecting File >> Save. 
 
-Please note: to protect the privacy of your data by default Kotar does not save any data to the cloud, external servers or local files until you explicitly choose to do so (if you followed the step above you opted to store files locally on your computer). All files are initially stored in a virtual file system local to the browser Kotar is running in. The virtual file system is not intended to store data long term nor make it available on other devices. If you want to save your work or transfer it to other devices you have the options below:
+Please note: to protect the privacy of your data by default Kotar does not save any data to the cloud, external servers or local files until you explicitly choose to do so (if you followed the step above you opted to store files locally on your computer). All files are initially stored in a virtual file system, local to the browser Kotar is running in. The virtual file system is not intended to store data long term nor make it available on other devices. If you want to save your work or transfer it to other devices you have the options below:
 
 - save files to a local directory on the device running Kotar (what you did in the example above)
-- connect a remote git repository to commit and push (see the User Manual for more info)
-- connect a remote SysMLv2/Flexo service to commit and push (see the User Manual for more info)
+- connect a remote git repository to commit and push the textual files (see the User Manual for more info)
+- connect a remote SysMLv2/Flexo service to commit and push the entire model in a graphical database (see the User Manual for more info)
 
  
 ---
@@ -238,11 +238,11 @@ Some operations involving unnamed elements or major textual restructuring may af
  
 ## 10. Saving, Version control and connecting to remote repositories
  
-As mentioned above, Kotar stores workspace files in a browser-managed virtual file system. It also tracks and version controls the model through local git and a local Model Management System (OpenMBEE Flexo) also running only in the browser. This makes Kotar behave similarly to a desktop development environment, but browser storage should **not be treated as the only durable backup of engineering work**. Projects that need to be preserved should also use an appropriate persistent mechanism. Kotar provides the following options but is not limited to:
+As mentioned above, Kotar stores workspace files in a browser-managed virtual file system. It also tracks and version controls the model through local git and a local Model Management System (OpenMBEE Flexo), also running only in the browser. This makes Kotar behave similarly to a desktop development environment, but browser storage should **not be treated as the only durable backup of engineering work**. Projects that need to be preserved should also use an appropriate persistent mechanism. Kotar provides the following options but is not limited to:
  
 * saving to a directory on the host device (this is what you already did if you followed the steps above)
-* committing to a remote git repository
-* committing to a remote SysML v2 Model Management System / Flexo service
+* committing to a remote git repository for textual files
+* committing to a remote SysML v2 Model Management System / Flexo service for models saved in the graph database
 * downloading the SysML files
 > **Important:** Do not rely exclusively on browser-local storage for important project data
  
@@ -273,7 +273,7 @@ Continue with the [[User Manual]](User-Manual) for detailed information about:
  
 If you encounter a problem:
  
-1. Search existing GitHub Issues.
+1. Search existing[GitHub Issues](https://github.com/planetaryutilities/kotar-support/issues).
 2. If necessary, submit a new issue using the appropriate issue form.
 When reporting problems, use minimal synthetic examples whenever possible.
  
