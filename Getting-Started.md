@@ -64,7 +64,7 @@ If you followed the steps above you already connected Kotar to your local file s
 
 Please note: to protect the privacy of your data by default Kotar does not save any data to the cloud, external servers or local files until you explicitly choose to do so (if you followed the step above you opted to store files locally on your computer). All files are initially stored in a virtual file system local to the browser Kotar is running in. The virtual file system is not intended to store data long term nor make it available on other devices. If you want to save your work or transfer it to other devices you have the options below:
 
-- save files to a local director on the device running Kotar (what you did in the example above)
+- save files to a local directory on the device running Kotar (what you did in the example above)
 - connect a remote git repository to commit and push (see the User Manual for more info)
 - connect a remote SysMLv2/Flexo service to commit and push (see the User Manual for more info)
 
