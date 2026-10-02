@@ -56,6 +56,7 @@ Depending on your environment, a workspace may be created from:
 For your first workspace choose "Create from local folder" and select a location to save your files.
 
 <img width="638" height="441" alt="two" src="https://github.com/user-attachments/assets/fa4da904-466b-45f6-afdf-8a13cc2d6c22" />
+**Figure 2: Kotar Workspace Diagram**
 
 ### Saving your work
 If you followed the steps above you already connected Kotar to your local file system. You can save your work through File >> Save. 
@@ -66,27 +67,6 @@ Please note: to protect the privacy of your data by default Kotar does not save 
 - connect a remote git repository to commit and push (see the User Manual for more info)
 - connect a remote SysMLv2/Flexo service to commit and push (see the User Manual for more info)
 
-**Figure 2: Kotar Workspace Diagram**
-
-A workspace might contain files such as:
- 
-```text
-project/
-├── model/
-│   ├── system.sysml
-│   └── requirements.sysml
-│
-├── data/
-│   └── requirements.csv
-│
-├── scripts/
-│   └── transform.ts
-│
-└── analysis/
-    └── analysis.py
-```
- 
-The exact organization of the workspace is up to the project.
  
 ---
  
