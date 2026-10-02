@@ -207,7 +207,7 @@ Things to try:
 
 ### Recommendation
  
-Prefer **named model elements** when possible if a model will be edited interchangeably through graphical and textual representations.
+Use **named model elements** when possible if a model will be edited interchangeably through graphical and textual representations.
  
 Some operations involving unnamed elements or major textual restructuring may affect graphical identity or layout.
  
