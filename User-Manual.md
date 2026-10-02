@@ -93,10 +93,6 @@ You can easily control the panels that are displayed with the quick layout butto
 
 Some advanced functionality may be hidden by default so that normal model-authoring workflows remain uncluttered.
 
----
-
-# 4. Browser Storage and Persistence
-
 
 ---
 
@@ -110,9 +106,8 @@ The textual editor provides language-aware functionality backed by the SysML v2 
 
 As the model is edited, Kotar analyzes its syntax and semantics.
 
----
 
-# 6. Problems, Diagnostics, and Validation
+## 5.2 Problems, Diagnostics, and Validation
 
 Problems discovered in the model are displayed using standard IDE-style severity levels.
 
@@ -139,13 +134,13 @@ Selecting a problem highlights the relevant model location.
 
 ---
 
-# 7. Model Linting
+## 5.3 Model Linting
 
 Linting identifies modeling constructs that may technically be valid SysML but do not follow recommended modeling practices or project conventions.
 
 See [Getting Started](Getting-Started) for examples.
 
-## 7.1 Applying a quick fix
+## 5.4 Applying a quick fix
 
 When a lint problem provides a quick fix:
 
@@ -181,11 +176,13 @@ Formatting can be used to normalize textual SysML according to the formatting ru
 
 Formatting is also automatically used by some generated-content workflows, including model transformations.
 
+Formatting can be applied by right-clicking in the textual model and selecting "Format Document"
+
 See [Getting Started](Getting-Started) for an example.
 
 ---
 
-# 9. Graphical Modeling
+# 6. Graphical Modeling
 
 Kotar includes a graphical editor for navigating and modifying the SysML model.
 
@@ -198,7 +195,7 @@ See [Getting Started](Getting-Started) for examples.
 
 ---
 
-## 9.1 Graphical and textual synchronization
+## 6.1 Graphical and textual synchronization
 
 Changes made through one representation can be reflected in the other.
 
@@ -215,10 +212,9 @@ The reverse workflow is also supported:
 3. the graphical representation reflects the changed model.
 
 
-
 ---
 
-## 9.2 **Current limitations**
+## 6.2 **Current limitations**
 
 1. Preserving graphical identity and layout across certain textual operations remains an area under development.
 
@@ -242,9 +238,31 @@ See See [Known Issues](Known-Issues) for more information.
 
 ---
 
-# 10. Model Analysis and Constraint Propagation
+# 7 Units, Quantities and Calculations
 
-Kotar provides model-aware engineering analysis rather than limiting model checking to syntax.
+Kotar has access to the standard libraries for units and quantities and will automatically import the unit or quantity needed as you model. To add units to a value simply type the unit as you would in SysML v2 (example below) and Kotar will offer the option to import the quantity and units. It also supports compound units defined with mathematical expressions of existing units.
+
+```sysml
+package Example {
+  
+    part vehicle : Vehicle{
+        attribute gauge : ISQBase::LengthValue = 0.8 [m];
+    }
+ 
+}
+```
+
+Kotar also evaluates expression and displays the result inline. It is capable of performing calculation on both literal and quantities with units and handles unit conversions automatically.
+
+<img width="639" height="174" alt="Screenshot 2026-10-02 at 12 10 08 PM" src="https://github.com/user-attachments/assets/9ead1aef-9152-47f0-8b0c-69012b5c77c2" />
+
+---
+
+# 8. Model Analysis Constraint Propagation
+
+## 10.1 Model Analysis Constraint Propagation
+
+Kotar provides model-aware engineering analysis rather than limiting model checking to syntax. 
 
 One important capability is constraint propagation.
 
@@ -264,7 +282,7 @@ Such an inferred range is not the same as assigning a value. It represents somet
 
 # 11. Understanding Verification Results
 
-Constraint and requirement analysis may produce several kinds of result.
+Kotar evaluates constraints in real-time and displays the results in-line.
 
 Depending on the analysis, a condition may be:
 
@@ -273,7 +291,7 @@ Depending on the analysis, a condition may be:
 - undecided;
 - constrained to an inferred range.
 
-Where available, the UI may also expose the reasoning or constraint responsible for a result.
+Where available, the UI will also expose the reasoning or constraint responsible for a result.
 
 A blank or undecided result should not automatically be interpreted as success.
 
