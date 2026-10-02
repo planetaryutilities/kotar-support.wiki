@@ -130,11 +130,11 @@ As you work, Kotar automatically detects problems in the model. Detected model p
 <img width="559" height="97" alt="error" src="https://github.com/user-attachments/assets/0d250969-cf79-41eb-9b23-fc2d04095b5a" />
 
  
-To see the problems in your model open the **Problems** panel by choosing the appropriate layout button 
+To see the problems in your model open the **Problems** panel by choosing the appropriate Quick Layout button 
 <img  height="20" alt="Screenshot 2026-09-30 at 1 48 30 PM" src="https://github.com/user-attachments/assets/94108f9d-5c6b-4755-a4c4-7ee88c186f08" />
  (see figure 1) or by selecting the problem counter
 <img  height="20" alt="Screenshot 2026-09-30 at 1 48 22 PM" src="https://github.com/user-attachments/assets/e7748c79-4ff5-4bf2-847d-f3c6f93f0346" />
- at the base of the page.
+ at the bottom of the page.
  
 Problems may result from:
  
