@@ -139,7 +139,7 @@ package Package1 {
 ---
 
  
-## 5. Detecting and Resolving Model Problems
+## 6. Detecting and Resolving Model Problems
 
 As you work, Kotar automatically detects problems in the model. Detected model problems are shown using familiar severity levels such as:
  
@@ -181,7 +181,7 @@ The model
 
 ---
  
-## 6. Apply Quick Fixes
+## 7. Apply Quick Fixes
  
 Some diagnostics and linting rules provide automatic corrections.
  
@@ -202,7 +202,7 @@ Depending on the rule, Kotar may allow you to correct:
 * multiple automatically fixable lint problems.
 ---
  
-## 7. Format the Model
+## 8. Format the Model
  
 Kotar includes formatting support for textual SysML v2. Formatting can normalize the textual representation of your model according to the formatting rules available in the workspace. Use formatting periodically to keep model files consistent and readable.
 
@@ -215,7 +215,7 @@ To format the model:
 
 ---
  
-## 8. View the Model Graphically
+## 9. View the Model Graphically
  
 Where supported, open the graphical model editor to inspect the model visually.
  
@@ -236,7 +236,7 @@ Some operations involving unnamed elements or major textual restructuring may af
  
 ---
  
-## 9. Saving, Version control and connecting to remote repositories
+## 10. Saving, Version control and connecting to remote repositories
  
 As mentioned above, Kotar stores workspace files in a browser-managed virtual file system. It also tracks and version controls the model through local git and a local Model Management System (OpenMBEE Flexo) also running only in the browser. This makes Kotar behave similarly to a desktop development environment, but browser storage should **not be treated as the only durable backup of engineering work**. Projects that need to be preserved should also use an appropriate persistent mechanism. Kotar provides the following options but is not limited to:
  
@@ -250,7 +250,7 @@ Refer to the [[User Manual]](User-Manual) for steps to setup remote git and remo
 
 ---
  
-## 10. Next Steps
+## 11. Next Steps
  
 Continue with the [[User Manual]](User-Manual) for detailed information about:
  
