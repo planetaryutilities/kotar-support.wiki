@@ -56,6 +56,7 @@ Depending on your environment, a workspace may be created from:
 For your first workspace choose "Create from local folder" and select a location to save your files.
 
 <img width="638" height="441" alt="two" src="https://github.com/user-attachments/assets/fa4da904-466b-45f6-afdf-8a13cc2d6c22" />
+
 **Figure 2: Kotar Workspace Diagram**
 
 ### Saving your work
