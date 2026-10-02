@@ -6,7 +6,8 @@ Model processing and normal file operations happen locally. There is no "backend
 
 The following diagram shows the deployment architecture. Components inside the **Kotar** boundary execute locally. Connections to enterprise services such as a remote Flexo repository are optional.
 
-<img alt="Architecture Clean (10)" src="https://github.com/user-attachments/assets/a92c3453-d1f5-4518-aca0-dc1537d13814" />
+<img width="1906" height="1381" alt="Architecture Clean (12)" src="https://github.com/user-attachments/assets/f04477ac-6dc8-4138-81d0-d76b781b4bda" />
+
 
 Kotar also supports direct access to files on your machine through the browser's **File System Access** capabilities.
 
