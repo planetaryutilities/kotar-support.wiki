@@ -15,7 +15,7 @@ Starforge Kotar is a browser-based environment for working with SysML v2 models.
 
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
-- [Known Issues](Known-Issues)
+- [Known Limitations](Known-Limitations)
 
 ## Releases
 
