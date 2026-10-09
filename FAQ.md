@@ -1,3 +1,104 @@
+
+## Data Storage, Privacy & Connectivity
+
+### 1. Where is my data (model) stored?
+
+By default, **Kotar stores your models locally in your browser**, on your device.
+
+Kotar uses browser-based storage and an in-browser model repository (Flexo) to manage your models. Model editing, parsing, validation, and other local modeling operations take place directly in your browser.
+
+Your models are not automatically stored in a central Kotar server or cloud database.
+
+You can explicitly choose to store or synchronize your models elsewhere, including:
+
+- **Local file system:** Save or synchronize model files to a directory on your computer.
+- **Git repository:** Commit and push model files to a remote GitLab repository.
+- **Remote Flexo repository:** Connect to a remote model repository to share or manage model data.
+
+**Important:** Browser storage is not a permanent backup. Clearing browser data or deleting the browser profile can remove locally stored models. Save or synchronize important work regularly.
+
+### 2. Is my data protected and safe? Can other browser applications or extensions access it?
+
+Kotar processes and stores your models locally by default. Other websites and ordinary browser applications generally cannot directly access Kotar's browser storage because modern browsers enforce the **same-origin policy**, which isolates data belonging to different websites.
+
+However, browser-local storage should not be considered a security boundary against all software running on your device.
+
+- **Other websites:** Normally cannot directly read Kotar's browser storage.
+- **Browser extensions:** Extensions with sufficiently broad permissions may be able to inspect page content, access model data exposed in the page, or intercept user interactions.
+- **Other applications on your computer:** Depending on their operating-system permissions, local applications or malware may be able to access browser profile data or local model files.
+- **Other WebAssembly modules:** Modules operating inside the same Kotar application runtime are not necessarily isolated from one another by separate security boundaries.
+
+Kotar's browser-based architecture reduces the need to transmit model data to external servers, but **local storage does not provide complete protection against malicious browser extensions, compromised devices, or unauthorized local access**.
+
+For sensitive models, use a trusted browser environment, restrict unnecessary extensions, keep your browser and operating system updated, and apply appropriate device and organizational security controls.
+
+### 3. Do I need an internet or network connection to work with Kotar?
+
+**Kotar performs its core modeling operations locally in the browser.** Once the application is loaded, editing, parsing, validation, and local repository operations do not inherently require communication with a remote modeling server.
+
+However, some activities require network connectivity:
+
+- **Initial application loading:** The browser must retrieve the Kotar application from its hosting server unless it is already available locally through a supported caching mechanism.
+- **Authentication:** The authenticated server edition requires communication with the configured OIDC identity provider for login and relevant authentication flows.
+- **GitLab integration:** Cloning, fetching, pulling, and pushing repositories require network connectivity.
+- **Remote Flexo repositories:** Accessing or synchronizing remote models requires connectivity to the repository.
+- **Other remote services:** Any explicitly configured cloud-based integrations require network access.
+
+The standalone static edition has fewer network dependencies than the authenticated server edition.
+
+**In summary:** Kotar's local modeling engine does not require continuous network communication, but this does not guarantee that every deployment can be used completely offline. Offline operation depends on how Kotar was deployed, loaded, and configured.
+
+### 4. What data is sent over the internet or network, and when?
+
+Kotar does not automatically upload your model to a centralized Kotar model repository as part of normal local editing.
+
+However, the browser and the deployed application may exchange different categories of data depending on the deployment and enabled integrations.
+
+| Activity | Network communication | Model data transmitted? |
+|---|---|---|
+| Loading Kotar | Application files downloaded from the hosting server | Normally no |
+| Local model editing, parsing, and validation | No remote model-processing service required | No |
+| OIDC login | Authentication requests, tokens, and identity/group information | Normally no |
+| GitLab clone, fetch, or pull | Repository data downloaded through the configured Git service | Yes, model files may be received |
+| GitLab push | Committed repository changes uploaded to GitLab | Yes |
+| Remote Flexo access | Requests and responses exchanged with the remote model repository | Yes, as required by the operation |
+| Other explicitly configured external integrations | Depends on the integration | Depends on the integration |
+
+For authenticated deployments, Git requests pass through Kotar's server-side Git proxy, which forwards them to the configured GitLab instance.
+
+The server can also produce authentication-related logs and, when configured, send authentication telemetry.
+
+**The key distinction:** Local model operations do not inherently transmit model data. Network transfers occur when delivering the application, authenticating users, accessing remote repositories, or using configured external services.
+
+### 5. How can I access my model data from outside the browser?
+
+Kotar provides several ways to make locally managed models available to other applications, tools, and users.
+
+**1. Export or synchronize files to your computer**
+
+Save or synchronize model files to a local directory. These files can then be accessed using other applications, command-line tools, or external modeling utilities.
+
+**2. Use GitLab**
+
+With the authenticated server edition, connect Kotar to GitLab and commit and push your model files.
+
+Other users and applications with appropriate repository access can then retrieve the files through standard Git workflows.
+
+**3. Use a remote Flexo repository**
+
+Where supported and configured, connect Kotar to a remote Flexo repository to make model information available through shared repository services and APIs.
+
+**4. Use Flexo APIs and OpenMBEE libraries**
+
+Kotar includes an in-browser Flexo model repository. Its model data can be accessed programmatically through supported interfaces inside the application in the downloadable Desktop edition. The built-in Flexo in the web app version *cannot be accessed from outside* by design.
+
+OpenMBEE provides open-source libraries for working with model data and compatible repository APIs.
+
+However, the in-browser Flexo instance is not automatically exposed as a network-accessible server. External applications require an explicitly supported integration mechanism, such as exported files, a remote repository, or an exposed API bridge.
+
+**In summary:** Kotar keeps the working model local by default, while supporting explicit export, synchronization, and integration with external engineering tools and repositories.
+
+
 # This is a web interface — doesn't that mean our data goes to a server?
 
 No. Kotar is a **serverless web application** that runs locally in your browser.
