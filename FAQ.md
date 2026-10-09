@@ -13,7 +13,18 @@ Kotar also supports direct access to files on your machine through the browser's
 
 This is different from web applications where the browser primarily acts as a front end and sends your content to a remote server for processing.
 
-Remote communication only occurs when you explicitly use functionality configured to communicate with an external or shared service, such as a remote enterprise Flexo instance.
+Kotar performs model editing, parsing, validation, visualization, and local model repository operations directly in the browser.
+
+There are two deployment modes:
+
+- **Static edition:** The application is delivered as static web content. Model processing and workspace operations run locally in the browser without requiring a Kotar application backend.
+- **Authenticated server edition:** Adds an authentication and Git integration service. User authentication is handled through OpenID Connect (OIDC), while GitLab repository operations are routed through a server-side Git proxy.
+
+The authenticated server does not replace Kotar's browser-based model-processing architecture. However, authentication and Git operations involve network communication with the configured services.
+
+Model data is not automatically uploaded to a centralized Kotar model-processing backend. When users explicitly perform Git operations or connect to remote engineering services, the relevant data is exchanged with those services.
+
+Both editions support local, browser-based modeling without requiring a separately deployed Flexo repository.
 
 See the [User Manual](User-Manual) for more information.
 
@@ -229,20 +240,32 @@ There are two primary deployment approaches:
 
 A shared backend is only required for capabilities that inherently require shared services, such as collaborative model repository access.
 
-# Can Kotar run locally and connect to our GitLab?
+Kotar supports standalone and authenticated deployments without requiring a separately deployed enterprise Flexo service.</span></p><p><span>Two Docker deployment variants are available:
 
-Yes, with some current limitations.
+Deployment | Description
+-- | --
+Static | Standalone browser-based IDE without server-side authentication or Git network integration
+Authenticated server | Browser-based IDE with OIDC authentication, group-based authorization, and GitLab integration
 
-Kotar can use GitLab as the remote Git repository for model and workspace files. A separately deployed Flexo backend is not required.
+Both variants are available as Docker images. Kubernetes deployments are supported through the Kotar Helm chart.</span></p><p><span>The authenticated server can connect to an existing GitLab instance for source-based model management and collaboration. A shared Flexo repository is only needed when additional shared model repository capabilities are required.See the [Dockerhub](https://hub.docker.com/r/planetaryutilities/kotar) for deployment instructions.
 
-Currently:
+### Can Kotar be deployed without an enterprise backend?
 
-* GitLab repositories can be accessed using Kotar's built-in terminal.
-* Git operations are routed through a same-origin Git proxy.
-* The graphical **Open from GitHub** workflow currently only accepts `github.com` repository URLs.
-* Direct GitLab support in the graphical clone workflow is planned.
+Yes. Kotar supports standalone and authenticated deployments without requiring a separately deployed enterprise Flexo service.
 
-> **Note:** GitLab integration is currently being validated. If you encounter an issue with clone, fetch, pull, or push, please report it through Kotar support repository.
+Two Docker deployment variants are available:
+
+| Deployment | Description |
+|---|---|
+| Static | Standalone browser-based IDE without server-side authentication or Git network integration |
+| Authenticated server | Browser-based IDE with OIDC authentication, group-based authorization, and GitLab integration |
+
+Both variants are available as Docker images. Kubernetes deployments are supported through the Kotar Helm chart.
+
+The authenticated server can connect to an existing GitLab instance for source-based model management and collaboration. A shared Flexo repository is only needed when additional shared model repository capabilities are required.
+
+See the [[Kotar Docker Hub repository](https://hub.docker.com/r/planetaryutilities/kotar)](https://hub.docker.com/r/planetaryutilities/kotar) for deployment instructions.
+
 
 # Do we need to deploy a Flexo server if we already use GitLab?
 
@@ -270,59 +293,91 @@ git clone https://<gitlab-host>/<group>/<project>.git
 
 The GitLab credential can be held by the proxy and does not need to be exposed to the browser.
 
-# What does the Git proxy need to support?
 
-The Kotar Git client follows the isomorphic-git CORS proxy convention.
 
-By default, Git requests are routed through:
+### Can Kotar run locally and connect to our GitLab?
 
-```text
-/git-proxy/
+Yes. The authenticated server edition supports GitLab.com and self-hosted GitLab instances, including internal GitLab deployments.
+
+GitLab integration supports:
+
+- Connecting to GitLab using OAuth or personal access tokens
+- Opening repositories using **Open from GitLab**
+- Cloning Git repositories
+- Fetching, pulling, committing, and pushing changes
+- Using Git commands from Kotar's integrated terminal
+
+Git operations are routed through Kotar's built-in Git proxy.
+
+A separately deployed Flexo server is not required for GitLab-based source management.
+
+The static edition does not support remote Git operations.
+
+### How do I connect Kotar to GitLab?
+
+Kotar's authenticated server edition includes a built-in Git proxy, so there is no need to deploy a separate Git proxy.
+
+The administrator configures one or more permitted GitLab instances using `GITLAB_PROVIDERS`.
+
+For example:
+
+```dotenv
+GITLAB_PROVIDERS=[{"origin":"https://gitlab.example.com","label":"Company GitLab"}]
 ```
 
-A request to:
+Users can then authenticate to the configured GitLab instance using a personal access token.
 
-```text
-/git-proxy/<host>/<path>
-```
+Alternatively, administrators can register a GitLab OAuth application to enable **Sign in to GitLab**.
 
-is forwarded to:
+After connecting, users can select **Open from GitLab** to browse available repositories and open a workspace.
 
-```text
-https://<host>/<path>
-```
+For internal GitLab instances, the administrator may need to enable `allowPrivateNetwork` and configure the appropriate CA certificates.
 
-The proxy needs to support the standard Git smart-HTTP operations used for clone, fetch, pull, and push, including:
+See the [[Docker Hub deployment guide](https://hub.docker.com/r/planetaryutilities/kotar)](https://hub.docker.com/r/planetaryutilities/kotar) for details.
 
-* `GET /info/refs?service=git-upload-pack`
-* `POST /git-upload-pack`
-* `git-receive-pack` for push operations
+### What does the Git proxy need to support?
 
-Relevant headers, including `authorization`, `content-type`, `accept`, and `git-protocol`, should be forwarded appropriately.
+The authenticated server edition includes a Git proxy that handles Git smart-HTTP operations, including clone, fetch, pull, and push.
 
-> **Note:** The exact proxy requirements are still being validated against GitLab deployments.
+Git requests are routed through the same origin as the Kotar application, using paths under `/git-proxy/`.
 
-# Can we keep our GitLab credentials out of the browser?
+The server relays requests to configured and permitted GitLab instances and attaches the user's GitLab credentials.
+
+Administrators therefore do not need to implement their own Git proxy for standard deployments.
+
+GitLab instances must be directly reachable from the Kotar server.
+
+### Can we keep our GitLab credentials out of browser-side code?
 
 Yes.
 
-The recommended deployment keeps the GitLab credential in the server-side Git proxy.
+With the authenticated server edition, GitLab credentials are held in an HttpOnly cookie and used by the server-side Git proxy.
 
-The proxy attaches the credential when forwarding Git requests to GitLab, so the credential does not need to be exposed to browser-side Kotar code.
+The proxy attaches the credentials when forwarding Git requests to GitLab. Browser-side application scripts cannot directly read the HttpOnly cookie.
 
-# Can we use a different Git proxy URL?
+Users can authenticate through GitLab OAuth or provide a personal access token.
+
+### Can we use a different Git proxy URL?
 
 Yes.
 
-The default Git proxy path is:
+The authenticated server supports the `GIT_PROXY_URL` configuration variable.
 
-```text
-/git-proxy/
-```
+By default, Git operations use Kotar's built-in same-origin `/git-proxy` endpoint.
 
-When using the built-in terminal, another proxy can currently be selected using the `GIT_CORS_PROXY` environment variable.
+Administrators can configure an alternative Git endpoint using an HTTPS URL or absolute path.
 
-Deployment-level configuration of the proxy URL is planned so administrators can configure the proxy once for an entire Kotar deployment.
+For standard GitLab deployments, the built-in proxy is recommended.
+
+### Does Kotar support GitHub repositories?
+
+GitLab is the supported Git integration for authenticated repository workflows.
+
+GitHub authentication and the GitLab-style repository selection workflow are not supported for GitHub.
+
+Administrators can optionally allow public Git clones from additional hosts, such as `github.com`, through `GIT_PUBLIC_HOSTS`.
+
+Private GitHub authentication is not supported.
 
 # Why can't I open a GitLab repository using "Open from GitHub"?
 
