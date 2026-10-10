@@ -87,6 +87,7 @@ Workspaces > Open local folder > Allow Edits > Edit the Model > File/Save > Open
 
 To configure a remote git repository or a remote SysML v2/Flexo service refer to the sections later in this guide.
 
+See the step-by-step guide: [Create a temporary workspace](Create-a-temporary-workspace)
 
 # 3. Kotar User Interface
 

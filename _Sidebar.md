@@ -7,6 +7,10 @@
 - [User Manual](User-Manual)
 - [Features](Features)
 
+**Guides**
+
+- [Create a temporary workspace](Create-a-temporary-workspace)
+
 **Help**
 
 - [FAQ](FAQ)
