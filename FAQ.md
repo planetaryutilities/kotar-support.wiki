@@ -536,13 +536,18 @@ For example, an engineering portal could provide an **Open in Kotar** action tha
 
 Until this workflow is available, GitLab repositories can be cloned using the built-in terminal.
 
-# Is Kotar open source?
 
-Kotar itself is **permanently free to use but is not open source**.
+### Is Kotar open source?
 
-The underlying OpenMBEE SysML v2 kernel is being released as open source under the Apache 2.0 license.
+Kotar Personal is available for free use but is not open source.
 
-The kernel provides the core SysML v2 capabilities used by Kotar, including parsing, validation, command-line tooling, and model-processing functionality.
+Kotar Enterprise provides additional capabilities for organizational deployment, including centralized authentication, access control, and GitLab integration. Its licensing terms are provided separately.
+
+Kotar is built on components from the OpenMBEE ecosystem, including open-source SysML v2 tooling.
+
+The underlying SysML v2 kernel and SDKs can be used independently of Kotar, subject to their respective open-source licenses.
+
+See the Docker Hub repositories for information about the available editions.
 
 # Can I use the SysML v2 kernel outside Kotar?
 
@@ -593,15 +598,21 @@ Kotar currently supports scripting with technologies including:
 
 Transformation scripts can work with workspace files, structured data, model elements, and other local data sources.
 
+
 # Can external engineering tools connect to the model while Kotar is running?
 
-Yes.
+Yes, depending on the deployment and integration mechanism.
 
-The local Flexo stack exposes the standard **SysML v2 API**, even though it is running locally with Kotar.
+Kotar includes a local Flexo model repository that provides SysML v2 model APIs.
 
-This means other local engineering tools can interact with the active model through the SysML v2 API.
+In the browser-based edition, the local Flexo instance executes inside the browser and is not directly exposed as a network-accessible service to external applications.
 
-For example, a locally running Jupyter environment or another engineering application can query or modify the model through the API while the user is working in Kotar.
+External tools can exchange model data through exported files, Git-based workflows, or compatible remote Flexo repositories.
+
+The downloadable desktop edition can support direct integration with local engineering applications through its available model interfaces.
+
+For browser-based deployments, direct access from external applications requires an explicitly supported integration mechanism.
+
 
 # Can specialty engineering tools update the model and have the changes appear in Kotar?
 
@@ -729,3 +740,32 @@ Kotar is a serverless application, so settings such as remote Flexo connections 
 
 If you use Kotar on more than one machine, add the remote Flexo connection to the settings JSON on each one.
 
+
+# What is the difference between Kotar Personal and Kotar Enterprise?
+
+Both editions provide the same browser-based SysML v2 modeling environment, including local model processing and an in-browser Flexo repository.
+
+**Kotar Personal** is intended for individual users who want a standalone modeling environment without server-side authentication or enterprise infrastructure.
+
+**Kotar Enterprise** adds centrally managed authentication, group-based access control, and GitLab repository integration.
+
+| Capability | Personal | Enterprise |
+|---|---|---|
+| SysML v2 modeling | Yes | Yes |
+| Local model processing | Yes | Yes |
+| Local Flexo repository | Yes | Yes |
+| Local file access | Yes | Yes |
+| Docker deployment | Yes | Yes |
+| OIDC authentication | No | Yes |
+| Group-based authorization | No | Yes |
+| GitLab integration | No | Yes |
+| GitLab OAuth | No | Yes |
+| Built-in Git proxy | No | Yes |
+| Remote Git operations | No | Yes |
+| External model database required | No | No |
+
+Both editions store the working model locally in the browser by default.
+
+A remote Flexo repository is optional and is not required for GitLab-based source management.
+
+See the [Kotar Personal Docker image](https://hub.docker.com/r/planetaryutilities/kotar) and [Kotar Enterprise](https://hub.docker.com/r/planetaryutilities/kotar-enterprise) for installation and deployment instructions.
