@@ -89,6 +89,8 @@ To configure a remote git repository or a remote SysML v2/Flexo service refer to
 
 See the step-by-step guide: [Create a temporary workspace](Create-a-temporary-workspace)
 
+See the step-by-step guide: [Create a workspace linked to a local folder](Guide-Create-a-workspace-linked-to-a-local-folder)
+
 # 3. Kotar User Interface
 
 The interface follows the general layout of a modern development IDE. See the diagram below for a quick tour:
