@@ -16,7 +16,7 @@
 
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
-- [Known Issues](Known-Issues)
+- [Known Limitations](Known-Limitations)
 
 **Releases**
 
