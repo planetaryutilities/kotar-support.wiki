@@ -24,4 +24,4 @@
 
 ---
 
-[Report a Bug](../../issues/new/choose)
+[Report a Bug](https://github.com/planetaryutilities/kotar-support/issues/new/choose)
