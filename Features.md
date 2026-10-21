@@ -1,45 +1,169 @@
-| Feature | Description |
-|---|---|
-| **Bidirectional Projective Editing** | Provides synchronized textual and graphical editing of the same underlying SysML v2 semantic model. Users can modify the model through either representation: graphical edits are projected back into SysML text, while textual edits are re-evaluated and reflected in the graphical representation. This allows engineers to move between textual and graphical modeling without maintaining separate model representations. |
-| **Browser-Based SysML v2 Model Development and Integration** | Integrated browser-based engineering environment for working with SysML v2 and KerML models. |
-| **Serverless / Local Execution** | Kotar runs locally in the browser. Normal model processing and file operations do not require model data to be uploaded to a Kotar backend. |
-| **Local File System Access** | Opens and works directly with local files and directories using browser File System Access capabilities. Files remain accessible to other local tools such as Git clients, editors, scripts, and command-line utilities. |
-| **Engineering Workspaces** | Manages complete engineering workspaces containing SysML/KerML models, scripts, CSV data, configuration, generated artifacts, and other supporting files. |
-| **SysML v2 / KerML Text Editor** | Language-aware textual model editor with syntax and semantic analysis. |
-| **Diagnostics** | Detects syntax errors, semantic errors, validation findings, lint findings, and other model problems using standard IDE-style hints, warnings, and errors. |
-| **Model Validation** | Performs semantic and model-aware validation of SysML v2 and KerML models. |
-| **Model Linting** | Checks models against modeling conventions and recommended practices. |
-| **Quick Fixes** | Provides automated corrections for supported lint and model problems, including fixes for individual occurrences or an entire file. |
-| **SysML Formatting** | Formats textual SysML according to configured formatting rules and automatically formats generated model content. |
-| **Graphical Modeling** | Provides a graphical editor for navigating and modifying the SysML model. |
-| **Text / Graphical Synchronization** | Textual and graphical representations operate on the same semantic model so changes can be reflected between representations. |
-| **Constraint Propagation** | Derives information and allowable ranges from constraints defined in the model. |
-| **Requirement & Constraint Verification** | Evaluates model constraints and requirements and distinguishes satisfied, violated, undecided, and inferred results. |
-| **Solver-Based Analysis** | Architecture supports SMT-based analysis, including satisfiability checking and witness generation. |
-| **Interactive REPL** | Evaluates SysML/KerML expressions and queries interactively for model exploration and analysis. |
-| **Browser Terminal** | Provides a shell-like terminal for advanced engineering and automation workflows. |
-| **SysML v2 CLI** | Provides command-line operations including validation, linting, formatting, querying, evaluation, inspection, parsing, semantic diff, verification, refactoring, contextual JSON, and diagram generation. |
-| **Model Query & Inspection** | Queries model content and inspects elements, metaclasses, ownership, membership, and other semantic information. |
-| **Semantic Diff** | Compares models based on their semantic content rather than only textual differences. |
-| **Model-Aware Refactoring** | Performs refactoring operations using knowledge of the SysML semantic model. |
-| **Diagram Generation** | Generates PlantUML-based diagram information from SysML models. |
-| **Local Engineering Services** | Can run engineering services locally, including a SysML v2 service, Flexo/MMS, RDF Quad Store, and SQLite. |
-| **Service/API Interface** | Provides an advanced interface for inspecting local services, viewing logs, and issuing HTTP/API requests. |
-| **Flexo / MMS Integration** | Integrates with Flexo/MMS for SysML model persistence, commits, revision management, and model deltas. |
-| **Remote Model Repository Access** | Connects to remote Flexo/SysML v2 services, enumerates projects, and checks projects out into local Kotar workspaces. |
-| **SQLite Engineering Data** | Provides a graphical table interface backed by SQLite for managing structured engineering data. |
-| **CSV Data Interface** | Opens CSV engineering data in a table-oriented interface with filtering and data-processing capabilities. |
-| **Data-to-Model Transformation** | Transforms external engineering information such as CSV or SQL data into SysML v2 model content. |
-| **TypeScript Transformations** | Supports model-aware TypeScript transformation scripts with generated type information for both the SysML model and engineering data sources. |
-| **Transformation Review** | Stages generated model changes as diffs so users can review generated content, validation, and lint results before accepting changes. |
-| **Generated-Element Identification** | Visually distinguishes generated model elements from manually authored model content. |
-| **Digital Thread Engine** | Records the relationship between generated model elements, transformation logic, source data, and source versions/digests. |
-| **Transformation Change Detection** | Detects when source data or transformation logic has changed since model content was generated. |
-| **Automatic Workspace Revision History** | Automatically records fine-grained revisions of the complete engineering workspace, including models, scripts, data, and configuration. |
-| **Non-Destructive Revision Restore** | Restores previous workspace states by creating a new forward revision rather than deleting later history. |
-| **Git Integration** | Allows engineering workspaces to be managed as Git repositories and uses Git commits as intentional engineering checkpoints. |
-| **Shadow Git History** | Can represent fine-grained automatic Kotar revisions in a separate Git history and optionally persist that history remotely. |
-| **Git / Flexo Traceability** | Associates Git workspace commits with corresponding Flexo model commits, linking the complete engineering workspace to the authoritative model state. |
-| **Model Quality Gates** | Supports keeping incomplete engineering work in Git while promoting valid model states to Flexo based on model validity and quality criteria. |
-| **External Tool Compatibility** | Local workspace files can also be edited by external editors, Git clients, scripts, and other development tools. |
-| **Hosted and Desktop Deployment** | Available as a serverless hosted browser application and as a desktop/local deployment for environments with additional security or integration requirements. |
+# Kotar Community vs. Enterprise
+
+Kotar is a browser-based SysML v2 engineering environment available in two editions: **Community** and **Enterprise**.
+
+- **Kotar Community** provides a complete SysML v2 engineering environment for individual engineers and teams, including modeling, validation, analysis, local workspaces, version management, and Git-based collaboration.
+- **Kotar Enterprise** includes all Community capabilities and adds advanced engineering automation, digital-thread traceability, coordinated version management, enterprise integration, and quality-controlled engineering workflows.
+
+The primary distinction is between **engineering and collaboration** (Community) and **automation, traceability, and governance** (Enterprise).
+
+## Feature Comparison
+
+**Legend:**
+- ✅ Included
+- ◐ Basic functionality included; advanced capabilities available in Enterprise
+- — Available only in Enterprise
+
+### Core Modeling and Editing
+
+| Feature | Community | Enterprise |
+|---|:---:|:---:|
+| Bidirectional Projective Editing | ✅ | ✅ |
+| Browser-Based SysML v2 Model Development and Integration | ✅ | ✅ |
+| Serverless / Local Execution | ✅ | ✅ |
+| Local File System Access | ✅ | ✅ |
+| Engineering Workspaces | ✅ | ✅ |
+| SysML v2 / KerML Text Editor | ✅ | ✅ |
+| Diagnostics | ✅ | ✅ |
+| Model Validation | ✅ | ✅ |
+| Model Linting | ✅ | ✅ |
+| Quick Fixes | ✅ | ✅ |
+| SysML Formatting | ✅ | ✅ |
+| Graphical Modeling | ✅ | ✅ |
+| Text / Graphical Synchronization | ✅ | ✅ |
+
+### Analysis and Model Intelligence
+
+| Feature | Community | Enterprise |
+|---|:---:|:---:|
+| Constraint Propagation | ✅ | ✅ |
+| Requirement & Constraint Verification | ✅ | ✅ |
+| Solver-Based Analysis | ✅ | ✅ |
+| Interactive REPL | ✅ | ✅ |
+| Browser Terminal | ✅ | ✅ |
+| SysML v2 CLI | ✅ | ✅ |
+| Model Query & Inspection | ✅ | ✅ |
+| Semantic Diff | ✅ | ✅ |
+| Model-Aware Refactoring | ✅ | ✅ |
+| Diagram Generation | ✅ | ✅ |
+
+### Services and Integrations
+
+| Feature | Community | Enterprise |
+|---|:---:|:---:|
+| Local Engineering Services | ◐ | ✅ |
+| Service/API Interface | ◐ | ✅ |
+| Flexo / MMS Integration | ✅ | ✅ |
+| Remote Model Repository Access | ✅ | ✅ |
+
+### Engineering Data and Transformations
+
+| Feature | Community | Enterprise |
+|---|:---:|:---:|
+| SQLite Engineering Data | ✅ | ✅ |
+| CSV Data Interface | ✅ | ✅ |
+| Data-to-Model Transformation | ◐ | ✅ |
+| TypeScript Transformations | ◐ | ✅ |
+| Transformation Review | ✅ | ✅ |
+| Generated-Element Identification | ✅ | ✅ |
+| Digital Thread Engine | — | ✅ |
+| Transformation Change Detection | — | ✅ |
+
+### Version Management and Traceability
+
+| Feature | Community | Enterprise |
+|---|:---:|:---:|
+| Automatic Workspace Revision History | ✅ | ✅ |
+| Non-Destructive Revision Restore | ✅ | ✅ |
+| Git Integration | ✅ | ✅ |
+| Shadow Git History | ◐ | ✅ |
+| Git / Flexo Traceability | — | ✅ |
+| Model Quality Gates | — | ✅ |
+| External Tool Compatibility | ✅ | ✅ |
+
+### Deployment
+
+| Feature | Community | Enterprise |
+|---|:---:|:---:|
+| Hosted and Desktop Deployment | ◐ | ✅ |
+
+## Differences in Advanced Capabilities
+
+Some capabilities are available in both editions, with additional functionality in Enterprise.
+
+| Capability | Community | Enterprise |
+|---|---|---|
+| **Local Engineering Services** | Basic local engineering services and standard model integration. | Advanced service configurations, integrations, and enterprise deployment support. |
+| **Service/API Interface** | Basic API requests and local service inspection. | Advanced API workflows, service orchestration, and diagnostics. |
+| **Data-to-Model Transformation** | Manual transformations from CSV and SQLite data. | Repeatable and automated transformations across engineering data sources. |
+| **TypeScript Transformations** | Authoring and execution of model-aware transformation scripts. | Managed transformation pipelines, reusable workflows, and advanced integration. |
+| **Digital Thread** | Basic model provenance through Git and transformation diffs. | Full source-to-model lineage, transformation provenance, source digests, and change tracking. |
+| **Transformation Change Detection** | Manual review and execution of transformations. | Automatic identification of changed dependencies and outdated generated model content. |
+| **Shadow Git History** | Local automatic workspace revision history. | Remote persistence and synchronization of fine-grained workspace history. |
+| **Git / Flexo Traceability** | Independent Git and Flexo operations. | Explicit correspondence between Git workspace commits and authoritative Flexo model commits. |
+| **Model Quality Gates** | Manual validation and commit workflows. | Automated quality-based model promotion and verification workflows. |
+| **Deployment** | Hosted browser application and standard local deployment. | Enterprise-specific offline, on-premises, controlled, and supported deployments. |
+
+## Enterprise Engineering Workflows
+
+Kotar Enterprise extends individual modeling capabilities into integrated engineering workflows.
+
+A representative Enterprise workflow includes:
+
+1. **Import Engineering Data** — Connect to engineering data sources, including CSV, SQL, and model repositories.
+2. **Generate Model Content** — Apply model-aware transformations to generate SysML v2 model elements.
+3. **Maintain Digital Thread Traceability** — Track relationships between generated model elements, source data, transformation logic, and source versions.
+4. **Detect Changes** — Identify changes in source data or transformation logic that may require model regeneration.
+5. **Review Generated Changes** — Inspect semantic differences, validation results, and lint findings before accepting generated content.
+6. **Validate and Verify** — Execute model validation, constraint analysis, and requirement verification.
+7. **Enforce Quality Gates** — Promote model states only when defined quality and verification criteria are satisfied.
+8. **Synchronize Git and Flexo** — Associate complete engineering workspace revisions with authoritative model commits.
+9. **Preserve Engineering History** — Maintain traceability across workspace revisions, model changes, transformations, and engineering data.
+
+## Enterprise Licensing and Operational Capabilities
+
+The following capabilities are proposed as additional Enterprise differentiators and may be introduced as the product evolves.
+
+| Capability | Community | Enterprise |
+|---|:---:|:---:|
+| Enterprise License Management | — | ✅ |
+| Offline / Air-Gapped License Activation | — | ✅ |
+| Enterprise Identity Integration (OIDC/SSO) | ◐ | ✅ |
+| Anonymous Usage Analytics and Local Export | — | ✅ |
+| Enterprise Configuration and Deployment Policies | — | ✅ |
+| Priority Support and Defined Response Commitments | — | ✅ |
+| Long-Term Supported Releases | — | ✅ |
+
+## Choosing an Edition
+
+### Kotar Community
+
+**Best suited for:**
+- Individual systems engineers
+- Small engineering teams
+- Research and education
+- Open-source development
+- SysML v2 modeling and validation
+- Local engineering workspaces
+- Git-based collaboration
+- Standard model repository integration
+
+Community provides the core capabilities required to create, edit, analyze, validate, and manage SysML v2 engineering models.
+
+### Kotar Enterprise
+
+**Best suited for:**
+- Organizations managing complex engineering workflows
+- Teams integrating multiple engineering data sources
+- Engineering environments requiring end-to-end traceability
+- Automated model generation and verification
+- Coordinated Git and Flexo version management
+- Quality-controlled model promotion
+- Enterprise deployment and integration requirements
+- Organizations requiring commercial support and licensing
+
+Enterprise extends Community with advanced automation, integration, traceability, and governance capabilities.
+
+---
+
+**Note:** This comparison represents a proposed edition allocation. Feature availability and licensing terms should be confirmed against the applicable Kotar release and license agreement before publication.
