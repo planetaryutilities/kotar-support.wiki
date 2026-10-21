@@ -75,17 +75,25 @@ The primary distinction is between **engineering and collaboration** (Community)
 |---|:---:|:---:|
 | Automatic Workspace Revision History | ✅ | ✅ |
 | Non-Destructive Revision Restore | ✅ | ✅ |
-| Git Integration | ✅ | ✅ |
 | Shadow Git History | ◐ | ✅ |
 | Git / Flexo Traceability | — | ✅ |
 | Model Quality Gates | — | ✅ |
 | External Tool Compatibility | ✅ | ✅ |
+| Git Integration | ✅ | ✅ |
+| Public Remote GitHub / GitLab Repositories | ✅ | ✅ |
+| Private Remote GitHub / GitLab Repositories | — | ✅ |
 
 ### Deployment
 
 | Feature | Community | Enterprise |
 |---|:---:|:---:|
 | Hosted and Desktop Deployment | ◐ | ✅ |
+
+### AI Integration
+
+| Feature | Community | Enterprise |
+|---|:---:|:---:|
+| AI Integration (Kotari) | — | ✅ |
 
 ## Differences in Advanced Capabilities
 
@@ -103,10 +111,12 @@ Some capabilities are available in both editions, with additional functionality 
 | **Git / Flexo Traceability** | Independent Git and Flexo operations. | Explicit correspondence between Git workspace commits and authoritative Flexo model commits. |
 | **Model Quality Gates** | Manual validation and commit workflows. | Automated quality-based model promotion and verification workflows. |
 | **Deployment** | Hosted browser application and standard local deployment. | Enterprise-specific offline, on-premises, controlled, and supported deployments. |
+| **AI Integration (Kotari)** | Not available. | AI-assisted engineering capabilities through Kotari, integrated with the Kotar modeling environment. |
+| **Remote GitHub / GitLab Access** | Access to public remote GitHub and GitLab repositories. | Access to public and private remote GitHub and GitLab repositories, including authenticated repository operations. |
 
 ## Enterprise Engineering Workflows
 
-Kotar Enterprise extends individual modeling capabilities into integrated engineering workflows.
+**Kotar Enterprise** includes all Community capabilities and adds AI-assisted engineering through Kotari, access to private GitHub/GitLab repositories, advanced engineering automation, digital-thread traceability, coordinated version management, enterprise integration, and quality-controlled engineering workflows.
 
 A representative Enterprise workflow includes:
 
