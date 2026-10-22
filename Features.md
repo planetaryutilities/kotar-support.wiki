@@ -2,7 +2,7 @@
 
 Kotar is a browser-based SysML v2 engineering environment available in two editions: **Community** and **Enterprise**.
 
-- **Kotar Community** provides a complete SysML v2 engineering environment for individual engineers and teams, including modeling, validation, analysis, local workspaces, version management, and Git-based collaboration.
+- **Kotar Community** provides a complete SysML v2 engineering environment for individual engineers and teams, including modeling, validation, analysis, model-backed documents, local workspaces, version management, and Git-based collaboration.
 - **Kotar Enterprise** includes all Community capabilities and adds advanced engineering automation, digital-thread traceability, coordinated version management, enterprise integration, and quality-controlled engineering workflows.
 
 The primary distinction is between **engineering and collaboration** (Community) and **automation, traceability, and governance** (Enterprise).
@@ -18,7 +18,7 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 | Feature | Community | Enterprise |
 |---|:---:|:---:|
-| Bidirectional Projective Editing | ✅ | ✅ |
+| Synchronized Editing of Textual / Graphical | ✅ | ✅ |
 | Browser-Based SysML v2 Model Development and Integration | ✅ | ✅ |
 | Serverless / Local Execution | ✅ | ✅ |
 | Local File System Access | ✅ | ✅ |
@@ -30,7 +30,9 @@ The primary distinction is between **engineering and collaboration** (Community)
 | Quick Fixes | ✅ | ✅ |
 | SysML Formatting | ✅ | ✅ |
 | Graphical Modeling | ✅ | ✅ |
-| Text / Graphical Synchronization | ✅ | ✅ |
+| Model-Backed Documents | ✅ | ✅ |
+| Model Tables and Relationship Matricies | ✅ | ✅ |
+| Workspace Search | ✅ | ✅ |
 
 ### Analysis and Model Intelligence
 
@@ -39,10 +41,11 @@ The primary distinction is between **engineering and collaboration** (Community)
 | Constraint Propagation | ✅ | ✅ |
 | Requirement & Constraint Verification | ✅ | ✅ |
 | Solver-Based Analysis | ✅ | ✅ |
+| Unit-Aware Value Evaluation | ✅ | ✅ |
 | Interactive REPL | ✅ | ✅ |
 | Browser Terminal | ✅ | ✅ |
 | SysML v2 CLI | ✅ | ✅ |
-| Model Query & Inspection | ✅ | ✅ |
+| Model Query & Inspection (incl. SPARQL) | ✅ | ✅ |
 | Semantic Diff | ✅ | ✅ |
 | Model-Aware Refactoring | ✅ | ✅ |
 | Diagram Generation | ✅ | ✅ |
@@ -61,12 +64,12 @@ The primary distinction is between **engineering and collaboration** (Community)
 | Feature | Community | Enterprise |
 |---|:---:|:---:|
 | SQLite Engineering Data | ✅ | ✅ |
-| CSV Data Interface | ✅ | ✅ |
+| CSV / XLSX Data Interface | ✅ | ✅ |
 | Data-to-Model Transformation | ◐ | ✅ |
 | TypeScript Transformations | ◐ | ✅ |
 | Transformation Review | ✅ | ✅ |
 | Generated-Element Identification | ✅ | ✅ |
-| Digital Thread Engine | — | ✅ |
+| Digital Thread Engine | ◐ | ✅ |
 | Transformation Change Detection | — | ✅ |
 
 ### Version Management and Traceability
@@ -75,7 +78,7 @@ The primary distinction is between **engineering and collaboration** (Community)
 |---|:---:|:---:|
 | Automatic Workspace Revision History | ✅ | ✅ |
 | Non-Destructive Revision Restore | ✅ | ✅ |
-| Shadow Git History | ◐ | ✅ |
+| Autosave Git History | ◐ | ✅ |
 | Git / Flexo Traceability | — | ✅ |
 | Model Quality Gates | — | ✅ |
 | External Tool Compatibility | ✅ | ✅ |
