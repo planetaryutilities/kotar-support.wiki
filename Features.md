@@ -98,6 +98,24 @@ The primary distinction is between **engineering and collaboration** (Community)
 |---|:---:|:---:|
 | AI Integration (Kotari) | — | ✅ |
 
+### Security and Assurance
+
+| Feature | Community | Enterprise |
+|---|:---:|:---:|
+| Hardened Container Images (non-root, read-only filesystem, minimal runtime) | ✅ | ✅ |
+| Vulnerability-Scanned Releases (no fixable high or critical findings at release) | ✅ | ✅ |
+| Software Bill of Materials (SBOM) per Release | ✅ | ✅ |
+| Signed Container Images with Offline Verification | ✅ | ✅ |
+| Vulnerability Disclosure Policy and Published Security Advisories | ✅ | ✅ |
+| Air-Gapped Operation | ✅ | ✅ |
+| Hardened Kubernetes Deployment | ✅ | ✅ |
+| Single Sign-On (OIDC) with Group-Based Access Control | — | ✅ |
+| Authentication Audit Events (sign-in, denial, sign-out) | — | ✅ |
+| Private Registry Distribution | — | ✅ |
+| Organization-Supplied AI Provider (prompts go only to your configured provider and are not stored) | — | ✅ |
+
+**Data handling:** In self-hosted deployments, models stay in your environment: in the browser, local folders, and your own Git server. Kotar does not send model data to Planetary Utilities. If Kotari is enabled, prompts go only to the model provider your organization configures.
+
 ## Differences in Advanced Capabilities
 
 Some capabilities are available in both editions, with additional functionality in Enterprise.
