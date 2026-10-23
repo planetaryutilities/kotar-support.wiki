@@ -102,13 +102,13 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 | Feature | Community | Enterprise |
 |---|:---:|:---:|
-| Hardened Container Images (non-root, read-only filesystem, minimal runtime) | ✅ | ✅ |
+| Hardened Container Images (non-root, read-only filesystem, minimal runtime) | — | ✅ |
 | Vulnerability-Scanned Releases (no fixable high or critical findings at release) | ✅ | ✅ |
-| Software Bill of Materials (SBOM) per Release | ✅ | ✅ |
-| Signed Container Images with Offline Verification | ✅ | ✅ |
-| Vulnerability Disclosure Policy and Published Security Advisories | ✅ | ✅ |
-| Air-Gapped Operation | ✅ | ✅ |
-| Hardened Kubernetes Deployment | ✅ | ✅ |
+| Software Bill of Materials (SBOM) per Release | — | ✅ |
+| Signed Container Images with Offline Verification | — | ✅ |
+| Vulnerability Disclosure Policy and Published Security Advisories | — | ✅ |
+| Air-Gapped Operation | — | ✅ |
+| Hardened Kubernetes Deployment | — | ✅ |
 | Single Sign-On (OIDC) with Group-Based Access Control | — | ✅ |
 | Authentication Audit Events (sign-in, denial, sign-out) | — | ✅ |
 | Private Registry Distribution | — | ✅ |
