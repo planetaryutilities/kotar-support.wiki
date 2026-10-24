@@ -1,1 +1,2 @@
-TBD
+- October 2026 - Kotar 1.0
+- November 2026 - [Kotar 1.1](What's-new-in-Kotar-1.1)
