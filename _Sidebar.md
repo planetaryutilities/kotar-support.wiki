@@ -11,6 +11,7 @@
 
 - [Create a temporary workspace](Create-a-temporary-workspace)
 - [Create a workspace linked to a local folder](Guide-Create-a-workspace-linked-to-a-local-folder)
+- [Add Library](Guide-Add-Library)
 
 **Help**
 
