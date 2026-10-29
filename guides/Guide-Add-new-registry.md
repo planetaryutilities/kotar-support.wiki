@@ -10,6 +10,6 @@
 
 <img src="images/guide-add-new-registry/step-03-65940026.png" alt="Step 3: Click Add registry." width="800">
 
-**Step 4** — Enter `myRegistry` in the **Add registry** field.
+**Step 4** — Enter the registry in the **Add registry** field.
 
-<img src="images/guide-add-new-registry/step-04-5f2e1aa0.png" alt="Step 4: Enter myRegistry in the Add registry field." width="800">
+<img src="images/guide-add-new-registry/step-04-5f2e1aa0.png" alt="Step 4: Enter the registry in the Add registry field." width="800">
