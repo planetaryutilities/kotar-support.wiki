@@ -19,6 +19,7 @@ Starforge Kotar is a browser-based environment for working with SysML v2 models.
 - [Guide Create a workspace linked to a localfolder)](https://github.com/planetaryutilities/kotar-support/wiki/Guide-Create-a-workspace-linked-to-a-local-folder)
 - [Guide Add Library](https://github.com/planetaryutilities/kotar-support/wiki/Guide-Add-Library)
 - [Guide Add new registry](https://github.com/planetaryutilities/kotar-support/wiki/Guide-Add-new-registry)
+- [Create a temporary workspace](Create-a-temporary-workspace)
 - [Troubleshooting](Troubleshooting)
 - [Known Limitations](Known-Limitations)
 
