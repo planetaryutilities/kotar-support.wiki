@@ -6,6 +6,12 @@
 - [Getting Started](Getting-Started)
 - [User Manual](User-Manual)
 - [Features](Features)
+- [Enterprise Instructions](https://github.com/planetaryutilities/kotar-support/wiki/Kotar-Enterprise-Instructions)
+
+## Help
+
+- [FAQ](FAQ)
+- [Migration v1 to v2](https://github.com/planetaryutilities/kotar-support/wiki/Selective,-AI%E2%80%90Assisted-SysML-v1-to-SysML-v2-Migration-with-Kotar-&-Kotari)
 
 **Guides**
 
