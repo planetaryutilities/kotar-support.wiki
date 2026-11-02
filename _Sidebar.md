@@ -27,7 +27,7 @@
 - [Add Library](Guide-Add-Library)
 - [Add new registry](Guide-Add-new-registry)
 
-**Releases**
+## Releases
 
 - [Release Notes](Release-Notes)
 - [What's new in Kotar 1.1](What's-new-in-Kotar-1.1)
