@@ -24,9 +24,9 @@ Starforge Kotar is a browser-based environment for working with SysML v2 models.
 - [Known Limitations](Known-Limitations)
 
 ## Videos
-- [Overview}(https://youtu.be/BubWTDQcesU)
+- [Overview](https://youtu.be/BubWTDQcesU)
 - [Source control](https://youtu.be/V8NL6OEMMEc)
-- [Digital thread engine - Requirements}(https://youtu.be/v69TScUup5A)
+- [Digital thread engine - Requirements](https://youtu.be/v69TScUup5A)
 - [Migrate SysML v1 to v2](https://youtu.be/b5e3GQ7dUZU)
 
 ## Releases
