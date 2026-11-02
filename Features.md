@@ -1,11 +1,11 @@
-# Kotar Community vs. Enterprise
+# Kotar STANDARD vs. Enterprise
 
-Kotar is a browser-based SysML v2 engineering environment available in two editions: **Community** and **Enterprise**.
+Kotar is a browser-based SysML v2 engineering environment available in two editions: **STANDARD** and **Enterprise**.
 
-- **Kotar Community** provides a complete SysML v2 engineering environment for individual engineers and teams, including modeling, validation, analysis, model-backed documents, local workspaces, version management, and Git-based collaboration.
-- **Kotar Enterprise** includes all Community capabilities and adds advanced engineering automation, digital-thread traceability, coordinated version management, enterprise integration, and quality-controlled engineering workflows.
+- **Kotar STANDARD** provides a complete SysML v2 engineering environment for individual engineers and teams, including modeling, validation, analysis, model-backed documents, local workspaces, version management, and Git-based collaboration.
+- **Kotar Enterprise** includes all STANDARD capabilities and adds advanced engineering automation, digital-thread traceability, coordinated version management, enterprise integration, and quality-controlled engineering workflows.
 
-The primary distinction is between **engineering and collaboration** (Community) and **automation, traceability, and governance** (Enterprise).
+The primary distinction is between **engineering and collaboration** (STANDARD) and **automation, traceability, and governance** (Enterprise).
 
 ## Feature Comparison
 
@@ -16,7 +16,7 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 ### Core Modeling and Editing
 
-| Feature | Community | Enterprise |
+| Feature | STANDARD | ENTERPRISE |
 |---|:---:|:---:|
 | Synchronized Editing of Textual / Graphical | ✅ | ✅ |
 | Browser-Based SysML v2 Model Development and Integration | ✅ | ✅ |
@@ -36,7 +36,7 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 ### Analysis and Model Intelligence
 
-| Feature | Community | Enterprise |
+| Feature | STANDARD | Enterprise |
 |---|:---:|:---:|
 | Constraint Propagation | ✅ | ✅ |
 | Requirement & Constraint Verification | ✅ | ✅ |
@@ -52,7 +52,7 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 ### Services and Integrations
 
-| Feature | Community | Enterprise |
+| Feature | STANDARD | Enterprise |
 |---|:---:|:---:|
 | Local Engineering Services | ◐ | ✅ |
 | Service/API Interface | ◐ | ✅ |
@@ -61,7 +61,7 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 ### Engineering Data and Transformations
 
-| Feature | Community | Enterprise |
+| Feature | STANDARD | Enterprise |
 |---|:---:|:---:|
 | SQLite Engineering Data | ✅ | ✅ |
 | CSV / XLSX Data Interface | ✅ | ✅ |
@@ -74,7 +74,7 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 ### Version Management and Traceability
 
-| Feature | Community | Enterprise |
+| Feature | STANDARD | Enterprise |
 |---|:---:|:---:|
 | Automatic Workspace Revision History | ✅ | ✅ |
 | Non-Destructive Revision Restore | ✅ | ✅ |
@@ -88,19 +88,19 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 ### Deployment
 
-| Feature | Community | Enterprise |
+| Feature | STANDARD | Enterprise |
 |---|:---:|:---:|
 | Hosted and Desktop Deployment | ◐ | ✅ |
 
 ### AI Integration
 
-| Feature | Community | Enterprise |
+| Feature | STANDARD | Enterprise |
 |---|:---:|:---:|
 | AI Integration (Kotari) | — | ✅ |
 
 ### Security and Assurance
 
-| Feature | Community | Enterprise |
+| Feature | STANDARD | Enterprise |
 |---|:---:|:---:|
 | Hardened Container Images (non-root, read-only filesystem, minimal runtime) | — | ✅ |
 | Vulnerability-Scanned Releases (no fixable high or critical findings at release) | ✅ | ✅ |
@@ -120,7 +120,7 @@ The primary distinction is between **engineering and collaboration** (Community)
 
 Some capabilities are available in both editions, with additional functionality in Enterprise.
 
-| Capability | Community | Enterprise |
+| Capability | STANDARD | Enterprise |
 |---|---|---|
 | **Local Engineering Services** | Basic local engineering services and standard model integration. | Advanced service configurations, integrations, and enterprise deployment support. |
 | **Service/API Interface** | Basic API requests and local service inspection. | Advanced API workflows, service orchestration, and diagnostics. |
@@ -137,7 +137,7 @@ Some capabilities are available in both editions, with additional functionality 
 
 ## Enterprise Engineering Workflows
 
-**Kotar Enterprise** includes all Community capabilities and adds AI-assisted engineering through Kotari, access to private GitHub/GitLab repositories, advanced engineering automation, digital-thread traceability, coordinated version management, enterprise integration, and quality-controlled engineering workflows.
+**Kotar Enterprise** includes all STANDARD capabilities and adds AI-assisted engineering through Kotari, access to private GitHub/GitLab repositories, advanced engineering automation, digital-thread traceability, coordinated version management, enterprise integration, and quality-controlled engineering workflows.
 
 A representative Enterprise workflow includes:
 
@@ -155,7 +155,7 @@ A representative Enterprise workflow includes:
 
 The following capabilities are proposed as additional Enterprise differentiators and may be introduced as the product evolves.
 
-| Capability | Community | Enterprise |
+| Capability | STANDARD | Enterprise |
 |---|:---:|:---:|
 | Enterprise License Management | — | ✅ |
 | Offline / Air-Gapped License Activation | — | ✅ |
@@ -167,7 +167,7 @@ The following capabilities are proposed as additional Enterprise differentiators
 
 ## Choosing an Edition
 
-### Kotar Community
+### Kotar STANDARD
 
 **Best suited for:**
 - Individual systems engineers
@@ -179,7 +179,7 @@ The following capabilities are proposed as additional Enterprise differentiators
 - Git-based collaboration
 - Standard model repository integration
 
-Community provides the core capabilities required to create, edit, analyze, validate, and manage SysML v2 engineering models.
+STANDARD provides the core capabilities required to create, edit, analyze, validate, and manage SysML v2 engineering models.
 
 ### Kotar Enterprise
 
@@ -193,7 +193,7 @@ Community provides the core capabilities required to create, edit, analyze, vali
 - Enterprise deployment and integration requirements
 - Organizations requiring commercial support and licensing
 
-Enterprise extends Community with advanced automation, integration, traceability, and governance capabilities.
+Enterprise extends STANDARD with advanced automation, integration, traceability, and governance capabilities.
 
 ---
 
