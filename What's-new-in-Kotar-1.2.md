@@ -1,5 +1,19 @@
 New to Kotar? [Watch the 4-minute overview](https://youtu.be/BubWTDQcesU).
 
+**Contents**
+
+- [Major features](#major-features)
+  1. [Kotari AI assistant](#1-kotari-ai-assistant)
+  2. [Graphical editor overhaul](#2-graphical-editor-overhaul)
+  3. [Cameo v1 to Kotar v2 migration](#3-cameo-v1-to-kotar-v2-migration)
+  4. [Standard library browser](#4-standard-library-browser)
+  5. [Documents](#5-documents)
+  6. [Web app installs and works offline](#6-web-app-installs-and-works-offline)
+  7. [Kotar Desktop app](#7-kotar-desktop-app)
+- [Minor features](#minor-features)
+- [Bug fixes](#bug-fixes)
+- [Performance](#performance)
+
 ## Major features
 
 Seven headline features: an AI assistant, a rebuilt graphical editor, Cameo migration, a library browser, documents, offline install and a desktop app.
