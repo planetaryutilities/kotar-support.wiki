@@ -26,6 +26,7 @@
 - [Create a workspace linked to a local folder](Guide-Create-a-workspace-linked-to-a-local-folder)
 - [Add Library](Guide-Add-Library)
 - [Add new registry](Guide-Add-new-registry)
+- [Open an Example Project](Guide-Open-an-Example-Project)
 
 ## Releases
 
