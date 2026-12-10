@@ -21,7 +21,7 @@ Planetary Utilities provides the following information:
 | Username | `planetaryutilities` |
 | Password | Organization Access Token (OAT) |
 | Repository | `planetaryutilities/kotar-enterprise` |
-| Image version | `0.3.5` or the version provided |
+| Image version | `1.2.8-1` or the version provided |
 | Permission | Image Pull (read-only) |
 
 **Important:** The OAT is a registry credential, not a password for an individual Docker Hub account.
@@ -59,7 +59,7 @@ mkdir -p ~/.docker-kotar
 
 docker --config ~/.docker-kotar login --username planetaryutilities
 
-docker --config ~/.docker-kotar pull planetaryutilities/kotar-enterprise:0.3.5
+docker --config ~/.docker-kotar pull planetaryutilities/kotar-enterprise:1.2.8-1
 ```
 
 #### Windows PowerShell
@@ -69,7 +69,7 @@ New-Item -ItemType Directory -Force "$HOME\.docker-kotar"
 
 docker --config "$HOME\.docker-kotar" login --username planetaryutilities
 
-docker --config "$HOME\.docker-kotar" pull planetaryutilities/kotar-enterprise:0.3.5
+docker --config "$HOME\.docker-kotar" pull planetaryutilities/kotar-enterprise:1.2.8-1
 ```
 
 This keeps Kotar registry authentication separate from your existing Docker configuration.
@@ -79,13 +79,13 @@ This keeps Kotar registry authentication separate from your existing Docker conf
 Once authenticated, pull the approved version:
 
 ```bash
-docker pull planetaryutilities/kotar-enterprise:0.3.5
+docker pull planetaryutilities/kotar-enterprise:1.2.8-1
 ```
 
 Expected result:
 
 ```
-Status: Downloaded newer image for planetaryutilities/kotar-enterprise:0.3.5
+Status: Downloaded newer image for planetaryutilities/kotar-enterprise:1.2.8-1
 ```
 
 If the image is already downloaded, Docker may report that it is up to date.
@@ -100,21 +100,78 @@ The output should include:
 
 ```
 REPOSITORY                          TAG
-planetaryutilities/kotar-enterprise 0.3.5
+planetaryutilities/kotar-enterprise 1.2.8-1
 ```
 
 The Docker image is now available locally.
 
 ## 4. Deploy with Docker Compose
 
-Kotar Enterprise requires additional configuration for OIDC authentication and GitLab integration.
+### 4.1 Prerequisites
 
-After preparing the required configuration, create a `compose.yaml` file:
+- An HTTPS hostname for Kotar. `http://localhost` is accepted for local testing only.
+- An OIDC provider that returns a groups claim, such as Keycloak, Microsoft Entra ID or GitLab. Register a client with the redirect URI `https://<host>/auth/callback`.
+- A GitLab instance for clone, fetch, pull and push. At least one is required.
+
+### 4.2 Configuration files
+
+Create this layout in an empty directory:
+
+```
+compose.yaml
+kotar.env
+secrets/oidc_client_secret
+secrets/session_secret
+```
+
+Create the secret files. The container runs as uid 101 and must be able to read them:
+
+```bash
+mkdir -p secrets
+printf '%s' '<OIDC client secret>' > secrets/oidc_client_secret
+openssl rand -hex 32 | tr -d '\n' > secrets/session_secret
+chmod 644 secrets/*
+chmod 700 secrets
+```
+
+Create `kotar.env` and replace the example values with your own:
+
+```
+PUBLIC_ORIGIN=https://kotar.example.org
+OIDC_ISSUER=https://idp.example.org/realms/main
+OIDC_CLIENT_ID=kotar
+OIDC_CLIENT_SECRET_FILE=/run/secrets/oidc_client_secret
+SESSION_SECRET_FILE=/run/secrets/session_secret
+ALLOWED_GROUPS=kotar-users
+GITLAB_PROVIDERS=[{"origin":"https://gitlab.example.org","label":"Our GitLab"}]
+GIT_PUBLIC_HOSTS=
+```
+
+| Variable | Required | Value |
+|---|---|---|
+| `PUBLIC_ORIGIN` | Yes | HTTPS origin users browse to, with no path. |
+| `OIDC_ISSUER` | Yes | OIDC issuer URL (HTTPS). |
+| `OIDC_CLIENT_ID` | Yes | OIDC client ID. |
+| `OIDC_CLIENT_SECRET_FILE` | Yes | `/run/secrets/oidc_client_secret` |
+| `SESSION_SECRET_FILE` | Yes | `/run/secrets/session_secret` |
+| `ALLOWED_GROUPS` | Yes | Comma-separated groups allowed to sign in. Empty denies everyone. |
+| `GITLAB_PROVIDERS` | Yes | JSON array of 1–32 GitLab instances. |
+| `OIDC_SCOPES` | No | Default `openid profile email groups`. With GitLab as the OIDC provider: `openid profile email`. |
+| `OIDC_GROUPS_CLAIM` | No | Claim holding groups. Default `groups`. Use a dotted path for nested claims, e.g. `realm_access.roles`. |
+| `SESSION_TTL_HOURS` | No | `1`–`24`, default `24`. |
+| `GIT_PUBLIC_HOSTS` | No | Hosts allowed for public clones. Unset means `github.com`; empty allows none. |
+| `NODE_EXTRA_CA_CERTS` | With a private CA | Path to a PEM bundle mounted into the container. |
+
+An internal GitLab also needs `"allowPrivateNetwork": true` in its `GITLAB_PROVIDERS` entry.
+
+### 4.3 Compose file
+
+Create `compose.yaml`:
 
 ```yaml
 services:
   kotar:
-    image: planetaryutilities/kotar-enterprise:0.3.5
+    image: planetaryutilities/kotar-enterprise:1.2.8-1
     env_file:
       - kotar.env
     secrets:
@@ -131,9 +188,16 @@ secrets:
     file: ./secrets/session_secret
 ```
 
-The `kotar.env` file must contain the required OIDC and GitLab configuration.
+With a private CA, add to the `kotar` service:
 
-Both referenced secret files must exist before starting the container.
+```yaml
+    volumes:
+      - ./certs/ca.pem:/etc/kotar/ca.pem:ro
+    environment:
+      NODE_EXTRA_CA_CERTS: /etc/kotar/ca.pem
+```
+
+### 4.4 Start and verify
 
 Start:
 
@@ -199,7 +263,7 @@ spec:
         - name: kotar-enterprise-pull
       containers:
         - name: kotar
-          image: planetaryutilities/kotar-enterprise:0.3.5
+          image: planetaryutilities/kotar-enterprise:1.2.8-1
 ```
 
 Kubernetes uses the supplied credentials to authenticate to Docker Hub and pull the private image.
@@ -259,7 +323,9 @@ Revoking the token prevents subsequent authenticated pulls but does not remove i
 | Docker login succeeds but pull fails | Repository permission is missing |
 | Kubernetes `ImagePullBackOff` | Missing or incorrectly configured image pull secret |
 | Docker Desktop login fails | Authenticate through the Docker CLI using `docker login` |
-| Application exits after start | Verify OIDC and GitLab configuration |
+| `env file ... kotar.env not found` | Create `kotar.env` next to `compose.yaml` (section 4.2) |
+| Application exits after start | `docker compose logs kotar` names the setting. Commonly `GITLAB_PROVIDERS` is missing or invalid JSON |
+| `Request could not be completed` (HTTP 502) | The container cannot reach or does not trust the OIDC provider or GitLab. Check `OIDC_ISSUER` and `NODE_EXTRA_CA_CERTS` |
 | Token expired | Request a replacement OAT from Planetary Utilities |
 
 For Docker Compose troubleshooting:
