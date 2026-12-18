@@ -1,3 +1,3 @@
 - October 2026 - Kotar 1.0
 - November 2026 - Kotar 1.1
-- November 2026 - [Kotar 1.2](What's-new-in-Kotar-1.2) (latest: 1.2.9)
+- November 2026 - [Kotar 1.2](What's-new-in-Kotar-1.2) (latest: 1.2.10)

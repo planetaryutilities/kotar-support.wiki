@@ -21,7 +21,7 @@ Planetary Utilities provides the following information:
 | Username | `planetaryutilities` |
 | Password | Organization Access Token (OAT) |
 | Repository | `planetaryutilities/kotar-enterprise` |
-| Image version | `1.2.9` or the version provided |
+| Image version | `1.2.10` or the version provided |
 | Permission | Image Pull (read-only) |
 
 **Important:** The OAT is a registry credential, not a password for an individual Docker Hub account.
@@ -59,7 +59,7 @@ mkdir -p ~/.docker-kotar
 
 docker --config ~/.docker-kotar login --username planetaryutilities
 
-docker --config ~/.docker-kotar pull planetaryutilities/kotar-enterprise:1.2.9
+docker --config ~/.docker-kotar pull planetaryutilities/kotar-enterprise:1.2.10
 ```
 
 #### Windows PowerShell
@@ -69,7 +69,7 @@ New-Item -ItemType Directory -Force "$HOME\.docker-kotar"
 
 docker --config "$HOME\.docker-kotar" login --username planetaryutilities
 
-docker --config "$HOME\.docker-kotar" pull planetaryutilities/kotar-enterprise:1.2.9
+docker --config "$HOME\.docker-kotar" pull planetaryutilities/kotar-enterprise:1.2.10
 ```
 
 This keeps Kotar registry authentication separate from your existing Docker configuration.
@@ -79,13 +79,13 @@ This keeps Kotar registry authentication separate from your existing Docker conf
 Once authenticated, pull the approved version:
 
 ```bash
-docker pull planetaryutilities/kotar-enterprise:1.2.9
+docker pull planetaryutilities/kotar-enterprise:1.2.10
 ```
 
 Expected result:
 
 ```
-Status: Downloaded newer image for planetaryutilities/kotar-enterprise:1.2.9
+Status: Downloaded newer image for planetaryutilities/kotar-enterprise:1.2.10
 ```
 
 If the image is already downloaded, Docker may report that it is up to date.
@@ -100,7 +100,7 @@ The output should include:
 
 ```
 REPOSITORY                          TAG
-planetaryutilities/kotar-enterprise 1.2.9
+planetaryutilities/kotar-enterprise 1.2.10
 ```
 
 The Docker image is now available locally.
@@ -171,7 +171,7 @@ Create `compose.yaml`:
 ```yaml
 services:
   kotar:
-    image: planetaryutilities/kotar-enterprise:1.2.9
+    image: planetaryutilities/kotar-enterprise:1.2.10
     env_file:
       - kotar.env
     secrets:
@@ -263,7 +263,7 @@ spec:
         - name: kotar-enterprise-pull
       containers:
         - name: kotar
-          image: planetaryutilities/kotar-enterprise:1.2.9
+          image: planetaryutilities/kotar-enterprise:1.2.10
 ```
 
 Kubernetes uses the supplied credentials to authenticate to Docker Hub and pull the private image.
